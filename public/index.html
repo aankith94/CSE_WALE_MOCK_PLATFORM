@@ -160,7 +160,7 @@ a.btn{text-decoration:none;display:inline-block}
 .tc .badge.soon{background:var(--nv);color:var(--ink)}
 .tc .btn{margin-top:auto}
 .tc.dim{opacity:.7}
-body.paidv .lhero,body.paidv #statsWrap,body.paidv #who,body.paidv .bandcta,body.paidv #tryBand{display:none}
+body.paidv .lhero,body.paidv #statsWrap,body.paidv #who,body.paidv .bandcta,body.paidv #tryBand,body.paidv #wnBand{display:none}
 .tbar{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;justify-content:space-between;margin:0 0 1rem}
 .tsw{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:.25rem;gap:.2rem}
 .tsw button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:.5rem 1rem;border-radius:.6rem;cursor:pointer}
@@ -169,6 +169,7 @@ body.paidv .lhero,body.paidv #statsWrap,body.paidv #who,body.paidv .bandcta,body
 .tfl button.on{border-color:var(--brand);background:var(--sel);font-weight:700}
 .tsw button:focus-visible,.tfl button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .cgp{margin:0 0 1.2rem}.cgp>summary{cursor:pointer;font-weight:800;font-size:1.05rem;margin:0 0 .7rem;list-style:none}.cgp>summary::-webkit-details-marker{display:none}.cgp>summary:before{content:"▾ ";color:var(--brand)}.cgp:not([open])>summary:before{content:"▸ "}.cgp .mut{font-weight:400;font-size:.85rem;margin-left:.4rem}
+.wn{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;margin:1rem 0 0;padding:.9rem 1.1rem;border:1px solid var(--brand);background:var(--sel);border-radius:.9rem}.wn p{margin:0;flex:1 1 22rem}.wn .wa{display:flex;gap:.5rem;align-items:center}.wn .x{border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.3rem;line-height:1;cursor:pointer;padding:.2rem .5rem}.upg b.pr{font-size:1.2rem}
 .tryh{font-size:1.15rem;margin:1.4rem 0 .2rem}.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:.8rem 0 0}
 .try .tc{height:100%}.tag{align-self:flex-start;font-size:.72rem;font-weight:800;border-radius:.6rem;padding:.1rem .6rem;background:var(--ok);color:#fff}.tag.ai{background:var(--mk)}.tag.inc{background:var(--brand);color:#fff}
 .chat{display:flex;flex-direction:column;gap:.35rem;font-size:.84rem;margin:.2rem 0 .3rem}.chat span{padding:.4rem .65rem;border-radius:.7rem;max-width:92%}.chat .q{background:var(--sel);align-self:flex-end}.chat .a{background:var(--bg);border:1px solid var(--line)}
@@ -341,8 +342,9 @@ body{transition:background-color .3s ease,color .3s ease}
 .am .note{display:block;margin-top:.5rem;font-size:.74rem;color:var(--mut)}
 .dots{display:inline-flex;gap:.25rem}.dots i{width:.45rem;height:.45rem;border-radius:50%;background:var(--mut);animation:dot 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
 #aiChips{display:flex;gap:.4rem;flex-wrap:wrap;padding:.5rem 1rem 0}#aiChips button{font-size:.8rem;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-#aiForm{display:flex;gap:.5rem;padding:.7rem 1rem 1rem}#aiForm textarea{flex:1;resize:none;height:2.9rem;border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;background:var(--bg);color:var(--ink);font:inherit}
-#aiForm button{border:0;border-radius:.6rem;background:#f5b400;color:#111;font-weight:700;padding:0 1rem}#aiForm button:disabled{opacity:.5}
+#aiForm{display:flex;align-items:center;gap:.5rem;padding:.7rem 1rem 1rem}#aiForm textarea{flex:1;resize:none;height:2.9rem;border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;background:var(--bg);color:var(--ink);font:inherit}
+#aiForm button{height:2.9rem;border:0;border-radius:.6rem;background:#f5b400;color:#111;font-weight:700;padding:0 1rem}#aiForm button:disabled{opacity:.5}
+#aiForm #aiMic,#aiForm #aiLang{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0;height:2.9rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}#aiForm #aiMic{width:2.9rem}#aiForm #aiMic:hover,#aiForm #aiLang:hover{border-color:#f5b400}#aiForm #aiLang{font-size:.76rem;font-weight:700;width:2.4rem}#aiForm #aiMic.mon{background:#c0392b;border-color:#c0392b;color:#fff;animation:micp 1.2s ease-in-out infinite}@keyframes micp{50%{opacity:.6}}@media (prefers-reduced-motion:reduce){#aiForm #aiMic.mon{animation:none}}
 .askb{margin:.5rem 0 0;border:1px solid #f5b400;background:transparent;color:var(--ink);border-radius:.5rem;padding:.4rem .9rem;font-weight:600}.askb:hover{background:rgba(245,180,0,.14)}
 @media (min-width:900px){#result{transition:width .32s cubic-bezier(.2,.8,.2,1)}body.aiopen #result{width:calc(100% - min(27rem,100vw))}}
 @media (max-width:700px){#ai{top:auto;height:86vh;width:100vw;border-left:0;border-top:1px solid var(--line);border-radius:1rem 1rem 0 0;transform:translateY(105%)}}
@@ -397,6 +399,7 @@ body{transition:background-color .3s ease,color .3s ease}
  </div></header>
  <div class="wrap" id="statsWrap"><div class="strip"><span id="stBase">🎯 Made only for <b>CSE students</b> · SSC JE · IMD Scientific Assistant</span><span id="stNum" hidden>🎓 <b id="stStu">0</b> students registered</span><span id="stNum2" hidden>✅ <b id="stSub">0</b> tests completed</span></div></div>
 
+ <div class="wrap" id="wnBand" hidden></div>
  <div class="wrap" id="tryBand" hidden></div>
  <div class="wrap">
   <section class="sec" id="dash" hidden></section>
@@ -483,7 +486,7 @@ body{transition:background-color .3s ease,color .3s ease}
  <div class="err" id="pfErr"></div><div style="display:flex;gap:.6rem;justify-content:flex-end"><button class="btn ghost" id="pfSkip">Skip for now</button><button class="btn go" id="pfSave">Save</button></div></div></div>
 <div id="loading" class="ov" hidden role="status" aria-live="polite"><div class="card"><div class="spin big"></div><p id="loadMsg">Please wait…</p></div></div>
 <div id="topbar"></div><div id="net" role="status" aria-live="polite"><span class="spin"></span><span id="netMsg"></span></div>
-<aside id="ai" aria-label="AI tutor"><div class="ah"><b>✨ AI tutor<small id="aiLeft">Explains solutions step by step</small></b><button id="aiX" aria-label="Close">×</button></div><div id="aiQ"></div><div id="aiMsgs"></div><div id="aiChips"></div><form id="aiForm"><textarea id="aiIn" maxlength="1200" placeholder="Ask your doubt…" rows="1"></textarea><button id="aiGo">Send</button></form></aside>
+<aside id="ai" aria-label="AI tutor"><div class="ah"><b>✨ AI tutor<small id="aiLeft">Explains solutions step by step</small></b><button id="aiX" aria-label="Close">×</button></div><div id="aiQ"></div><div id="aiMsgs"></div><div id="aiChips"></div><form id="aiForm"><textarea id="aiIn" maxlength="1200" placeholder="Ask your doubt…" rows="1"></textarea><button id="aiLang" type="button" hidden title="Speaking language">EN</button><button id="aiMic" type="button" hidden aria-label="Speak your doubt" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="aiGo">Send</button></form></aside>
 <div id="sending" class="ov" hidden><div class="card"><h2>Submitting your test…</h2><p class="mut">Please keep this page open.</p></div></div>
 <div id="loginOv" class="ov" hidden><div class="card mbox">
  <h2 id="lgT">Log in to CSE WALE</h2>
@@ -537,6 +540,7 @@ body{transition:background-color .3s ease,color .3s ease}
    <div class="col"><div class="card" id="anaCard"></div><div class="card" id="lossCard"></div><div class="card" id="nextCard"></div></div>
   </div>
   <div class="card" id="tgtCard"></div>
+  <div class="card upg" id="upgCard" hidden></div>
   <div class="card" id="revCard"><h2>Question review</h2><div class="flt" id="flt"></div><div class="flt sflt" id="sflt"></div><div class="srtrow"><label for="srt">Sort by</label><select id="srt"><option value="n">Question number</option><option value="t">Slowest first</option><option value="h">Hardest first</option></select></div></div>
   <div id="rv" class="rrv"></div>
   <div class="card"><button class="btn" id="again">Back to all tests</button></div>
@@ -658,8 +662,13 @@ async function loadResult(id){
   cur=0;spent=r.time_spent;mergeReview(r.review);SRV=r;renderResult();busyOff()
  }catch(e){busyOff();toast(e.message)}
 }
+function drawUpg(){const c=$('upgCard'),u=user();if(!u||u.paid||!CUR||!CUR.free){c.hidden=true;return}
+ const ws=(R||[]).filter(r=>r.st==='bad'||r.st==='skip').length;
+ c.innerHTML='<h2>Want to fix these and rank higher?</h2><p>You got '+ws+' question'+(ws===1?'':'s')+' wrong or skipped. The ₹'+CFG.price+' pass unlocks every full mock, all chapter tests, weak-question practice and the AI tutor that explains each answer.</p><p><button class="btn go" id="upgBuy" type="button">Get the pass for ₹'+CFG.price+'</button> <span class="mut">MRP ₹'+CFG.mrp+'</span></p>';c.hidden=false}
+$('upgCard').onclick=e=>{if(e.target.closest('#upgBuy'))buy()};
 function renderResult(){
  R=Q.map((q,i)=>{const a=S[i].ans,c=cp(q);return{q,i,a,c,t:S[i].t||0,st:a==null?'skip':a===c?'ok':'bad'}});
+ drawUpg();
  const ok=R.filter(r=>r.st==='ok').length,bad=R.filter(r=>r.st==='bad').length,sk=Q.length-ok-bad,score=ok*3-bad;
  $('rT').textContent='Result: '+CUR.title+cfg.label; $('rWho').textContent=cfg.name;
  $('rScore').textContent=SRV?SRV.score:score;$('rMax').textContent=Q.length*3;
@@ -800,8 +809,16 @@ let TAB='mock',FLT='all';try{TAB=sessionStorage.getItem('cw-tab')==='chap'?'chap
 function setTab(t,quiet){TAB=t;document.querySelectorAll('.tsw [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('paneM').hidden=t!=='mock';$('paneC').hidden=t!=='chap';if(!quiet)try{sessionStorage.setItem('cw-tab',t)}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){setTab(b.dataset.tab);if(b.tagName==='A'){e.preventDefault();$('tests').scrollIntoView({behavior:'smooth'})}}
  const f=e.target.closest('#flt [data-f]');if(f){FLT=f.dataset.f;document.querySelectorAll('#flt [data-f]').forEach(x=>x.classList.toggle('on',x===f));drawTests.h=null;drawTests()}});
+const WNK='cw-whatsnew-1',SEENK='cw-seen';
+function drawWn(paid,ts){const b=$('wnBand');let gone=0,seen=0;try{gone=localStorage.getItem(WNK);seen=localStorage.getItem(SEENK)}catch(e){}
+ const returning=!!user()||seen;try{localStorage.setItem(SEENK,'1')}catch(e){}
+ if(paid||gone||!returning||!ts.length){b.hidden=true;return}
+ const nc=ts.filter(t=>t.kind==='chapter').length;
+ b.innerHTML='<div class="wn"><p><b>New since your last visit:</b> '+(nc?nc+' chapter tests, ':'')+'a smarter result analysis, weak-question practice and an AI tutor that explains any answer. All of it is included in the one ₹'+CFG.price+' pass (MRP ₹'+CFG.mrp+').</p><span class="wa"><button class="btn go" data-act="buy" type="button">Get the pass for ₹'+CFG.price+'</button><button class="x" data-x="1" type="button" aria-label="Dismiss">×</button></span></div>';
+ b.hidden=false}
+$('wnBand').onclick=e=>{if(e.target.closest('[data-act=buy]'))return buy();if(e.target.closest('[data-x]')){try{localStorage.setItem(WNK,'1')}catch(x){}$('wnBand').hidden=true}};
 function drawHome(){const u=user(),paid=!!(u&&u.paid),ts=(ME&&ME.tests)||[],at=(ME&&ME.attempts)||{};
- document.body.classList.toggle('paidv',paid);$('dash').hidden=!paid;$('tryBand').hidden=paid;
+ document.body.classList.toggle('paidv',paid);$('dash').hidden=!paid;$('tryBand').hidden=paid;drawWn(paid,ts);
  const st=t=>(at[t.id]||{}).status,live=t=>t.status==='live',
   act=(t,lbl)=>st(t)==='submitted'?'<button class="btn" data-act="result" data-id="'+t.id+'">View result and rank</button>':st(t)==='in_progress'?'<button class="btn go" data-act="resume" data-id="'+t.id+'">Resume test</button>':live(t)?'<button class="btn go" data-act="start" data-id="'+t.id+'">'+(lbl||'Start this test')+'</button>':'',
   meta=t=>'<div class="meta">'+t.questions+' questions · '+t.duration_min+' min · '+t.total_marks+' marks</div>';
@@ -1052,6 +1069,19 @@ async function aiSend(text){text=(text||'').trim();if(!text||AI.busy)return;cons
   h.push({role:'assistant',content:r.reply});if(r.left!=null)$('aiLeft').textContent=r.left+' questions left today'}
  catch(e){h.push({role:'assistant',content:e.message||'Something went wrong.',err:true});if(e.status===402)setTimeout(()=>{aiClose();buy()},900)}
  AI.busy=false;$('aiGo').disabled=false;aiRender()}
+(function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('aiMic'),lg=$('aiLang');if(!SR)return;mic.hidden=lg.hidden=false;
+ let rec=null,base='',L='en-IN';try{L=localStorage.getItem('cw-vlang')||'en-IN'}catch(e){}
+ const lab=()=>{lg.textContent=L==='hi-IN'?'हिं':'EN'};lab();
+ lg.onclick=()=>{L=L==='hi-IN'?'en-IN':'hi-IN';try{localStorage.setItem('cw-vlang',L)}catch(e){}lab();if(rec)rec.stop()};
+ const stop=()=>{mic.classList.remove('mon');mic.setAttribute('aria-pressed','false');rec=null};
+ mic.onclick=()=>{if(rec){rec.stop();return}if(AI.busy)return;
+  const r=new SR();r.lang=L;r.interimResults=true;r.continuous=true;base=$('aiIn').value.trim();
+  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;$('aiIn').value=((base?base+' ':'')+t.trim()).slice(0,1200)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast('Allow microphone access in your browser to speak your doubt.');else if(e.error==='no-speech')toast('Did not hear anything. Tap the mic and try again.');else if(e.error!=='aborted')toast('Voice input stopped. You can type instead.')};
+  r.onend=()=>{stop();$('aiIn').focus()};
+  try{r.start();rec=r;mic.classList.add('mon');mic.setAttribute('aria-pressed','true')}catch(x){stop()}};
+ $('aiForm').addEventListener('submit',()=>{if(rec)rec.stop()});
+})();
 $('aiForm').onsubmit=e=>{e.preventDefault();aiSend($('aiIn').value)};
 $('aiIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend($('aiIn').value)}};
 $('aiChips').onclick=e=>{const b=e.target.closest('button');if(b)aiSend(b.textContent)};

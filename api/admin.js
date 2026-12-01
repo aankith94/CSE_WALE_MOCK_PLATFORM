@@ -125,6 +125,21 @@ module.exports = L.wrap(async (req, res) => {
     if (!out.length) throw L.err(404, 'Test not found.');
     return { ok: true };
   }
+  if (action === 'email_csv') {
+    const seg = p.get('seg') === 'none' ? 'none' : 'tried';
+    const [st, tests] = await Promise.all([studentRows(), L.selectAll('tests', 'select=id,title')]);
+    const title = {}; tests.forEach(t => { title[t.id] = t.title; });
+    const rows = [];
+    st.filter(x => !x.paid && x.email).forEach(x => {
+      const done = x.attempts.filter(a => a.status === 'submitted');
+      if (seg === 'tried' ? !done.length : done.length) return;
+      const best = done.slice().sort((a, b) => (b.score || 0) - (a.score || 0))[0];
+      rows.push([x.email, String(x.name || '').trim().split(/\s+/)[0] || 'there', best ? (title[best.test] || best.test) : '', best ? best.score : '', done.length]);
+    });
+    res.statusCode = 200; res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.end(csv([['EMAIL', 'FIRSTNAME', 'TEST', 'SCORE', 'TESTS_DONE']].concat(rows)));
+    return;
+  }
   if (action === 'buyers' || action === 'leaderboard' || action === 'students_csv') {
     let head, rows;
     if (action === 'students_csv') {
