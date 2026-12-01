@@ -104,6 +104,7 @@ module.exports = L.wrap(async (req, res) => {
     if (done && !b.force) throw L.err(409, done + ' students have already started this test. Replacing its questions would break their results. Tick the "replace anyway" box only if you are sure.');
     const date = v => v ? new Date(v).toISOString() : null;
     const meta = { id: t.id, title: String(t.title).slice(0, 80), subtitle: String(t.subtitle || '').slice(0, 200), duration_min: Math.max(1, parseInt(t.duration_min) || 120), question_count: rows.length, opens_at: date(t.opens_at), closes_at: date(t.closes_at), sort: parseInt(t.sort) || 0 };
+    if (t.kind === 'chapter') { if (!/^ch-/.test(t.id)) throw L.err(400, 'Chapter test ids must start with ch-, e.g. ch-em-linear-algebra.'); meta.kind = 'chapter'; meta.grp = String(t.grp || '').slice(0, 80); }
     // Keep the test hidden while its questions are being replaced, so students never see a half-saved test.
     await L.insert('tests', Object.assign({}, meta, { published: false }), { onConflict: 'id' });
     await L.remove('questions', 'test_id=eq.' + enc(t.id));
@@ -113,7 +114,7 @@ module.exports = L.wrap(async (req, res) => {
   }
   if (action === 'settings') {
     const b = L.body(req), patch = {}, a = b.patch || {};
-    ['title', 'subtitle'].forEach(k => { if (k in a) patch[k] = String(a[k]).slice(0, 200); });
+    ['title', 'subtitle', 'grp'].forEach(k => { if (k in a) patch[k] = String(a[k]).slice(0, 200); });
     if ('published' in a) patch.published = !!a.published;
     if ('is_free' in a) patch.is_free = !!a.is_free;
     if ('duration_min' in a) patch.duration_min = Math.max(1, parseInt(a.duration_min) || 120);

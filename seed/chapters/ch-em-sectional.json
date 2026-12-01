@@ -1,0 +1,492 @@
+{
+ "test": {
+  "id": "ch-em-sectional",
+  "title": "Engineering Mathematics Sectional",
+  "subtitle": "Engineering Mathematics · 72 seconds per question · +3 / −1",
+  "duration_min": 36,
+  "grp": "Engineering Mathematics",
+  "sort": 5
+ },
+ "questions": [
+  {
+   "n": 1,
+   "s": "Linear Algebra",
+   "q": "|A| for A = [2 1; 5 3] is",
+   "c": "",
+   "o": [
+    "11",
+    "1",
+    "6",
+    "0"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "2·3 − 1·5 = 1.",
+   "key": ""
+  },
+  {
+   "n": 2,
+   "s": "Linear Algebra",
+   "q": "The eigenvalues of [1 2; 4 3] are",
+   "c": "",
+   "o": [
+    "3 and 1",
+    "1 and 4",
+    "−5 and 1",
+    "5 and −1"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "tr = 4, |A| = −5 ⇒ λ² − 4λ − 5 = 0 ⇒ λ = 5, −1.",
+   "key": ""
+  },
+  {
+   "n": 3,
+   "s": "Linear Algebra",
+   "q": "The rank of [1 1 1; 1 2 3; 2 3 4] is",
+   "c": "",
+   "o": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "R3 = R1 + R2 and R1, R2 are independent.",
+   "key": ""
+  },
+  {
+   "n": 4,
+   "s": "Linear Algebra",
+   "q": "A is 3×3 with |A| = −2. Then |3A^{T}| equals",
+   "c": "",
+   "o": [
+    "−6",
+    "54",
+    "−18",
+    "−54"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "|kA| = k³|A| = 27 · (−2) = −54. The transpose keeps the determinant.",
+   "key": ""
+  },
+  {
+   "n": 5,
+   "s": "Linear Algebra",
+   "q": "A real 2×2 matrix satisfies A² = I and A ≠ ±I. Its trace is",
+   "c": "",
+   "o": [
+    "1",
+    "2",
+    "0",
+    "−2"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "Eigenvalues are ±1 and both occur (else A = ±I), so the trace is 0.",
+   "key": ""
+  },
+  {
+   "n": 6,
+   "s": "Linear Algebra",
+   "q": "The system x + y + z = 1, 2x + 2y + 2z = 3 has",
+   "c": "",
+   "o": [
+    "a unique solution",
+    "infinitely many solutions",
+    "exactly two solutions",
+    "no solution"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "The second equation says x + y + z = 3/2, contradicting x + y + z = 1.",
+   "key": ""
+  },
+  {
+   "n": 7,
+   "s": "Linear Algebra",
+   "q": "A is 3×3 with eigenvalues 0, 1, 2. The rank of A is",
+   "c": "",
+   "o": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Distinct eigenvalues ⇒ diagonalisable, so rank = number of non-zero eigenvalues = 2.",
+   "key": ""
+  },
+  {
+   "n": 8,
+   "s": "Linear Algebra",
+   "q": "A is a 4×4 lower triangular matrix with diagonal entries 1, 2, 3, 4. Then |A| equals",
+   "c": "",
+   "o": [
+    "10",
+    "24",
+    "4",
+    "0"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "Product of the diagonal: 1·2·3·4 = 24.",
+   "key": ""
+  },
+  {
+   "n": 9,
+   "s": "Probability & Statistics",
+   "q": "A and B are independent with P(A) = 0.5 and P(B) = 0.3. Then P(A∩B) is",
+   "c": "",
+   "o": [
+    "0.8",
+    "0.2",
+    "0.15",
+    "0.65"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "P(A)P(B) = 0.15.",
+   "key": ""
+  },
+  {
+   "n": 10,
+   "s": "Probability & Statistics",
+   "q": "Three fair coins are tossed. The probability of exactly two heads is",
+   "c": "",
+   "o": [
+    "1/4",
+    "1/2",
+    "3/8",
+    "3/4"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "C(3, 2)/8 = 3/8.",
+   "key": ""
+  },
+  {
+   "n": 11,
+   "s": "Probability & Statistics",
+   "q": "X ~ Binomial(5, 0.4). P(X = 2) equals",
+   "c": "",
+   "o": [
+    "0.16",
+    "0.2304",
+    "0.3456",
+    "0.5"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "C(5, 2)(0.4)²(0.6)³ = 10 · 0.16 · 0.216 = 0.3456.",
+   "key": ""
+  },
+  {
+   "n": 12,
+   "s": "Probability & Statistics",
+   "q": "X ~ Poisson(4). P(X = 0) equals",
+   "c": "",
+   "o": [
+    "e^{−4}",
+    "4e^{−4}",
+    "e^{−1/4}",
+    "1 − e^{−4}"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "e^{−λ}λ⁰/0! = e^{−4}.",
+   "key": ""
+  },
+  {
+   "n": 13,
+   "s": "Probability & Statistics",
+   "q": "The variance of a Binomial(20, 0.5) random variable is",
+   "c": "",
+   "o": [
+    "5",
+    "10",
+    "2.5",
+    "20"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "npq = 20 · 0.5 · 0.5 = 5.",
+   "key": ""
+  },
+  {
+   "n": 14,
+   "s": "Probability & Statistics",
+   "q": "1% of people have a disease. A test detects it with probability 0.9 and gives a false positive on healthy people with probability 0.09. Given a positive test, the probability of disease is about",
+   "c": "",
+   "o": [
+    "0.9",
+    "0.092",
+    "0.5",
+    "0.01"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "P(D|+) = 0.009/(0.009 + 0.99 · 0.09) = 0.009/0.0981 ≈ 0.092.",
+   "key": ""
+  },
+  {
+   "n": 15,
+   "s": "Probability & Statistics",
+   "q": "The mean of 10 numbers is 12. One of the numbers is 12. After removing it, the mean of the remaining 9 numbers is",
+   "c": "",
+   "o": [
+    "12",
+    "11",
+    "12.5",
+    "10.8"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "Sum = 120, minus 12 = 108, and 108/9 = 12.",
+   "key": ""
+  },
+  {
+   "n": 16,
+   "s": "Calculus & Numerical Methods",
+   "q": "lim_{x→0} tan 2x / sin 5x equals",
+   "c": "",
+   "o": [
+    "5/2",
+    "2/5",
+    "1",
+    "0"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "tan 2x ≈ 2x and sin 5x ≈ 5x.",
+   "key": ""
+  },
+  {
+   "n": 17,
+   "s": "Calculus & Numerical Methods",
+   "q": "∫_{0}^{1} x e^{x} dx equals",
+   "c": "",
+   "o": [
+    "1",
+    "e",
+    "e − 1",
+    "1/2"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "By parts: [x e^{x} − e^{x}]_{0}^{1} = (e − e) − (0 − 1) = 1.",
+   "key": ""
+  },
+  {
+   "n": 18,
+   "s": "Calculus & Numerical Methods",
+   "q": "The minimum value of x² + 16/x for x > 0 is",
+   "c": "",
+   "o": [
+    "12",
+    "16",
+    "8",
+    "10"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "f′ = 2x − 16/x² = 0 ⇒ x = 2 and f(2) = 4 + 8 = 12.",
+   "key": ""
+  },
+  {
+   "n": 19,
+   "s": "Calculus & Numerical Methods",
+   "q": "The minimum number of bisection iterations to reduce an interval of length 1 to less than 0.01 is",
+   "c": "",
+   "o": [
+    "6",
+    "8",
+    "10",
+    "7"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "Need 2^{n} > 100 ⇒ n ≥ 7 (2⁷ = 128).",
+   "key": ""
+  },
+  {
+   "n": 20,
+   "s": "Calculus & Numerical Methods",
+   "q": "The trapezoidal rule with 2 equal sub-intervals applied to ∫_{0}^{1} x² dx gives",
+   "c": "",
+   "o": [
+    "0.333",
+    "0.25",
+    "0.5",
+    "0.375"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "(0.5/2)[0 + 2(0.25) + 1] = 0.25 · 1.5 = 0.375.",
+   "key": ""
+  },
+  {
+   "n": 21,
+   "s": "Discrete Maths",
+   "q": "The number of non-empty subsets of a 6-element set is",
+   "c": "",
+   "o": [
+    "64",
+    "62",
+    "63",
+    "36"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "2⁶ − 1 = 63.",
+   "key": ""
+  },
+  {
+   "n": 22,
+   "s": "Discrete Maths",
+   "q": "The number of relations on a 4-element set that are both reflexive and symmetric is",
+   "c": "",
+   "o": [
+    "1024",
+    "4096",
+    "16",
+    "64"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "2^{n(n−1)/2} = 2⁶ = 64.",
+   "key": ""
+  },
+  {
+   "n": 23,
+   "s": "Discrete Maths",
+   "q": "The number of onto functions from a 4-element set to a 3-element set is",
+   "c": "",
+   "o": [
+    "81",
+    "36",
+    "24",
+    "48"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "3⁴ − 3·2⁴ + 3 = 81 − 48 + 3 = 36.",
+   "key": ""
+  },
+  {
+   "n": 24,
+   "s": "Discrete Maths",
+   "q": "The number of non-negative integer solutions of x + y + z + w = 8 is",
+   "c": "",
+   "o": [
+    "330",
+    "70",
+    "120",
+    "165"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "C(8 + 4 − 1, 3) = C(11, 3) = 165.",
+   "key": ""
+  },
+  {
+   "n": 25,
+   "s": "Discrete Maths",
+   "q": "(p ∧ q) → r is logically equivalent to",
+   "c": "",
+   "o": [
+    "(p → q) ∧ r",
+    "(p ∨ q) → r",
+    "p → (q → r)",
+    "p ∧ (q → r)"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "Exportation law.",
+   "key": ""
+  },
+  {
+   "n": 26,
+   "s": "Discrete Maths",
+   "q": "a_{n} = 2a_{n−1} + 3a_{n−2} with a₀ = 1 and a₁ = 1. Then a₄ equals",
+   "c": "",
+   "o": [
+    "41",
+    "40",
+    "43",
+    "45"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "a₂ = 5, a₃ = 13, a₄ = 2·13 + 3·5 = 41.",
+   "key": ""
+  },
+  {
+   "n": 27,
+   "s": "Discrete Maths",
+   "q": "A connected 3-regular simple graph has 6 vertices. The number of edges is",
+   "c": "",
+   "o": [
+    "9",
+    "18",
+    "12",
+    "6"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Σdeg = 18 = 2e ⇒ e = 9.",
+   "key": ""
+  },
+  {
+   "n": 28,
+   "s": "Discrete Maths",
+   "q": "A connected planar graph has 7 vertices and 8 faces. The number of edges is",
+   "c": "",
+   "o": [
+    "12",
+    "14",
+    "13",
+    "15"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "v − e + f = 2 ⇒ e = 7 + 8 − 2 = 13.",
+   "key": ""
+  },
+  {
+   "n": 29,
+   "s": "Discrete Maths",
+   "q": "The number of elements of order 5 in the cyclic group Z₁₅ is",
+   "c": "",
+   "o": [
+    "5",
+    "4",
+    "2",
+    "3"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "φ(5) = 4 (the elements 3, 6, 9, 12).",
+   "key": ""
+  },
+  {
+   "n": 30,
+   "s": "Discrete Maths",
+   "q": "A Boolean algebra with 4 atoms has how many elements?",
+   "c": "",
+   "o": [
+    "8",
+    "16",
+    "4",
+    "32"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "2⁴ = 16.",
+   "key": ""
+  }
+ ]
+}

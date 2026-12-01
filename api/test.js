@@ -90,7 +90,7 @@ async function progress(user, action) {
       if (ans[r.n] === r.answer) { o.c++; c++; } else { o.w++; w++; weak.push({ st: 'bad', r, t }); }
     });
     Object.values(sub).forEach(o => { o.score = o.c * t.positive - o.w * t.negative; o.max = o.n * t.positive; });
-    out.push({ id: t.id, title: t.title, score: a.score, max: rows.length * t.positive, correct: c, wrong: w, unattempted: rows.length - c - w, time_spent: a.time_spent, subjects: sub });
+    out.push({ id: t.id, kind: /^ch-/.test(t.id) ? 'chapter' : 'mock', title: t.title, score: a.score, max: rows.length * t.positive, correct: c, wrong: w, unattempted: rows.length - c - w, time_spent: a.time_spent, subjects: sub });
   });
   if (action === 'history') return { tests: out };
   weak.sort((x, y) => (x.st === y.st ? 0 : x.st === 'bad' ? -1 : 1));

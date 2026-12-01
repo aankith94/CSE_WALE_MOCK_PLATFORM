@@ -31,10 +31,10 @@ button{cursor:pointer;border:0;border-radius:.4rem;padding:.5rem .9rem;backgroun
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:800px){.two{grid-template-columns:1fr}}
 .hbar{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr 3.5rem;gap:.6rem;align-items:center;font-size:.88rem;margin:.25rem 0}.hbar i{display:block;height:.7rem;border-radius:.35rem;background:var(--bar)}.hbar .t{background:var(--line);border-radius:.35rem}
 .bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.2rem 0 .6rem}.bar input[type=search]{max-width:22rem}.bar select{max-width:11rem}
-.drop{border:2px dashed var(--line);border-radius:.6rem;padding:1.2rem;text-align:center;color:var(--mut)}
+.cg{border:1px solid var(--line);border-radius:.6rem;padding:.4rem .8rem;margin:.6rem 0}.cg summary{cursor:pointer;padding:.3rem 0}.drop{border:2px dashed var(--line);border-radius:.6rem;padding:1.2rem;text-align:center;color:var(--mut)}
 </style></head><body>
 <header><b>CSE <i>WALE</i> · Admin</b><span><span id="who" class="mut"></span> &nbsp; <a href="/">← Student site</a></span></header>
-<nav id="nav" hidden><button data-t="over" class="on">Overview</button><button data-t="stu">Students</button><button data-t="tests">Tests</button><button data-t="pay">Payments</button><button data-t="add">Add tests</button></nav>
+<nav id="nav" hidden><button data-t="over" class="on">Overview</button><button data-t="stu">Students</button><button data-t="tests">Mock tests</button><button data-t="chap">Chapters</button><button data-t="pay">Payments</button><button data-t="add">Add tests</button></nav>
 <main id="main"><div class="card" id="gate">Checking login…</div></main>
 <script>
 const $=id=>document.getElementById(id);let TOK='',SB=null,tab='over',timer=null;
@@ -60,7 +60,7 @@ async function init(){
  try{await api('admin?action=overview')}catch(e){$('gate').innerHTML='<b>Not allowed.</b> '+esc(e.message)+' This email is not in the ADMIN_EMAILS setting.';return}
  $('nav').hidden=false;$('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};go('over')}
 function go(t){tab=t;clearInterval(timer);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('main').innerHTML='<div class="card mut">Loading…</div>';
- ({over:vOver,stu:vStu,tests:vTests,pay:vPay,add:vAdd})[t]().catch(e=>{$('main').innerHTML='<div class="card bad">'+esc(e.message)+'</div>'});
+ ({over:vOver,stu:vStu,tests:vTests,chap:vChap,pay:vPay,add:vAdd})[t]().catch(e=>{$('main').innerHTML='<div class="card bad">'+esc(e.message)+'</div>'});
  if(t==='over')timer=setInterval(()=>{if(tab==='over')vOver(true).catch(()=>{})},30000)}
 
 /* ---------- Overview ---------- */
@@ -68,8 +68,13 @@ async function vOver(quiet){
  const o=await api('admin?action=overview');if(tab!=='over')return;
  $('main').innerHTML=`<div class="kpis"><div><b>${o.users}</b><span>Registered students</span></div><div><b>${o.buyers}</b><span>Paid students</span></div><div><b>${inr(o.revenue)}</b><span>Revenue (before Razorpay fees)</span></div><div><b>${o.conversion}%</b><span>Registered → paid</span></div><div><b>${o.inProgress}</b><span>Tests in progress now</span></div><div><b>${o.abandoned}</b><span>Checkouts not completed</span></div></div>
  <div class="two"><div class="card"><h2>New students, last 14 days</h2>${bars(o.series,'signups',v=>v+' students')}</div><div class="card"><h2>Revenue, last 14 days</h2>${bars(o.series,'revenue',inr)}</div></div>
- <div class="card"><h2>Tests</h2><div class="tw"><table><tr><th>Test</th><th>Status</th><th>Questions</th><th>Opens</th><th>Closes</th><th>Started</th><th>Submitted</th><th>Average score</th></tr>
- ${o.tests.map(t=>`<tr><td><b>${esc(t.title)}</b> <span class="mut">${esc(t.id)}</span></td><td><span class="pill ${t.status==='live'&&t.published?'live':''}">${t.published?t.status:'hidden'}</span></td><td>${t.questions}</td><td>${fd(t.opens_at)}</td><td>${fd(t.closes_at)}</td><td>${t.started}</td><td>${t.submitted}</td><td>${t.avg==null?'–':t.avg+' / '+t.total_marks}</td></tr>`).join('')||'<tr><td colspan="8" class="mut">No tests yet. Go to "Add tests".</td></tr>'}</table></div></div>
+ ${(()=>{const row=t=>`<tr><td><b>${esc(t.title)}</b> <span class="mut">${esc(t.id)}</span></td><td><span class="pill ${t.status==='live'&&t.published?'live':''}">${t.published?t.status:'hidden'}</span></td><td>${t.questions}</td><td>${fd(t.opens_at)}</td><td>${fd(t.closes_at)}</td><td>${t.started}</td><td>${t.submitted}</td><td>${t.avg==null?'–':t.avg+' / '+t.total_marks}</td></tr>`,
+  head='<tr><th>Test</th><th>Status</th><th>Questions</th><th>Opens</th><th>Closes</th><th>Started</th><th>Submitted</th><th>Average score</th></tr>',
+  sum=l=>l.length+(l.length===1?' test':' tests')+' · '+l.filter(t=>t.published).length+' published · '+l.reduce((a,t)=>a+t.started,0)+' started · '+l.reduce((a,t)=>a+t.submitted,0)+' submitted',
+  mk=o.tests.filter(t=>t.kind!=='chapter'),ch=o.tests.filter(t=>t.kind==='chapter'),gs=[];
+  ch.forEach(t=>{const g=t.grp||'No group';let x=gs.find(y=>y.g===g);if(!x)gs.push(x={g,l:[]});x.l.push(t)});
+  return `<div class="card"><h2>Full mock tests <span class="mut" style="font-weight:400">${sum(mk)}</span></h2><div class="tw"><table>${head}${mk.map(row).join('')||'<tr><td colspan="8" class="mut">No mock tests yet. Go to "Add tests".</td></tr>'}</table></div></div>
+  <div class="card"><h2>Chapter tests <span class="mut" style="font-weight:400">${sum(ch)}</span></h2><div class="tw"><table>${head}${gs.map(x=>`<tr><td colspan="8" style="background:var(--bg);font-weight:800">${esc(x.g)} <span class="mut" style="font-weight:400">${sum(x.l)}</span></td></tr>`+x.l.map(row).join('')).join('')||'<tr><td colspan="8" class="mut">No chapter tests yet. Go to the Chapters tab.</td></tr>'}</table></div></div>`})()}
  <p class="mut">This page refreshes by itself every 30 seconds. Last updated ${new Date().toLocaleTimeString('en-IN')}.</p>`}
 
 /* ---------- Students ---------- */
@@ -87,8 +92,8 @@ async function vStu(){
 /* ---------- Tests ---------- */
 async function vTests(){
  const o=await api('admin?action=overview');if(tab!=='tests')return;
- $('main').innerHTML=`<div class="card"><h2>Tests</h2><div class="tw"><table><tr><th>Test</th><th>Status</th><th>Published</th><th>Free demo</th><th>Opens</th><th>Closes</th><th>Started</th><th>Submitted</th><th></th></tr>
- ${o.tests.map(t=>`<tr data-id="${esc(t.id)}"><td style="min-width:15rem"><input type="text" class="ti" value="${esc(t.title)}"><input type="text" class="su" value="${esc(t.subtitle)}" placeholder="Subtitle shown on the card" style="margin-top:.3rem"><span class="mut">${esc(t.id)} · ${t.questions} q · ${t.duration_min} min</span></td><td><span class="pill ${t.status==='live'?'live':''}">${t.status}</span></td><td><input type="checkbox" class="pub" ${t.published?'checked':''}></td><td><input type="checkbox" class="fre" data-was="${t.free?1:0}" ${t.free?'checked':''}></td><td><input type="datetime-local" class="op" value="${toLocal(t.opens_at)}"></td><td><input type="datetime-local" class="cl" value="${toLocal(t.closes_at)}"></td><td>${t.started}</td><td>${t.submitted}</td><td style="white-space:nowrap"><button class="sv">Save</button> <button class="g dt">Details</button></td></tr>`).join('')||'<tr><td colspan="9" class="mut">No tests yet. Go to "Add tests".</td></tr>'}</table></div>
+ $('main').innerHTML=`<div class="card"><h2>Full mock tests</h2><p class="mut">Chapter tests are in the Chapters tab.</p><div class="tw"><table><tr><th>Test</th><th>Status</th><th>Published</th><th>Free demo</th><th>Opens</th><th>Closes</th><th>Started</th><th>Submitted</th><th></th></tr>
+ ${o.tests.filter(t=>t.kind!=='chapter').map(t=>`<tr data-id="${esc(t.id)}"><td style="min-width:15rem"><input type="text" class="ti" value="${esc(t.title)}"><input type="text" class="su" value="${esc(t.subtitle)}" placeholder="Subtitle shown on the card" style="margin-top:.3rem"><span class="mut">${esc(t.id)} · ${t.questions} q · ${t.duration_min} min</span></td><td><span class="pill ${t.status==='live'?'live':''}">${t.status}</span></td><td><input type="checkbox" class="pub" ${t.published?'checked':''}></td><td><input type="checkbox" class="fre" data-was="${t.free?1:0}" ${t.free?'checked':''}></td><td><input type="datetime-local" class="op" value="${toLocal(t.opens_at)}"></td><td><input type="datetime-local" class="cl" value="${toLocal(t.closes_at)}"></td><td>${t.started}</td><td>${t.submitted}</td><td style="white-space:nowrap"><button class="sv">Save</button> <button class="g dt">Details</button></td></tr>`).join('')||'<tr><td colspan="9" class="mut">No tests yet. Go to "Add tests".</td></tr>'}</table></div>
  <p class="mut">Leave "Closes" empty for no deadline. Times are your local time. Students who already started can still finish after the closing time. Tests that are not published are hidden from students.</p><div class="msg" id="m1"></div></div><div id="detail"></div>`;
  document.querySelectorAll('tr[data-id]').forEach(tr=>{
   tr.querySelector('.sv').onclick=async()=>{try{await api('admin?action=settings',{id:tr.dataset.id,patch:{title:tr.querySelector('.ti').value.trim()||undefined,subtitle:tr.querySelector('.su').value.trim(),published:tr.querySelector('.pub').checked,...(((tr.querySelector('.fre').checked?1:0)!==+tr.querySelector('.fre').dataset.was)?{is_free:tr.querySelector('.fre').checked}:{}),opens_at:toISO(tr.querySelector('.op').value),closes_at:toISO(tr.querySelector('.cl').value)}});$('m1').className='msg ok';$('m1').textContent='Saved '+tr.dataset.id+'.';setTimeout(()=>tab==='tests'&&vTests(),700)}catch(e){$('m1').className='msg bad';$('m1').textContent=e.message}};
@@ -106,6 +111,54 @@ async function detail(id){
   <p><button class="g" id="lbCsv">Download full leaderboard (CSV)</button></p>`:'<p class="mut">Nobody has submitted this test yet.</p>'}</div>`;
   const b=$('lbCsv');if(b)b.onclick=()=>download('admin?action=leaderboard&test='+encodeURIComponent(id),id+'-leaderboard.csv');box.scrollIntoView({behavior:'smooth'})
  }catch(e){box.innerHTML='<div class="card bad">'+esc(e.message)+'</div>'}}
+
+/* ---------- Chapters ---------- */
+let CF=[];
+const cOK=f=>!f.err.length;
+async function addChapFiles(list){
+ for(const file of [...list].filter(f=>/\.json$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))){
+  let t={},qs=null,err=[];
+  try{const j=JSON.parse(await file.text());t=j.test||{};qs=j.questions;err=check(qs);
+   if(!/^ch-[a-z0-9-]{2,36}$/.test(t.id||''))err.push('test.id must look like ch-em-linear-algebra');
+   if(!t.title)err.push('test.title is missing');if(!t.grp)err.push('test.grp (subject group) is missing');if(!(t.duration_min>0))err.push('test.duration_min is missing')}
+  catch(x){err=['Not a valid chapter test file: '+x.message]}
+  const row={name:file.name,t,qs,err,res:''},k=CF.findIndex(f=>t.id&&f.t.id===t.id||f.name===file.name&&!t.id);
+  if(k>=0)CF[k]=row;else CF.push(row)}
+ drawCF()}
+function drawCF(){
+ const el=$('cT');if(!el)return;
+ el.innerHTML=CF.length?'<tr><th>File</th><th>Becomes</th><th>Subject group</th><th>Questions</th><th>Minutes</th><th>Check</th><th></th></tr>'+CF.map((f,i)=>`<tr><td>${esc(f.name)}</td><td><b>${esc(f.t.title||'')}</b> <span class="mut">${esc(f.t.id||'')}</span>${EXISTC.includes(f.t.id)?' <span class="bad">(replaces existing)</span>':''}</td><td>${esc(f.t.grp||'')}</td><td>${f.qs?f.qs.length:'–'}</td><td>${f.t.duration_min||'–'}</td><td>${f.err.length?'<span class="bad">'+esc(f.err.slice(0,3).join('; '))+'</span>':'<span class="ok">OK</span>'}${f.res?'<br>'+f.res:''}</td><td><button class="g cx" data-i="${i}">Remove</button></td></tr>`).join(''):'';
+ const good=CF.filter(cOK).length;$('cGo').disabled=!good;$('cGo').textContent=good?'Upload '+good+' chapter test'+(good>1?'s':''):'Upload';$('cClr').hidden=!CF.length;
+ el.querySelectorAll('.cx').forEach(b=>b.onclick=()=>{CF.splice(+b.dataset.i,1);drawCF()})}
+let EXISTC=[];
+async function vChap(){
+ const o=await api('admin?action=overview');if(tab!=='chap')return;
+ const chs=o.tests.filter(t=>t.kind==='chapter');EXISTC=chs.map(t=>t.id);
+ const groups=[];chs.forEach(t=>{const g=t.grp||'No group';let x=groups.find(y=>y.g===g);if(!x)groups.push(x={g,l:[]});x.l.push(t)});
+ $('main').innerHTML=`<div class="card"><h2>Upload chapter tests</h2>
+ <p class="mut">Add chapter test files (<code>ch-….json</code>) as many times as you like. Files stack up in the list below, so you can add more in several steps. Each file already holds its name, subject group and minutes. Adding a file for an existing chapter replaces it.</p>
+ <div class="drop"><label style="display:block;margin-bottom:.5rem">Choose files: <input type="file" id="cFiles" accept=".json,application/json" multiple></label><label style="display:block">Or choose a whole folder: <input type="file" id="cDir" webkitdirectory multiple></label></div>
+ <p><label><input type="checkbox" id="cPub" checked> Publish (visible to students)</label> &nbsp; <label><input type="checkbox" id="cForce"> Replace anyway even if students already started</label></p>
+ <div class="tw"><table id="cT"></table></div><p><button id="cGo" disabled>Upload</button> <button class="g" id="cClr" hidden>Clear list</button></p><div class="msg" id="m4"></div></div>
+ <div class="card"><h2>Chapter tests <span class="mut" style="font-weight:400">${chs.length} total · ${chs.filter(t=>t.published).length} published</span></h2>
+ ${chs.length?`<p><input type="text" id="cQ" placeholder="Search by name, id or subject…" style="max-width:22rem"></p><div id="cList">${groups.map(g=>`<details class="cg" open data-g="${esc(g.g)}"><summary><b>${esc(g.g)}</b> <span class="mut">${g.l.length} tests · ${g.l.filter(t=>t.published).length} published</span> &nbsp; <button class="g bulk" data-v="1">Publish all</button> <button class="g bulk" data-v="0">Hide all</button></summary><div class="tw"><table><tr><th>Test</th><th>Status</th><th>Published</th><th>Free demo</th><th>Started</th><th>Submitted</th><th></th></tr>
+ ${g.l.map(t=>`<tr data-id="${esc(t.id)}" data-s="${esc((t.title+' '+t.id+' '+g.g).toLowerCase())}"><td style="min-width:14rem"><input type="text" class="ti" value="${esc(t.title)}"><span class="mut">${esc(t.id)} · ${t.questions} q · ${t.duration_min} min</span></td><td><span class="pill ${t.status==='live'&&t.published?'live':''}">${t.published?t.status:'hidden'}</span></td><td><input type="checkbox" class="pub" ${t.published?'checked':''}></td><td><input type="checkbox" class="fre" data-was="${t.free?1:0}" ${t.free?'checked':''}></td><td>${t.started}</td><td>${t.submitted}</td><td style="white-space:nowrap"><button class="sv">Save</button> <button class="g dt">Details</button></td></tr>`).join('')}</table></div></details>`).join('')}</div>`:'<p class="mut">No chapter tests yet. Upload some above.</p>'}
+ <div class="msg" id="m5"></div></div><div id="detail"></div>`;
+ drawCF();
+ $('cFiles').onchange=async e=>{await addChapFiles(e.target.files);e.target.value=''};
+ $('cDir').onchange=async e=>{await addChapFiles(e.target.files);e.target.value=''};
+ $('cClr').onclick=()=>{CF=[];drawCF()};
+ $('cGo').onclick=async()=>{const m=$('m4');$('cGo').disabled=true;m.className='msg';m.textContent='Uploading…';let okc=0,bad=0;
+  for(const f of CF.filter(cOK)){try{await api('admin?action=import',{force:$('cForce').checked,test:Object.assign({},f.t,{kind:'chapter',published:$('cPub').checked}),questions:f.qs});f.done=1;okc++}catch(x){f.res='<span class="bad">'+esc(x.message)+'</span>';bad++}drawCF()}
+  CF=CF.filter(f=>!f.done);m.className='msg '+(bad?'bad':'ok');m.textContent=okc+' chapter test'+(okc===1?'':'s')+' uploaded'+(bad?', '+bad+' failed (see the list)':'')+'.';
+  if(okc)setTimeout(()=>tab==='chap'&&vChap(),900);else drawCF()};
+ if($('cQ'))$('cQ').oninput=e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#cList tr[data-id]').forEach(r=>r.hidden=!!q&&!r.dataset.s.includes(q));document.querySelectorAll('#cList details.cg').forEach(d=>{d.hidden=!!q&&!d.querySelector('tr[data-id]:not([hidden])')})};
+ document.querySelectorAll('#cList tr[data-id]').forEach(tr=>{
+  tr.querySelector('.sv').onclick=async()=>{try{const fr=tr.querySelector('.fre');await api('admin?action=settings',{id:tr.dataset.id,patch:{title:tr.querySelector('.ti').value.trim()||undefined,published:tr.querySelector('.pub').checked,...(((fr.checked?1:0)!==+fr.dataset.was)?{is_free:fr.checked}:{})}});$('m5').className='msg ok';$('m5').textContent='Saved '+tr.dataset.id+'.';setTimeout(()=>tab==='chap'&&vChap(),700)}catch(e){$('m5').className='msg bad';$('m5').textContent=e.message}};
+  tr.querySelector('.dt').onclick=()=>detail(tr.dataset.id)});
+ document.querySelectorAll('#cList .bulk').forEach(b=>b.onclick=async e=>{e.preventDefault();const g=b.closest('details'),v=b.dataset.v==='1',ids=[...g.querySelectorAll('tr[data-id]')].map(r=>r.dataset.id);
+  if(!confirm((v?'Publish all ':'Hide all ')+ids.length+' tests in "'+g.dataset.g+'"?'))return;
+  try{for(const id of ids)await api('admin?action=settings',{id,patch:{published:v}});$('m5').className='msg ok';$('m5').textContent=ids.length+' tests '+(v?'published':'hidden')+'.';vChap()}catch(x){$('m5').className='msg bad';$('m5').textContent=x.message}})}
 
 /* ---------- Payments ---------- */
 async function vPay(){

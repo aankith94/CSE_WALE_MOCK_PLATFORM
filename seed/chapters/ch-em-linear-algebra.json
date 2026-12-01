@@ -1,0 +1,812 @@
+{
+ "test": {
+  "id": "ch-em-linear-algebra",
+  "title": "Linear Algebra",
+  "subtitle": "Engineering Mathematics · 72 seconds per question · +3 / −1",
+  "duration_min": 60,
+  "grp": "Engineering Mathematics",
+  "sort": 1
+ },
+ "questions": [
+  {
+   "n": 1,
+   "s": "Determinants & Matrix Algebra",
+   "q": "A is a 3×3 matrix with |A| = 4. The value of |adj(A)| is",
+   "c": "",
+   "o": [
+    "4",
+    "64",
+    "16",
+    "12"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "|adj A| = |A|^{n−1} = 4² = 16.",
+   "key": ""
+  },
+  {
+   "n": 2,
+   "s": "Determinants & Matrix Algebra",
+   "q": "A is a 4×4 matrix with |A| = 3. The value of |2A| is",
+   "c": "",
+   "o": [
+    "48",
+    "6",
+    "24",
+    "192"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "|kA| = k^{n}|A| = 2⁴ · 3 = 48.",
+   "key": ""
+  },
+  {
+   "n": 3,
+   "s": "Determinants & Matrix Algebra",
+   "q": "A and B are 3×3 matrices with |A| = 2 and |B| = 3. The value of |2AB^{−1}| is",
+   "c": "",
+   "o": [
+    "4/3",
+    "16/3",
+    "12",
+    "32/3"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "|2AB^{−1}| = 2³ · |A| / |B| = 8 · 2/3 = 16/3.",
+   "key": ""
+  },
+  {
+   "n": 4,
+   "s": "Determinants & Matrix Algebra",
+   "q": "The value of the determinant |1 1 1; 1 2 3; 1 4 9| is",
+   "c": "",
+   "o": [
+    "1",
+    "4",
+    "6",
+    "2"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "Vandermonde with x = 1, 2, 3: (2−1)(3−1)(3−2) = 2.",
+   "key": ""
+  },
+  {
+   "n": 5,
+   "s": "Determinants & Matrix Algebra",
+   "q": "A is a 4×4 matrix whose diagonal entries are all 3 and every other entry is 1. Then |A| equals",
+   "c": "",
+   "o": [
+    "24",
+    "32",
+    "48",
+    "96"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "(a + (n−1)b)(a − b)^{n−1} = (3 + 3)(2)³ = 48. Eigenvalues 6, 2, 2, 2.",
+   "key": ""
+  },
+  {
+   "n": 6,
+   "s": "Rank & Linear Systems",
+   "q": "The rank of the matrix [1 2 3; 2 4 6; 3 6 9] is",
+   "c": "",
+   "o": [
+    "0",
+    "2",
+    "3",
+    "1"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "Every row is a multiple of (1, 2, 3), so rank 1.",
+   "key": ""
+  },
+  {
+   "n": 7,
+   "s": "Rank & Linear Systems",
+   "q": "The rank of the matrix [1 2 3; 4 5 6; 7 8 9] is",
+   "c": "",
+   "o": [
+    "1",
+    "3",
+    "0",
+    "2"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "R2 − 4R1, R3 − 7R1, then R3 − 2R2 = 0. Two non-zero rows: rank 2.",
+   "key": ""
+  },
+  {
+   "n": 8,
+   "s": "Rank & Linear Systems",
+   "q": "A is a 3×4 real matrix. The minimum possible dimension of its null space is",
+   "c": "",
+   "o": [
+    "0",
+    "2",
+    "1",
+    "3"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "rank ≤ 3, so nullity = 4 − rank ≥ 1.",
+   "key": ""
+  },
+  {
+   "n": 9,
+   "s": "Rank & Linear Systems",
+   "q": "The system x + y + z = 6, x + 2y + 3z = 10, x + 2y + λz = μ has infinitely many solutions when",
+   "c": "",
+   "o": [
+    "λ = 3 and μ = 10",
+    "λ = 3 and μ ≠ 10",
+    "λ ≠ 3 and any μ",
+    "λ = 2 and μ = 10"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "R3 − R2 gives (λ − 3)z = μ − 10. Infinite solutions need both sides zero: λ = 3, μ = 10.",
+   "key": ""
+  },
+  {
+   "n": 10,
+   "s": "Rank & Linear Systems",
+   "q": "The homogeneous system with coefficient matrix [1 2 3; 2 3 4; 3 5 7] has how many linearly independent solutions?",
+   "c": "",
+   "o": [
+    "0",
+    "2",
+    "3",
+    "1"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "R3 = R1 + R2, so rank 2 and nullity 3 − 2 = 1.",
+   "key": ""
+  },
+  {
+   "n": 11,
+   "s": "Rank & Linear Systems",
+   "q": "A system of 5 equations in 4 unknowns has rank(A) = 3 and rank([A|b]) = 4. The system has",
+   "c": "",
+   "o": [
+    "a unique solution",
+    "infinitely many solutions",
+    "no solution",
+    "exactly two solutions"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "rank(A) < rank([A|b]) means the system is inconsistent.",
+   "key": ""
+  },
+  {
+   "n": 12,
+   "s": "Rank & Linear Systems",
+   "q": "A is a 4×6 real matrix and Ax = 0. Which statement is always true?",
+   "c": "",
+   "o": [
+    "Only the trivial solution exists",
+    "There are at least 2 linearly independent solutions",
+    "There is exactly one independent solution",
+    "There are exactly 2 independent solutions"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "rank ≤ 4, so nullity = 6 − rank ≥ 2.",
+   "key": ""
+  },
+  {
+   "n": 13,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "The eigenvalues of A = [4 1; 2 3] are",
+   "c": "",
+   "o": [
+    "2 and 5",
+    "1 and 6",
+    "3 and 4",
+    "−2 and 5"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "tr = 7, |A| = 10, so λ² − 7λ + 10 = 0, λ = 2, 5.",
+   "key": ""
+  },
+  {
+   "n": 14,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A is 3×3 with eigenvalues 1, 2, 3. The value of |A² + I| is",
+   "c": "",
+   "o": [
+    "36",
+    "100",
+    "50",
+    "60"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "Eigenvalues of A² + I: 2, 5, 10. Product = 100.",
+   "key": ""
+  },
+  {
+   "n": 15,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A is 3×3 with eigenvalues 2, 3, −1. Then tr(A^{−1}) equals",
+   "c": "",
+   "o": [
+    "1/6",
+    "5/6",
+    "0",
+    "−1/6"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "1/2 + 1/3 − 1 = −1/6.",
+   "key": ""
+  },
+  {
+   "n": 16,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A is 3×3 with eigenvalues 1, 2, 4. The eigenvalues of adj(A) are",
+   "c": "",
+   "o": [
+    "1, 2, 4",
+    "1, 1/2, 1/4",
+    "8, 4, 2",
+    "7, 6, 4"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "|A| = 8 and adj A = |A|A^{−1}, so eigenvalues are 8/λ = 8, 4, 2.",
+   "key": ""
+  },
+  {
+   "n": 17,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A = [1 2 3; 0 4 5; 0 0 6]. The sum of the squares of its eigenvalues is",
+   "c": "",
+   "o": [
+    "37",
+    "11",
+    "121",
+    "53"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "Triangular: eigenvalues 1, 4, 6. 1 + 16 + 36 = 53.",
+   "key": ""
+  },
+  {
+   "n": 18,
+   "s": "Special Matrices, Cayley–Hamilton & Diagonalisation",
+   "q": "A is a 3×3 real matrix with A² = A and tr(A) = 2. Then rank(A) is",
+   "c": "",
+   "o": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "For an idempotent matrix, rank = trace = 2.",
+   "key": ""
+  },
+  {
+   "n": 19,
+   "s": "Special Matrices, Cayley–Hamilton & Diagonalisation",
+   "q": "A is a 3×3 matrix with A³ = 0 and A² ≠ 0. Which statement is correct?",
+   "c": "",
+   "o": [
+    "A is diagonalisable",
+    "A is invertible",
+    "A has eigenvalue 1",
+    "A is not diagonalisable and all its eigenvalues are 0"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "A³ = 0 forces λ³ = 0, so every λ = 0. A diagonalisable nilpotent matrix would be 0, but A ≠ 0.",
+   "key": ""
+  },
+  {
+   "n": 20,
+   "s": "Special Matrices, Cayley–Hamilton & Diagonalisation",
+   "q": "For A = [1 2; 3 4], Cayley–Hamilton gives A^{−1} equal to",
+   "c": "",
+   "o": [
+    "(A + 5I)/2",
+    "(A − 5I)/2",
+    "(5I − A)/2",
+    "2(A − 5I)"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "p(λ) = λ² − 5λ − 2, so A² − 5A − 2I = 0 ⇒ A(A − 5I) = 2I ⇒ A^{−1} = (A − 5I)/2.",
+   "key": ""
+  },
+  {
+   "n": 21,
+   "s": "Special Matrices, Cayley–Hamilton & Diagonalisation",
+   "q": "For A = [1 2; 3 4], the matrix A³ equals",
+   "c": "",
+   "o": [
+    "25A + 2I",
+    "27A + 10I",
+    "5A + 10I",
+    "27A + 2I"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "A² = 5A + 2I. A³ = 5A² + 2A = 5(5A + 2I) + 2A = 27A + 10I.",
+   "key": ""
+  },
+  {
+   "n": 22,
+   "s": "Special Matrices, Cayley–Hamilton & Diagonalisation",
+   "q": "A = [5 0 0; 0 5 1; 0 0 5] has how many linearly independent eigenvectors?",
+   "c": "",
+   "o": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "A − 5I has rank 1, so nullity 3 − 1 = 2. Algebraic multiplicity 3, geometric 2: not diagonalisable.",
+   "key": ""
+  },
+  {
+   "n": 23,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "The largest eigenvalue of the matrix [2 −1 0; −1 2 −1; 0 −1 2] is",
+   "c": "",
+   "o": [
+    "2 + √2",
+    "3",
+    "4",
+    "2√2"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Eigenvalues 2 + 2cos(kπ/4) = 2 + √2, 2, 2 − √2 (trace 6 ✓).",
+   "key": ""
+  },
+  {
+   "n": 24,
+   "s": "Special Matrices, Cayley–Hamilton & Diagonalisation",
+   "q": "A is a 3×3 real orthogonal matrix with |A| = 1. Then one of its eigenvalues is",
+   "c": "",
+   "o": [
+    "−1",
+    "0",
+    "1",
+    "i"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "|λ| = 1. Complex eigenvalues pair up with product 1, so the remaining real eigenvalue must be 1 for the product to equal |A| = 1.",
+   "key": ""
+  },
+  {
+   "n": 25,
+   "s": "Special Matrices, Cayley–Hamilton & Diagonalisation",
+   "q": "The determinant of any 3×3 real skew-symmetric matrix is",
+   "c": "",
+   "o": [
+    "1",
+    "0",
+    "always positive",
+    "equal to its trace plus 1"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "|A| = |A^{T}| = |−A| = (−1)³|A| = −|A| ⇒ |A| = 0.",
+   "key": ""
+  },
+  {
+   "n": 26,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "The eigenvalues of the real matrix [0 −1; 1 0] are",
+   "c": "",
+   "o": [
+    "i and −i",
+    "1 and −1",
+    "0 and 0",
+    "1 and 1"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "tr = 0, |A| = 1 ⇒ λ² + 1 = 0.",
+   "key": ""
+  },
+  {
+   "n": 27,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A is 2×2 with eigenvalues 2 and 3. The eigenvalues of A² − 3A + I are",
+   "c": "",
+   "o": [
+    "−1 and 1",
+    "1 and 3",
+    "−1 and 3",
+    "2 and 3"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "p(λ) = λ² − 3λ + 1: p(2) = −1, p(3) = 1.",
+   "key": ""
+  },
+  {
+   "n": 28,
+   "s": "Rank & Linear Systems",
+   "q": "A is a 5×5 matrix with rank 3. Then rank(adj A) is",
+   "c": "",
+   "o": [
+    "1",
+    "3",
+    "5",
+    "0"
+   ],
+   "a": 3,
+   "d": "Hard",
+   "sol": "rank ≤ n − 2 = 3 ⇒ every 4×4 minor vanishes ⇒ adj A = 0.",
+   "key": ""
+  },
+  {
+   "n": 29,
+   "s": "Determinants & Matrix Algebra",
+   "q": "A is a 3×3 matrix with |A| = 2. Then |adj(adj(A))| equals",
+   "c": "",
+   "o": [
+    "16",
+    "4",
+    "8",
+    "32"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "|adj(adj A)| = |A|^{(n−1)²} = 2⁴ = 16.",
+   "key": ""
+  },
+  {
+   "n": 30,
+   "s": "Rank & Linear Systems",
+   "q": "Which statement is FALSE for an invertible n×n matrix A?",
+   "c": "",
+   "o": [
+    "rank(A) = n",
+    "The columns of A are linearly independent",
+    "0 is an eigenvalue of A",
+    "Ax = b has a unique solution for every b"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "Invertible ⇔ |A| ≠ 0 ⇔ no zero eigenvalue.",
+   "key": ""
+  },
+  {
+   "n": 31,
+   "s": "Determinants & Matrix Algebra",
+   "q": "A and B are n×n matrices with AB = I. Then",
+   "c": "",
+   "o": [
+    "BA = I",
+    "BA = 0",
+    "A is singular",
+    "B is singular"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "For square matrices AB = I ⇒ B = A^{−1} ⇒ BA = I.",
+   "key": ""
+  },
+  {
+   "n": 32,
+   "s": "Rank & Linear Systems",
+   "q": "A and B are non-zero 3×3 matrices with AB = 0. Which pair (rank A, rank B) is impossible?",
+   "c": "",
+   "o": [
+    "(1, 1)",
+    "(2, 2)",
+    "(1, 2)",
+    "(2, 1)"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "AB = 0 ⇒ rank A + rank B ≤ 3. (2, 2) sums to 4.",
+   "key": ""
+  },
+  {
+   "n": 33,
+   "s": "Determinants & Matrix Algebra",
+   "q": "The determinant |1 2 3; 4 5 6; 7 8 10| equals",
+   "c": "",
+   "o": [
+    "3",
+    "0",
+    "−3",
+    "−9"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "R2 − 4R1, R3 − 7R1: 1·[(−3)(−11) − (−6)(−6)] = 33 − 36 = −3.",
+   "key": ""
+  },
+  {
+   "n": 34,
+   "s": "Determinants & Matrix Algebra",
+   "q": "The determinant of [2 1 5 7; 3 4 6 8; 0 0 1 2; 0 0 3 5] is",
+   "c": "",
+   "o": [
+    "5",
+    "−5",
+    "10",
+    "0"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "Block upper-triangular: |2 1; 3 4| · |1 2; 3 5| = 5 · (−1) = −5.",
+   "key": ""
+  },
+  {
+   "n": 35,
+   "s": "Determinants & Matrix Algebra",
+   "q": "The value of |1 2 3; 2 3 1; 3 1 2| is",
+   "c": "",
+   "o": [
+    "18",
+    "−18",
+    "0",
+    "−6"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "1(6 − 1) − 2(4 − 3) + 3(2 − 9) = 5 − 2 − 21 = −18.",
+   "key": ""
+  },
+  {
+   "n": 36,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "The eigenvalues of the 3×3 matrix with every entry equal to 1 are",
+   "c": "",
+   "o": [
+    "1, 1, 1",
+    "3, 3, 3",
+    "1, 0, 0",
+    "3, 0, 0"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "Rank 1, trace 3: one eigenvalue 3 and the rest 0.",
+   "key": ""
+  },
+  {
+   "n": 37,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A = [1 2; 2 1]. The (1,1) entry of A^{10} is",
+   "c": "",
+   "o": [
+    "29524",
+    "59049",
+    "29525",
+    "59050"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "Eigenvalues 3 and −1: entry = (3^{10} + (−1)^{10})/2 = (59049 + 1)/2 = 29525.",
+   "key": ""
+  },
+  {
+   "n": 38,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "The matrix [1 k; k 4] is positive definite if and only if",
+   "c": "",
+   "o": [
+    "k < 4",
+    "k > 2",
+    "−2 < k < 2",
+    "|k| < 4"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "Leading minors: 1 > 0 and 4 − k² > 0 ⇒ |k| < 2.",
+   "key": ""
+  },
+  {
+   "n": 39,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A is 3×3 with eigenvalues 1, 2, 3. Then |A + A^{−1}| equals",
+   "c": "",
+   "o": [
+    "10",
+    "25/3",
+    "50/3",
+    "5"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "Eigenvalues of A + A^{−1}: 2, 5/2, 10/3. Product = 50/3.",
+   "key": ""
+  },
+  {
+   "n": 40,
+   "s": "Rank & Linear Systems",
+   "q": "The dimension of the span of (1, 2, 3), (2, 4, 6) and (1, 0, 1) is",
+   "c": "",
+   "o": [
+    "1",
+    "3",
+    "0",
+    "2"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "(2, 4, 6) = 2(1, 2, 3). (1, 0, 1) is independent of (1, 2, 3). Dimension 2.",
+   "key": ""
+  },
+  {
+   "n": 41,
+   "s": "Rank & Linear Systems",
+   "q": "A is the 4×4 matrix with entries a_{ij} = i + j. Its rank is",
+   "c": "",
+   "o": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "a_{ij} = i·1 + 1·j is a sum of two rank-1 matrices, and the minor |2 3; 3 4| = −1 ≠ 0. Rank 2.",
+   "key": ""
+  },
+  {
+   "n": 42,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "u = (1, 2, 3)^{T} and v = (1, 1, 1)^{T}. The eigenvalues of the 3×3 matrix uv^{T} are",
+   "c": "",
+   "o": [
+    "1, 2, 3",
+    "6, 0, 0",
+    "6, 6, 0",
+    "0, 0, 0"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "Rank 1: one non-zero eigenvalue = tr = v^{T}u = 6. The rest are 0.",
+   "key": ""
+  },
+  {
+   "n": 43,
+   "s": "Rank & Linear Systems",
+   "q": "x + y + z = 0, x + 2y + 3z = 0, x + 3y + kz = 0 has a non-trivial solution only when k equals",
+   "c": "",
+   "o": [
+    "3",
+    "4",
+    "6",
+    "5"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "|1 1 1; 1 2 3; 1 3 k| = (2k − 9) − (k − 3) + 1 = k − 5 = 0.",
+   "key": ""
+  },
+  {
+   "n": 44,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A is 3×3 with eigenvalues 1, −1, 2. Then tr(A³) equals",
+   "c": "",
+   "o": [
+    "8",
+    "2",
+    "6",
+    "10"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "1 + (−1) + 8 = 8.",
+   "key": ""
+  },
+  {
+   "n": 45,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A = [0.5 0.5; 0.2 0.8] has eigenvalue 1. The other eigenvalue is",
+   "c": "",
+   "o": [
+    "0.7",
+    "0.3",
+    "0.5",
+    "1.3"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "Trace = 1.3 ⇒ other eigenvalue = 0.3 (|A| = 0.3 ✓).",
+   "key": ""
+  },
+  {
+   "n": 46,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A 3×3 matrix has trace 6, sum of principal 2×2 minors 11 and determinant 6. Its eigenvalues are",
+   "c": "",
+   "o": [
+    "1, 2, 3",
+    "1, 1, 4",
+    "2, 2, 2",
+    "0, 2, 4"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "λ³ − 6λ² + 11λ − 6 = (λ − 1)(λ − 2)(λ − 3).",
+   "key": ""
+  },
+  {
+   "n": 47,
+   "s": "Special Matrices, Cayley–Hamilton & Diagonalisation",
+   "q": "A is a real 3×3 matrix with A³ − 6A² + 11A − 6I = 0. Which value can det(A) NOT take?",
+   "c": "",
+   "o": [
+    "6",
+    "5",
+    "9",
+    "12"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "Eigenvalues lie in {1, 2, 3}. Possible products of three of them: 1, 2, 3, 4, 6, 8, 9, 12, 18, 27. Not 5.",
+   "key": ""
+  },
+  {
+   "n": 48,
+   "s": "Special Matrices, Cayley–Hamilton & Diagonalisation",
+   "q": "The minimal polynomial of diag(2, 2, 3) is",
+   "c": "",
+   "o": [
+    "(λ − 2)²(λ − 3)",
+    "(λ − 2)(λ − 3)",
+    "(λ − 2)(λ − 3)²",
+    "(λ − 2)²"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "Diagonal matrices have a minimal polynomial with each distinct eigenvalue once.",
+   "key": ""
+  },
+  {
+   "n": 49,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "Which property is NOT necessarily preserved when A is replaced by the similar matrix B = P^{−1}AP?",
+   "c": "",
+   "o": [
+    "Eigenvalues",
+    "Trace",
+    "Determinant",
+    "Eigenvectors"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "Eigenvectors of B are P^{−1}x, which differ from those of A.",
+   "key": ""
+  },
+  {
+   "n": 50,
+   "s": "Eigenvalues & Eigenvectors",
+   "q": "A real 3×3 matrix has eigenvalues 2 and 1 + i. Then |A| equals",
+   "c": "",
+   "o": [
+    "4",
+    "2",
+    "6",
+    "2 + 2i"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Third eigenvalue is 1 − i. |A| = 2(1 + i)(1 − i) = 2 · 2 = 4.",
+   "key": ""
+  }
+ ]
+}

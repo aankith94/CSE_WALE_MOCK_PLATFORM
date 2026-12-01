@@ -1,0 +1,812 @@
+{
+ "test": {
+  "id": "ch-em-prob-calc",
+  "title": "Probability, Statistics, Calculus & Numerical Methods",
+  "subtitle": "Engineering Mathematics · 72 seconds per question · +3 / −1",
+  "duration_min": 60,
+  "grp": "Engineering Mathematics",
+  "sort": 2
+ },
+ "questions": [
+  {
+   "n": 1,
+   "s": "Probability",
+   "q": "Two fair dice are thrown. The probability that the sum is 8 is",
+   "c": "",
+   "o": [
+    "1/6",
+    "1/9",
+    "5/36",
+    "7/36"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "Favourable: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 out of 36.",
+   "key": ""
+  },
+  {
+   "n": 2,
+   "s": "Probability",
+   "q": "P(A) = 0.4, P(B) = 0.5 and P(A∩B) = 0.2. Then P(A∪B) is",
+   "c": "",
+   "o": [
+    "0.9",
+    "0.6",
+    "0.7",
+    "0.3"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "0.4 + 0.5 − 0.2 = 0.7.",
+   "key": ""
+  },
+  {
+   "n": 3,
+   "s": "Probability",
+   "q": "A and B are independent with P(A) = 0.3 and P(B) = 0.4. Then P(A∪B) is",
+   "c": "",
+   "o": [
+    "0.7",
+    "0.12",
+    "0.58",
+    "0.42"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "P(A) + P(B) − P(A)P(B) = 0.7 − 0.12 = 0.58.",
+   "key": ""
+  },
+  {
+   "n": 4,
+   "s": "Probability",
+   "q": "Machine A makes 60% of the items and machine B makes 40%. 2% of A's items and 5% of B's items are defective. A randomly chosen item is defective. The probability that it came from A is",
+   "c": "",
+   "o": [
+    "3/5",
+    "1/4",
+    "5/8",
+    "3/8"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "Bayes: (0.6·0.02)/(0.6·0.02 + 0.4·0.05) = 0.012/0.032 = 3/8.",
+   "key": ""
+  },
+  {
+   "n": 5,
+   "s": "Probability",
+   "q": "Three fair coins are tossed. Given that at least one head appears, the probability that at least two heads appear is",
+   "c": "",
+   "o": [
+    "1/2",
+    "3/7",
+    "3/4",
+    "4/7"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "P(≥ 2 H) = 4/8 and P(≥ 1 H) = 7/8. Ratio = 4/7.",
+   "key": ""
+  },
+  {
+   "n": 6,
+   "s": "Probability",
+   "q": "Two cards are drawn without replacement from a 52-card deck. The probability that both are aces is",
+   "c": "",
+   "o": [
+    "1/169",
+    "1/26",
+    "2/221",
+    "1/221"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "(4/52)(3/51) = 12/2652 = 1/221.",
+   "key": ""
+  },
+  {
+   "n": 7,
+   "s": "Probability",
+   "q": "Two fair dice are thrown. Given that the sum is even, the probability that both numbers are odd is",
+   "c": "",
+   "o": [
+    "1/2",
+    "1/3",
+    "2/3",
+    "1/4"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Even sum: 18 outcomes, of which 9 are (odd, odd) and 9 are (even, even). 9/18 = 1/2.",
+   "key": ""
+  },
+  {
+   "n": 8,
+   "s": "Probability",
+   "q": "A fair coin is tossed 4 times. The probability that no two consecutive tosses are both heads is",
+   "c": "",
+   "o": [
+    "1/2",
+    "3/8",
+    "5/8",
+    "7/16"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "Sequences of length 4 with no HH: 8 (counts 2, 3, 5, 8 for lengths 1–4). 8/16 = 1/2.",
+   "key": ""
+  },
+  {
+   "n": 9,
+   "s": "Probability",
+   "q": "P(A) = 0.5, P(B) = 0.6 and P(A∩B) = 0.3. The probability that exactly one of A and B occurs is",
+   "c": "",
+   "o": [
+    "0.8",
+    "0.3",
+    "0.5",
+    "0.6"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "P(A) + P(B) − 2P(A∩B) = 1.1 − 0.6 = 0.5.",
+   "key": ""
+  },
+  {
+   "n": 10,
+   "s": "Probability",
+   "q": "Two mutually exclusive events A and B, each with non-zero probability, are always",
+   "c": "",
+   "o": [
+    "dependent",
+    "independent",
+    "exhaustive",
+    "equally likely"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "P(A∩B) = 0 but P(A)P(B) > 0, so P(A∩B) ≠ P(A)P(B): dependent.",
+   "key": ""
+  },
+  {
+   "n": 11,
+   "s": "Probability",
+   "q": "Urn 1 has 3 red and 2 blue balls and urn 2 has 1 red and 4 blue balls. An urn is chosen at random and a ball is drawn. If the ball is red, the probability that it came from urn 1 is",
+   "c": "",
+   "o": [
+    "3/5",
+    "1/2",
+    "3/4",
+    "2/5"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "P(red) = ½·3/5 + ½·1/5 = 2/5. P(urn 1 | red) = (3/10)/(2/5) = 3/4.",
+   "key": ""
+  },
+  {
+   "n": 12,
+   "s": "Probability",
+   "q": "A fair die is rolled repeatedly until a 6 appears. The probability that the first 6 occurs on an even-numbered roll is",
+   "c": "",
+   "o": [
+    "6/11",
+    "5/11",
+    "1/2",
+    "1/6"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "Σ over even k of (5/6)^{k−1}(1/6) = (5/36)/(1 − 25/36) = 5/11.",
+   "key": ""
+  },
+  {
+   "n": 13,
+   "s": "Probability",
+   "q": "The probability of getting at least one six in 4 throws of a fair die is",
+   "c": "",
+   "o": [
+    "625/1296",
+    "671/1296",
+    "2/3",
+    "1/1296"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "1 − (5/6)⁴ = 1 − 625/1296 = 671/1296.",
+   "key": ""
+  },
+  {
+   "n": 14,
+   "s": "Probability",
+   "q": "Two distinct numbers are chosen at random from 1, 2, …, 10. The probability that their product is even is",
+   "c": "",
+   "o": [
+    "5/9",
+    "7/9",
+    "2/3",
+    "8/9"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "1 − P(both odd) = 1 − (5/10)(4/9) = 1 − 2/9 = 7/9.",
+   "key": ""
+  },
+  {
+   "n": 15,
+   "s": "Probability",
+   "q": "In the Monty Hall problem (3 doors, the host always opens a goat door you did not pick), the probability of winning by switching is",
+   "c": "",
+   "o": [
+    "1/2",
+    "2/3",
+    "1/3",
+    "1"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "The first pick is right with probability 1/3, so switching wins with 2/3.",
+   "key": ""
+  },
+  {
+   "n": 16,
+   "s": "Probability",
+   "q": "A and B are independent, P(A) = 0.4 and P(A∪B) = 0.76. Then P(B) equals",
+   "c": "",
+   "o": [
+    "0.6",
+    "0.36",
+    "0.4",
+    "0.5"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "0.76 = 0.4 + p − 0.4p ⇒ 0.6p = 0.36 ⇒ p = 0.6.",
+   "key": ""
+  },
+  {
+   "n": 17,
+   "s": "Distributions & Expectation",
+   "q": "X follows a Binomial(10, 0.3) distribution. Var(X) is",
+   "c": "",
+   "o": [
+    "3",
+    "0.21",
+    "7",
+    "2.1"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "npq = 10 · 0.3 · 0.7 = 2.1.",
+   "key": ""
+  },
+  {
+   "n": 18,
+   "s": "Distributions & Expectation",
+   "q": "X ~ Binomial(n, p) has mean 12 and variance 8. Then n equals",
+   "c": "",
+   "o": [
+    "24",
+    "36",
+    "18",
+    "12"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "np = 12 and npq = 8 ⇒ q = 2/3, p = 1/3, n = 36.",
+   "key": ""
+  },
+  {
+   "n": 19,
+   "s": "Distributions & Expectation",
+   "q": "X is a Poisson(λ) variable with P(X = 1) = P(X = 2). Then λ equals",
+   "c": "",
+   "o": [
+    "1",
+    "3",
+    "2",
+    "0.5"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "λe^{−λ} = (λ²/2)e^{−λ} ⇒ λ = 2.",
+   "key": ""
+  },
+  {
+   "n": 20,
+   "s": "Distributions & Expectation",
+   "q": "The expected number of throws of a fair die needed to get the first six is",
+   "c": "",
+   "o": [
+    "5",
+    "36/5",
+    "7/2",
+    "6"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "Geometric with p = 1/6: mean 1/p = 6.",
+   "key": ""
+  },
+  {
+   "n": 21,
+   "s": "Distributions & Expectation",
+   "q": "X is exponentially distributed with mean 5. Then P(X > 10 | X > 4) equals",
+   "c": "",
+   "o": [
+    "e^{−1.2}",
+    "e^{−2}",
+    "e^{−0.8}",
+    "1 − e^{−1.2}"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Memoryless: P(X > 6) = e^{−6/5} = e^{−1.2}.",
+   "key": ""
+  },
+  {
+   "n": 22,
+   "s": "Distributions & Expectation",
+   "q": "The variance of a random variable uniformly distributed on [0, 6] is",
+   "c": "",
+   "o": [
+    "1.5",
+    "6",
+    "9",
+    "3"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "(b − a)²/12 = 36/12 = 3.",
+   "key": ""
+  },
+  {
+   "n": 23,
+   "s": "Distributions & Expectation",
+   "q": "X ~ N(50, 25). Given P(Z > 2) ≈ 0.0228, the probability P(X > 60) is approximately",
+   "c": "",
+   "o": [
+    "0.0456",
+    "0.1587",
+    "0.0013",
+    "0.0228"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "σ = 5, so z = (60 − 50)/5 = 2 and P(Z > 2) ≈ 0.0228.",
+   "key": ""
+  },
+  {
+   "n": 24,
+   "s": "Distributions & Expectation",
+   "q": "E(X) = 3 and Var(X) = 2. Then E[(2X + 1)²] equals",
+   "c": "",
+   "o": [
+    "49",
+    "41",
+    "61",
+    "57"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "Var(2X + 1) = 8 and E(2X + 1) = 7, so E[(2X + 1)²] = 8 + 49 = 57.",
+   "key": ""
+  },
+  {
+   "n": 25,
+   "s": "Distributions & Expectation",
+   "q": "A random permutation of n distinct elements is chosen. The expected number of fixed points (positions where element i is in place i) is",
+   "c": "",
+   "o": [
+    "1",
+    "n",
+    "n/2",
+    "1/n"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "Sum of n indicators, each with probability 1/n. Expectation = n · (1/n) = 1.",
+   "key": ""
+  },
+  {
+   "n": 26,
+   "s": "Distributions & Expectation",
+   "q": "A collector needs all 4 distinct coupons and each draw gives a coupon uniformly at random. The expected number of draws is",
+   "c": "",
+   "o": [
+    "25/3",
+    "8",
+    "10",
+    "25/4"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "4(1 + 1/2 + 1/3 + 1/4) = 4 · 25/12 = 25/3.",
+   "key": ""
+  },
+  {
+   "n": 27,
+   "s": "Distributions & Expectation",
+   "q": "X and Y are independent with Var(X) = 4 and Var(Y) = 9. Then Var(2X − 3Y) equals",
+   "c": "",
+   "o": [
+    "−49",
+    "25",
+    "73",
+    "97"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "4 · 4 + 9 · 9 = 16 + 81 = 97 (variances add; the sign disappears).",
+   "key": ""
+  },
+  {
+   "n": 28,
+   "s": "Distributions & Expectation",
+   "q": "Two fair dice are thrown. The expected value of the larger of the two numbers is",
+   "c": "",
+   "o": [
+    "7/2",
+    "161/36",
+    "4",
+    "91/36"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "P(max = k) = (2k − 1)/36. Σ k(2k − 1)/36 = (1 + 6 + 15 + 28 + 45 + 66)/36 = 161/36 ≈ 4.47.",
+   "key": ""
+  },
+  {
+   "n": 29,
+   "s": "Statistics",
+   "q": "The mean of 5 numbers is 8. A sixth number 14 is added. The new mean is",
+   "c": "",
+   "o": [
+    "8.5",
+    "10",
+    "11",
+    "9"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "(5 · 8 + 14)/6 = 54/6 = 9.",
+   "key": ""
+  },
+  {
+   "n": 30,
+   "s": "Statistics",
+   "q": "The (population) variance of the numbers 1, 2, …, 10 is",
+   "c": "",
+   "o": [
+    "8.25",
+    "8.5",
+    "9.25",
+    "7.5"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "(n² − 1)/12 = 99/12 = 8.25.",
+   "key": ""
+  },
+  {
+   "n": 31,
+   "s": "Statistics",
+   "q": "Data x has mean 4 and variance 5. For y = 3x + 2, the variance of y is",
+   "c": "",
+   "o": [
+    "15",
+    "47",
+    "45",
+    "135"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "Var(ax + b) = a²Var(x) = 9 · 5 = 45. The shift b does not change the variance.",
+   "key": ""
+  },
+  {
+   "n": 32,
+   "s": "Statistics",
+   "q": "For a moderately skewed distribution the mean is 20 and the median is 18. By the empirical relation, the mode is",
+   "c": "",
+   "o": [
+    "16",
+    "19",
+    "14",
+    "22"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "Mode = 3 Median − 2 Mean = 54 − 40 = 14.",
+   "key": ""
+  },
+  {
+   "n": 33,
+   "s": "Statistics",
+   "q": "Group 1 has 10 items with mean 5 and variance 4. Group 2 has 20 items with mean 8 and variance 1. The variance of the combined 30 items is",
+   "c": "",
+   "o": [
+    "2",
+    "2.5",
+    "4",
+    "3.5"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "Combined mean = 7. Variance = [10(4 + 2²) + 20(1 + 1²)]/30 = 120/30 = 4.",
+   "key": ""
+  },
+  {
+   "n": 34,
+   "s": "Statistics",
+   "q": "In a regression analysis r = 0.8 and the regression coefficient of y on x is 0.4. The regression coefficient of x on y is",
+   "c": "",
+   "o": [
+    "0.32",
+    "1.6",
+    "2.0",
+    "0.64"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "b_{yx} · b_{xy} = r² = 0.64 ⇒ b_{xy} = 0.64/0.4 = 1.6.",
+   "key": ""
+  },
+  {
+   "n": 35,
+   "s": "Calculus",
+   "q": "lim_{x→0} sin(3x)/x equals",
+   "c": "",
+   "o": [
+    "1",
+    "0",
+    "3",
+    "1/3"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "sin(3x)/x = 3 · sin(3x)/(3x) → 3 · 1 = 3.",
+   "key": ""
+  },
+  {
+   "n": 36,
+   "s": "Calculus",
+   "q": "lim_{x→0} (1 − cos x)/x² equals",
+   "c": "",
+   "o": [
+    "1/2",
+    "1",
+    "0",
+    "2"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "1 − cos x ≈ x²/2 for small x.",
+   "key": ""
+  },
+  {
+   "n": 37,
+   "s": "Calculus",
+   "q": "lim_{x→∞} (1 + 2/x)^{x} equals",
+   "c": "",
+   "o": [
+    "e²",
+    "e",
+    "2e",
+    "1"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "(1 + k/x)^{x} → e^{k} with k = 2.",
+   "key": ""
+  },
+  {
+   "n": 38,
+   "s": "Calculus",
+   "q": "lim_{x→0} (e^{2x} − 1 − 2x)/x² equals",
+   "c": "",
+   "o": [
+    "1",
+    "2",
+    "4",
+    "1/2"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "e^{2x} = 1 + 2x + 2x² + …, so the numerator ≈ 2x². Limit = 2.",
+   "key": ""
+  },
+  {
+   "n": 39,
+   "s": "Calculus",
+   "q": "The number of points at which f(x) = |x − 1| + |x − 2| is not differentiable is",
+   "c": "",
+   "o": [
+    "2",
+    "0",
+    "1",
+    "3"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Corners occur exactly at x = 1 and x = 2.",
+   "key": ""
+  },
+  {
+   "n": 40,
+   "s": "Calculus",
+   "q": "The local maximum value of f(x) = x³ − 12x + 5 is",
+   "c": "",
+   "o": [
+    "21",
+    "5",
+    "−11",
+    "11"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "f′ = 3x² − 12 = 0 ⇒ x = ±2. f″(−2) = −12 < 0 ⇒ local max at x = −2: f(−2) = −8 + 24 + 5 = 21.",
+   "key": ""
+  },
+  {
+   "n": 41,
+   "s": "Calculus",
+   "q": "The value of ∫_{0}^{π/2} sin⁴x dx is",
+   "c": "",
+   "o": [
+    "π/4",
+    "3π/8",
+    "3π/16",
+    "π/16"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "Wallis, n = 4 (even): (3/4)(1/2)(π/2) = 3π/16.",
+   "key": ""
+  },
+  {
+   "n": 42,
+   "s": "Calculus",
+   "q": "The value of ∫_{−1}^{1} (x³ + x²) dx is",
+   "c": "",
+   "o": [
+    "0",
+    "2/3",
+    "4/3",
+    "1/2"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "x³ is odd, so it integrates to 0. ∫_{−1}^{1} x² dx = 2/3.",
+   "key": ""
+  },
+  {
+   "n": 43,
+   "s": "Calculus",
+   "q": "The value of ∫_{0}^{∞} x² e^{−x} dx is",
+   "c": "",
+   "o": [
+    "2",
+    "1",
+    "3",
+    "6"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Γ(3) = 2! = 2.",
+   "key": ""
+  },
+  {
+   "n": 44,
+   "s": "Numerical Methods",
+   "q": "Newton–Raphson for √10 with x_{0} = 3 gives x_{1} equal to",
+   "c": "",
+   "o": [
+    "7/2",
+    "31/10",
+    "13/4",
+    "19/6"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "x_{1} = ½(x_{0} + N/x_{0}) = ½(3 + 10/3) = 19/6.",
+   "key": ""
+  },
+  {
+   "n": 45,
+   "s": "Numerical Methods",
+   "q": "Which method has the highest order of convergence for a simple root?",
+   "c": "",
+   "o": [
+    "Bisection",
+    "Regula falsi",
+    "Secant",
+    "Newton–Raphson"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "Newton–Raphson is quadratic (order 2). Secant ≈ 1.618. Bisection and regula falsi are linear.",
+   "key": ""
+  },
+  {
+   "n": 46,
+   "s": "Numerical Methods",
+   "q": "The minimum number of bisection iterations needed to locate a root in [1, 2] with error less than 0.001 is",
+   "c": "",
+   "o": [
+    "8",
+    "10",
+    "9",
+    "1000"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "Need 1/2^{n} < 0.001 ⇒ 2^{n} > 1000 ⇒ n ≥ 10 (2⁹ = 512 is not enough).",
+   "key": ""
+  },
+  {
+   "n": 47,
+   "s": "Numerical Methods",
+   "q": "The trapezoidal rule with h = 1 applied to ∫_{0}^{2} x² dx gives",
+   "c": "",
+   "o": [
+    "8/3",
+    "3",
+    "2.5",
+    "4"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "(1/2)[0 + 2(1) + 4] = 3. (The exact value 8/3 is smaller since x² is convex.)",
+   "key": ""
+  },
+  {
+   "n": 48,
+   "s": "Numerical Methods",
+   "q": "Simpson's 1/3 rule with 2 sub-intervals applied to ∫_{0}^{1} x³ dx gives",
+   "c": "",
+   "o": [
+    "0.3125",
+    "0.25",
+    "0.375",
+    "0.2"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "h = 0.5: (0.5/3)[0 + 4(0.125) + 1] = 0.25. It is exact because Simpson's rule is exact for cubics.",
+   "key": ""
+  },
+  {
+   "n": 49,
+   "s": "Numerical Methods",
+   "q": "Euler's method for y′ = x + y with y(0) = 1 and h = 0.1 gives y(0.2) approximately equal to",
+   "c": "",
+   "o": [
+    "1.2",
+    "1.21",
+    "1.22",
+    "1.24"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "y_{1} = 1 + 0.1(0 + 1) = 1.1. y_{2} = 1.1 + 0.1(0.1 + 1.1) = 1.22.",
+   "key": ""
+  },
+  {
+   "n": 50,
+   "s": "Numerical Methods",
+   "q": "Which statement about Simpson's 1/3 rule is correct?",
+   "c": "",
+   "o": [
+    "It needs an odd number of sub-intervals",
+    "It needs an even number of sub-intervals and is exact for polynomials up to degree 3",
+    "It is exact only for polynomials up to degree 2",
+    "It needs the number of sub-intervals to be a multiple of 3"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "Simpson 1/3 fits parabolas over pairs of intervals (n even) and its error term involves f⁗, so cubics are integrated exactly. The multiple-of-3 rule belongs to Simpson 3/8.",
+   "key": ""
+  }
+ ]
+}

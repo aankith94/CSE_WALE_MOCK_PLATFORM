@@ -1,0 +1,812 @@
+{
+ "test": {
+  "id": "ch-em-discrete-2",
+  "title": "Discrete Mathematics II",
+  "subtitle": "Engineering Mathematics · 72 seconds per question · +3 / −1",
+  "duration_min": 60,
+  "grp": "Engineering Mathematics",
+  "sort": 4
+ },
+ "questions": [
+  {
+   "n": 1,
+   "s": "Recurrences",
+   "q": "The Fibonacci numbers satisfy F₁ = F₂ = 1 and F_{n} = F_{n−1} + F_{n−2}. Then F₁₀ equals",
+   "c": "",
+   "o": [
+    "55",
+    "89",
+    "34",
+    "44"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "1, 1, 2, 3, 5, 8, 13, 21, 34, 55.",
+   "key": ""
+  },
+  {
+   "n": 2,
+   "s": "Recurrences",
+   "q": "a_{n} = 3a_{n−1} with a₀ = 2. Then a₅ equals",
+   "c": "",
+   "o": [
+    "486",
+    "243",
+    "729",
+    "1458"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "a_{n} = 2 · 3^{n} ⇒ 2 · 243 = 486.",
+   "key": ""
+  },
+  {
+   "n": 3,
+   "s": "Recurrences",
+   "q": "a_{n} = 5a_{n−1} − 6a_{n−2} with a₀ = 2 and a₁ = 5. Then a₄ equals",
+   "c": "",
+   "o": [
+    "65",
+    "97",
+    "81",
+    "113"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "Roots 2 and 3: a_{n} = 2^{n} + 3^{n}. a₄ = 16 + 81 = 97.",
+   "key": ""
+  },
+  {
+   "n": 4,
+   "s": "Recurrences",
+   "q": "The recurrence a_{n} = 4a_{n−1} − 4a_{n−2} has the general solution",
+   "c": "",
+   "o": [
+    "A·2^{n} + B(−2)^{n}",
+    "A·2^{n} + B·4^{n}",
+    "(A + Bn)4^{n}",
+    "(A + Bn)2^{n}"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "r² − 4r + 4 = (r − 2)² has the repeated root 2.",
+   "key": ""
+  },
+  {
+   "n": 5,
+   "s": "Recurrences",
+   "q": "T(1) = 1 and T(n) = T(n−1) + n for n ≥ 2. Then T(20) equals",
+   "c": "",
+   "o": [
+    "210",
+    "200",
+    "190",
+    "220"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "T(n) = n(n + 1)/2 = 20 · 21/2 = 210.",
+   "key": ""
+  },
+  {
+   "n": 6,
+   "s": "Recurrences",
+   "q": "The minimum number of moves to solve the Tower of Hanoi with 6 discs is",
+   "c": "",
+   "o": [
+    "64",
+    "31",
+    "127",
+    "63"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "H(n) = 2H(n−1) + 1 ⇒ 2^{n} − 1 = 63.",
+   "key": ""
+  },
+  {
+   "n": 7,
+   "s": "Recurrences",
+   "q": "The number of binary strings of length 6 with no two consecutive 1s is",
+   "c": "",
+   "o": [
+    "13",
+    "34",
+    "32",
+    "21"
+   ],
+   "a": 3,
+   "d": "Hard",
+   "sol": "f(n) = f(n−1) + f(n−2) with f(1) = 2, f(2) = 3: 2, 3, 5, 8, 13, 21.",
+   "key": ""
+  },
+  {
+   "n": 8,
+   "s": "Recurrences",
+   "q": "a_{n} = a_{n−1} + 2a_{n−2} with a₀ = 1 and a₁ = 1. Then a₆ equals",
+   "c": "",
+   "o": [
+    "43",
+    "42",
+    "41",
+    "45"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "1, 1, 3, 5, 11, 21, 43 (closed form (2^{n+1} + (−1)^{n})/3).",
+   "key": ""
+  },
+  {
+   "n": 9,
+   "s": "Graph Theory",
+   "q": "A simple graph has 12 edges. The sum of the degrees of all its vertices is",
+   "c": "",
+   "o": [
+    "12",
+    "24",
+    "36",
+    "6"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "Handshake lemma: Σdeg = 2e = 24.",
+   "key": ""
+  },
+  {
+   "n": 10,
+   "s": "Graph Theory",
+   "q": "Which of the following degree sequences is NOT graphical (no simple graph has it)?",
+   "c": "",
+   "o": [
+    "(2, 2, 2, 2)",
+    "(3, 3, 2, 2)",
+    "(4, 3, 2, 2, 1)",
+    "(3, 3, 3, 1)"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "Three vertices of degree 3 in a 4-vertex graph are adjacent to everything, forcing the fourth to have degree 3, not 1. Havel–Hakimi gives a negative degree.",
+   "key": ""
+  },
+  {
+   "n": 11,
+   "s": "Graph Theory",
+   "q": "The number of edges in the complete bipartite graph K_{4,6} is",
+   "c": "",
+   "o": [
+    "10",
+    "24",
+    "45",
+    "20"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "4 × 6 = 24.",
+   "key": ""
+  },
+  {
+   "n": 12,
+   "s": "Graph Theory",
+   "q": "A tree has 2 vertices of degree 3, 3 vertices of degree 2, and all other vertices are leaves. The number of leaves is",
+   "c": "",
+   "o": [
+    "5",
+    "6",
+    "4",
+    "3"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "With L leaves: n = 5 + L and e = 4 + L. Σdeg = 12 + L = 2(4 + L) ⇒ L = 4.",
+   "key": ""
+  },
+  {
+   "n": 13,
+   "s": "Graph Theory",
+   "q": "The maximum number of edges in a simple bipartite graph on 10 vertices is",
+   "c": "",
+   "o": [
+    "45",
+    "20",
+    "25",
+    "30"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "K_{5,5} has 25 edges (⌊n²/4⌋).",
+   "key": ""
+  },
+  {
+   "n": 14,
+   "s": "Graph Theory",
+   "q": "The minimum number of edges that guarantees a simple graph on 7 vertices is connected is",
+   "c": "",
+   "o": [
+    "15",
+    "21",
+    "7",
+    "16"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "A disconnected graph has at most C(6, 2) = 15 edges (K₆ plus an isolated vertex). 16 edges force connectivity.",
+   "key": ""
+  },
+  {
+   "n": 15,
+   "s": "Graph Theory",
+   "q": "For which complete graph does an Euler circuit exist?",
+   "c": "",
+   "o": [
+    "K₄",
+    "K₆",
+    "K₅",
+    "K₈"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "K_{n} has all degrees n − 1, which are even only when n is odd.",
+   "key": ""
+  },
+  {
+   "n": 16,
+   "s": "Graph Theory",
+   "q": "The complete bipartite graph K_{2,3} has",
+   "c": "",
+   "o": [
+    "an Euler path but no Euler circuit",
+    "an Euler circuit",
+    "neither an Euler path nor an Euler circuit",
+    "a Hamiltonian cycle"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Two vertices of degree 3 and three of degree 2: exactly two odd vertices. Unequal parts rule out a Hamiltonian cycle.",
+   "key": ""
+  },
+  {
+   "n": 17,
+   "s": "Graph Theory",
+   "q": "The chromatic number of the wheel graph formed by a hub joined to every vertex of a 5-cycle is",
+   "c": "",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "C₅ needs 3 colours and the hub is adjacent to all rim vertices, so a fourth colour is needed.",
+   "key": ""
+  },
+  {
+   "n": 18,
+   "s": "Graph Theory",
+   "q": "The maximum number of edges in a simple planar graph with 10 vertices is",
+   "c": "",
+   "o": [
+    "27",
+    "45",
+    "20",
+    "24"
+   ],
+   "a": 3,
+   "d": "Hard",
+   "sol": "e ≤ 3v − 6 = 24.",
+   "key": ""
+  },
+  {
+   "n": 19,
+   "s": "Graph Theory",
+   "q": "A connected planar graph has 8 vertices and 12 edges. The number of faces is",
+   "c": "",
+   "o": [
+    "5",
+    "7",
+    "6",
+    "8"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "v − e + f = 2 ⇒ f = 2 − 8 + 12 = 6.",
+   "key": ""
+  },
+  {
+   "n": 20,
+   "s": "Graph Theory",
+   "q": "The number of labelled spanning trees of K₅ is",
+   "c": "",
+   "o": [
+    "25",
+    "120",
+    "125",
+    "3125"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "Cayley's formula: n^{n−2} = 5³ = 125.",
+   "key": ""
+  },
+  {
+   "n": 21,
+   "s": "Graph Theory",
+   "q": "The number of spanning trees of the cycle graph C₆ is",
+   "c": "",
+   "o": [
+    "5",
+    "6",
+    "1",
+    "12"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "Delete any one of the 6 edges.",
+   "key": ""
+  },
+  {
+   "n": 22,
+   "s": "Graph Theory",
+   "q": "A connected graph has 12 vertices and 20 edges. The minimum number of edges to delete to obtain a spanning tree is",
+   "c": "",
+   "o": [
+    "8",
+    "9",
+    "11",
+    "12"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "A spanning tree has 11 edges, so delete 20 − 11 = 9.",
+   "key": ""
+  },
+  {
+   "n": 23,
+   "s": "Graph Theory",
+   "q": "Which of the following graphs is NOT bipartite?",
+   "c": "",
+   "o": [
+    "The cycle C₆",
+    "The cycle C₅",
+    "K_{3,3}",
+    "Any tree"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "Odd cycles are not bipartite.",
+   "key": ""
+  },
+  {
+   "n": 24,
+   "s": "Graph Theory",
+   "q": "The number of perfect matchings in K_{4,4} is",
+   "c": "",
+   "o": [
+    "16",
+    "8",
+    "24",
+    "4"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "A perfect matching is a bijection between the two parts: 4! = 24.",
+   "key": ""
+  },
+  {
+   "n": 25,
+   "s": "Graph Theory",
+   "q": "The maximum number of edges in a directed acyclic graph (no multiple edges) on 5 vertices is",
+   "c": "",
+   "o": [
+    "20",
+    "15",
+    "9",
+    "10"
+   ],
+   "a": 3,
+   "d": "Hard",
+   "sol": "In a topological order every edge goes forward: C(5, 2) = 10.",
+   "key": ""
+  },
+  {
+   "n": 26,
+   "s": "Groups",
+   "q": "Which of the following is a group under the given operation?",
+   "c": "",
+   "o": [
+    "(Z, subtraction)",
+    "(N, addition)",
+    "(Z₆ − {0}, multiplication mod 6)",
+    "(Z₇ − {0}, multiplication mod 7)"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "7 is prime, so every non-zero residue has an inverse. Subtraction is not associative, N has no inverses, and 2·3 ≡ 0 breaks closure mod 6.",
+   "key": ""
+  },
+  {
+   "n": 27,
+   "s": "Groups",
+   "q": "A group of order 12 cannot have a subgroup of order",
+   "c": "",
+   "o": [
+    "3",
+    "4",
+    "6",
+    "5"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "Lagrange: the order of a subgroup divides 12. 5 does not.",
+   "key": ""
+  },
+  {
+   "n": 28,
+   "s": "Groups",
+   "q": "The number of generators of a cyclic group of order 12 is",
+   "c": "",
+   "o": [
+    "6",
+    "12",
+    "2",
+    "4"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "φ(12) = 4 (the elements 1, 5, 7, 11 of Z₁₂).",
+   "key": ""
+  },
+  {
+   "n": 29,
+   "s": "Groups",
+   "q": "In the additive group Z₁₂ the order of the element 8 is",
+   "c": "",
+   "o": [
+    "4",
+    "12",
+    "3",
+    "6"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "12/gcd(8, 12) = 12/4 = 3.",
+   "key": ""
+  },
+  {
+   "n": 30,
+   "s": "Groups",
+   "q": "The number of elements of order 4 in Z₁₂ is",
+   "c": "",
+   "o": [
+    "2",
+    "3",
+    "4",
+    "1"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "φ(4) = 2 (the elements 3 and 9).",
+   "key": ""
+  },
+  {
+   "n": 31,
+   "s": "Groups",
+   "q": "The number of subgroups of the cyclic group Z₁₂ is",
+   "c": "",
+   "o": [
+    "6",
+    "4",
+    "12",
+    "5"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "One subgroup per divisor of 12: 1, 2, 3, 4, 6, 12.",
+   "key": ""
+  },
+  {
+   "n": 32,
+   "s": "Groups",
+   "q": "A group of prime order p is always",
+   "c": "",
+   "o": [
+    "non-abelian",
+    "a direct product of two proper subgroups",
+    "cyclic",
+    "having exactly p subgroups"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "Any non-identity element has order p by Lagrange, so it generates the whole group.",
+   "key": ""
+  },
+  {
+   "n": 33,
+   "s": "Groups",
+   "q": "The number of elements of order 2 in the symmetric group S₄ is",
+   "c": "",
+   "o": [
+    "9",
+    "6",
+    "3",
+    "12"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "6 transpositions plus 3 double transpositions such as (12)(34): 9.",
+   "key": ""
+  },
+  {
+   "n": 34,
+   "s": "Groups",
+   "q": "The order of the smallest non-abelian group is",
+   "c": "",
+   "o": [
+    "4",
+    "8",
+    "6",
+    "10"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "S₃ has order 6. Every group of order 1 to 5 is abelian.",
+   "key": ""
+  },
+  {
+   "n": 35,
+   "s": "Groups",
+   "q": "In the group (Z₇*, multiplication mod 7) the inverse of 3 is",
+   "c": "",
+   "o": [
+    "4",
+    "5",
+    "2",
+    "6"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "3 × 5 = 15 ≡ 1 (mod 7).",
+   "key": ""
+  },
+  {
+   "n": 36,
+   "s": "Groups",
+   "q": "Z_{n} with addition and multiplication modulo n is a field if and only if",
+   "c": "",
+   "o": [
+    "n is prime",
+    "n is even",
+    "n is a power of 2",
+    "n is composite"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Every non-zero element has a multiplicative inverse exactly when n is prime.",
+   "key": ""
+  },
+  {
+   "n": 37,
+   "s": "Groups",
+   "q": "The homomorphism φ: Z₁₂ → Z₄ given by φ(x) = x mod 4 has a kernel with how many elements?",
+   "c": "",
+   "o": [
+    "4",
+    "3",
+    "2",
+    "12"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "Kernel = {0, 4, 8}. Image has 12/3 = 4 elements, so φ is onto.",
+   "key": ""
+  },
+  {
+   "n": 38,
+   "s": "Lattices & Posets",
+   "q": "The lattice of divisors of 30 under divisibility",
+   "c": "",
+   "o": [
+    "has 6 elements and is a Boolean lattice",
+    "has 8 elements but is not complemented",
+    "has 10 elements and is distributive but not complemented",
+    "has 8 elements and is a Boolean lattice"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "30 = 2·3·5 is square-free, so D₃₀ ≅ P({a, b, c}): 8 elements, Boolean.",
+   "key": ""
+  },
+  {
+   "n": 39,
+   "s": "Lattices & Posets",
+   "q": "In the lattice of divisors of 12, which of these elements has no complement?",
+   "c": "",
+   "o": [
+    "6",
+    "3",
+    "4",
+    "12"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "A complement x of 6 needs gcd(6, x) = 1, so x = 1, but lcm(6, 1) = 6 ≠ 12. 3 and 4 are complements of each other; 12 and 1 as well.",
+   "key": ""
+  },
+  {
+   "n": 40,
+   "s": "Lattices & Posets",
+   "q": "By Dilworth's theorem, the minimum number of chains needed to cover the poset of divisors of 12 under divisibility is",
+   "c": "",
+   "o": [
+    "2",
+    "1",
+    "3",
+    "6"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "The largest antichain has size 2 (e.g. {4, 6}), so 2 chains suffice: 1–2–4–12 and 3–6.",
+   "key": ""
+  },
+  {
+   "n": 41,
+   "s": "Lattices & Posets",
+   "q": "A lattice is distributive if and only if it has no sublattice isomorphic to",
+   "c": "",
+   "o": [
+    "K₅ or K_{3,3}",
+    "N₅ (pentagon) or M₃ (diamond)",
+    "a 2-element chain",
+    "the Boolean lattice B₂"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "This is the standard characterisation of distributive lattices.",
+   "key": ""
+  },
+  {
+   "n": 42,
+   "s": "Lattices & Posets",
+   "q": "A Boolean algebra with 32 elements has how many atoms?",
+   "c": "",
+   "o": [
+    "32",
+    "5",
+    "16",
+    "6"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "A Boolean algebra has 2^{n} elements and n atoms. 32 = 2⁵.",
+   "key": ""
+  },
+  {
+   "n": 43,
+   "s": "Lattices & Posets",
+   "q": "In the poset (P({1, 2, 3}), ⊆) the least upper bound of {1} and {2} is",
+   "c": "",
+   "o": [
+    "∅",
+    "{1}",
+    "{1, 2, 3}",
+    "{1, 2}"
+   ],
+   "a": 3,
+   "d": "Easy–Medium",
+   "sol": "Join in the subset lattice is union: {1} ∪ {2} = {1, 2}.",
+   "key": ""
+  },
+  {
+   "n": 44,
+   "s": "Lattices & Posets",
+   "q": "Which of the following sets, ordered by divisibility, is NOT a lattice?",
+   "c": "",
+   "o": [
+    "{1, 2, 3, 6}",
+    "{1, 2, 4, 8}",
+    "{1, 2, 3, 4, 6}",
+    "{1, 2, 3, 6, 12}"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "4 and 6 have no common multiple inside the set, so they have no least upper bound.",
+   "key": ""
+  },
+  {
+   "n": 45,
+   "s": "Boolean Algebra",
+   "q": "The dual of the Boolean expression x + y·z is",
+   "c": "",
+   "o": [
+    "x·(y + z)",
+    "x′·(y′ + z′)",
+    "x + y + z",
+    "x′·y′·z′"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "Duality swaps + with · (and 0 with 1) without complementing variables.",
+   "key": ""
+  },
+  {
+   "n": 46,
+   "s": "Boolean Algebra",
+   "q": "The expression xy + x′z + yz simplifies to",
+   "c": "",
+   "o": [
+    "xy + yz",
+    "xy + x′z",
+    "x′z + yz",
+    "y + z"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "yz is the consensus term of xy and x′z, so it is redundant.",
+   "key": ""
+  },
+  {
+   "n": 47,
+   "s": "Boolean Algebra",
+   "q": "The expression x + x′y equals",
+   "c": "",
+   "o": [
+    "xy",
+    "x′ + y",
+    "x + y",
+    "x"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "x + x′y = (x + x′)(x + y) = x + y.",
+   "key": ""
+  },
+  {
+   "n": 48,
+   "s": "Boolean Algebra",
+   "q": "The number of Boolean functions of 3 variables that equal 1 for exactly 3 of the 8 input combinations is",
+   "c": "",
+   "o": [
+    "8",
+    "24",
+    "56",
+    "120"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "Choose the 3 inputs: C(8, 3) = 56.",
+   "key": ""
+  },
+  {
+   "n": 49,
+   "s": "Boolean Algebra",
+   "q": "The number of minterms in the canonical SOP form of x ⊕ y ⊕ z is",
+   "c": "",
+   "o": [
+    "3",
+    "4",
+    "6",
+    "2"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "True when an odd number of inputs are 1: 001, 010, 100, 111.",
+   "key": ""
+  },
+  {
+   "n": 50,
+   "s": "Boolean Algebra",
+   "q": "(a ⊕ b) ⊕ b equals",
+   "c": "",
+   "o": [
+    "a",
+    "b",
+    "a ⊕ b",
+    "0"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "XOR is associative and b ⊕ b = 0, so the result is a ⊕ 0 = a.",
+   "key": ""
+  }
+ ]
+}

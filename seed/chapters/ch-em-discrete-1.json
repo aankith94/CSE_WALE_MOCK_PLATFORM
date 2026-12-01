@@ -1,0 +1,812 @@
+{
+ "test": {
+  "id": "ch-em-discrete-1",
+  "title": "Discrete Mathematics I",
+  "subtitle": "Engineering Mathematics · 72 seconds per question · +3 / −1",
+  "duration_min": 60,
+  "grp": "Engineering Mathematics",
+  "sort": 3
+ },
+ "questions": [
+  {
+   "n": 1,
+   "s": "Logic",
+   "q": "The implication p → q is logically equivalent to",
+   "c": "",
+   "o": [
+    "¬p ∨ q",
+    "p ∨ ¬q",
+    "¬p ∧ q",
+    "p ∧ ¬q"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "p → q is false only when p = T and q = F, which is exactly when ¬p ∨ q is false.",
+   "key": ""
+  },
+  {
+   "n": 2,
+   "s": "Logic",
+   "q": "The contrapositive of “If it rains, the match is cancelled” is",
+   "c": "",
+   "o": [
+    "If the match is cancelled, it rains",
+    "If the match is not cancelled, it does not rain",
+    "If it does not rain, the match is not cancelled",
+    "It rains and the match is not cancelled"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "Contrapositive of p → q is ¬q → ¬p. The other two options are the converse and the inverse.",
+   "key": ""
+  },
+  {
+   "n": 3,
+   "s": "Logic",
+   "q": "The number of distinct Boolean functions of 3 variables is",
+   "c": "",
+   "o": [
+    "8",
+    "256",
+    "64",
+    "65536"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "There are 2³ = 8 rows and each row can map to 0 or 1: 2⁸ = 256.",
+   "key": ""
+  },
+  {
+   "n": 4,
+   "s": "Logic",
+   "q": "The negation of p → q is",
+   "c": "",
+   "o": [
+    "¬p ∧ q",
+    "¬p → ¬q",
+    "¬p ∨ q",
+    "p ∧ ¬q"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "¬(¬p ∨ q) = p ∧ ¬q.",
+   "key": ""
+  },
+  {
+   "n": 5,
+   "s": "Logic",
+   "q": "Which of the following is a tautology?",
+   "c": "",
+   "o": [
+    "(p → q) → p",
+    "(p ∧ (p → q)) → q",
+    "(p ∨ q) → p",
+    "(q → p) → (p → q)"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "(p ∧ (p → q)) → q is modus ponens. The other three fail at p = F, q = F or p = F, q = T or p = T, q = F.",
+   "key": ""
+  },
+  {
+   "n": 6,
+   "s": "Logic",
+   "q": "p ↔ q is logically equivalent to",
+   "c": "",
+   "o": [
+    "(p ∨ q) ∧ ¬(p ∧ q)",
+    "(p → q) ∧ (q → p)",
+    "(p → q) ∨ (q → p)",
+    "p ∧ q"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "The biconditional is the conjunction of both implications. (p ∨ q) ∧ ¬(p ∧ q) is XOR and (p → q) ∨ (q → p) is a tautology.",
+   "key": ""
+  },
+  {
+   "n": 7,
+   "s": "Logic",
+   "q": "The number of assignments to p, q, r that satisfy (p ∨ q) ∧ (¬p ∨ r) is",
+   "c": "",
+   "o": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "p = T: r = T, q free (2). p = F: q = T, r free (2). Total 4.",
+   "key": ""
+  },
+  {
+   "n": 8,
+   "s": "Logic",
+   "q": "The negation of ∀x ∃y P(x, y) is",
+   "c": "",
+   "o": [
+    "∀x ∃y ¬P(x, y)",
+    "∃x ∀y ¬P(x, y)",
+    "∃x ∃y ¬P(x, y)",
+    "∀x ∀y ¬P(x, y)"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "Flip each quantifier and negate the predicate.",
+   "key": ""
+  },
+  {
+   "n": 9,
+   "s": "Logic",
+   "q": "With S(x): x is a student and A(x): x is an athlete, “Some students are athletes” is",
+   "c": "",
+   "o": [
+    "∃x (S(x) ∧ A(x))",
+    "∃x (S(x) → A(x))",
+    "∀x (S(x) ∧ A(x))",
+    "∀x (S(x) → A(x))"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "Existential statements use ∧; ∃x (S → A) is true as soon as one non-student exists.",
+   "key": ""
+  },
+  {
+   "n": 10,
+   "s": "Logic",
+   "q": "Which of the following is NOT logically valid?",
+   "c": "",
+   "o": [
+    "∀x P(x) → ∃x P(x) (non-empty domain)",
+    "∃x ∀y R(x, y) → ∀y ∃x R(x, y)",
+    "∀x (P(x) ∧ Q(x)) ↔ (∀x P(x) ∧ ∀x Q(x))",
+    "∀x ∃y R(x, y) → ∃y ∀x R(x, y)"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "“Everyone has someone” does not give “someone works for everyone”. The other three are valid.",
+   "key": ""
+  },
+  {
+   "n": 11,
+   "s": "Logic",
+   "q": "From the premises p → q, q → r and ¬r we can validly conclude",
+   "c": "",
+   "o": [
+    "p",
+    "q",
+    "r",
+    "¬p"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "¬r and q → r give ¬q (modus tollens). ¬q and p → q give ¬p.",
+   "key": ""
+  },
+  {
+   "n": 12,
+   "s": "Logic",
+   "q": "Which single connective is functionally complete?",
+   "c": "",
+   "o": [
+    "NAND",
+    "AND",
+    "OR",
+    "XOR"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "NAND (and NOR) can express negation and conjunction. AND, OR and XOR alone cannot express all functions.",
+   "key": ""
+  },
+  {
+   "n": 13,
+   "s": "Sets",
+   "q": "The number of non-empty proper subsets of a set with 5 elements is",
+   "c": "",
+   "o": [
+    "30",
+    "31",
+    "32",
+    "25"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "2⁵ − 2 = 30.",
+   "key": ""
+  },
+  {
+   "n": 14,
+   "s": "Sets",
+   "q": "In a class of 40 students, 25 like tea, 20 like coffee and 8 like neither. The number who like both is",
+   "c": "",
+   "o": [
+    "12",
+    "13",
+    "15",
+    "17"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "At least one: 40 − 8 = 32 = 25 + 20 − both ⇒ both = 13.",
+   "key": ""
+  },
+  {
+   "n": 15,
+   "s": "Sets",
+   "q": "|A| = 4 and |B| = 3. The number of elements in the power set of A × B is",
+   "c": "",
+   "o": [
+    "128",
+    "144",
+    "12",
+    "4096"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "|A × B| = 12, so |P(A × B)| = 2¹² = 4096.",
+   "key": ""
+  },
+  {
+   "n": 16,
+   "s": "Sets",
+   "q": "|A| = 10, |B| = 8 and |A ∩ B| = 3. Then |A Δ B| equals",
+   "c": "",
+   "o": [
+    "12",
+    "15",
+    "18",
+    "9"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "|A| + |B| − 2|A ∩ B| = 18 − 6 = 12.",
+   "key": ""
+  },
+  {
+   "n": 17,
+   "s": "Sets",
+   "q": "The number of ways to partition a 4-element set into non-empty subsets is",
+   "c": "",
+   "o": [
+    "24",
+    "15",
+    "16",
+    "14"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "Bell number B₄ = 1 + 7 + 6 + 1 = 15 (S(4,1) + S(4,2) + S(4,3) + S(4,4)).",
+   "key": ""
+  },
+  {
+   "n": 18,
+   "s": "Sets",
+   "q": "Which of the following sets is uncountable?",
+   "c": "",
+   "o": [
+    "Z",
+    "The power set of N",
+    "Q",
+    "The set of all finite binary strings"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "By Cantor's diagonal argument P(N) is uncountable; the others are countable.",
+   "key": ""
+  },
+  {
+   "n": 19,
+   "s": "Relations",
+   "q": "On A = {1, 2, 3}, R = {(1,1), (2,2), (1,2), (2,1)}. Then R is",
+   "c": "",
+   "o": [
+    "an equivalence relation",
+    "reflexive and symmetric but not transitive",
+    "antisymmetric",
+    "symmetric and transitive but not reflexive"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "(3, 3) is missing, so R is not reflexive. It is symmetric and transitive. It is not antisymmetric because of (1,2) and (2,1).",
+   "key": ""
+  },
+  {
+   "n": 20,
+   "s": "Relations",
+   "q": "On Z, aRb iff a − b is divisible by 5. The number of equivalence classes is",
+   "c": "",
+   "o": [
+    "4",
+    "10",
+    "5",
+    "infinite"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "Classes are the residues 0, 1, 2, 3, 4 modulo 5.",
+   "key": ""
+  },
+  {
+   "n": 21,
+   "s": "Relations",
+   "q": "The number of reflexive relations on a 3-element set is",
+   "c": "",
+   "o": [
+    "512",
+    "8",
+    "27",
+    "64"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "The 3 diagonal pairs are forced; the other 6 pairs are free: 2⁶ = 64.",
+   "key": ""
+  },
+  {
+   "n": 22,
+   "s": "Relations",
+   "q": "The number of symmetric relations on a 4-element set is",
+   "c": "",
+   "o": [
+    "4096",
+    "65536",
+    "1024",
+    "64"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "n(n + 1)/2 = 10 independent pairs: 2¹⁰ = 1024.",
+   "key": ""
+  },
+  {
+   "n": 23,
+   "s": "Relations",
+   "q": "The number of antisymmetric relations on a 3-element set is",
+   "c": "",
+   "o": [
+    "216",
+    "512",
+    "729",
+    "64"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "Each diagonal pair is free (2³) and each of the 3 off-diagonal pairs has 3 choices (none, one way, other way): 8 · 27 = 216.",
+   "key": ""
+  },
+  {
+   "n": 24,
+   "s": "Relations",
+   "q": "The number of equivalence relations on a 3-element set is",
+   "c": "",
+   "o": [
+    "8",
+    "6",
+    "5",
+    "3"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "Equals the Bell number B₃ = 5 (the partitions of a 3-element set).",
+   "key": ""
+  },
+  {
+   "n": 25,
+   "s": "Relations",
+   "q": "The Hasse diagram of the divisors of 12 under divisibility has how many edges?",
+   "c": "",
+   "o": [
+    "7",
+    "8",
+    "6",
+    "9"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "Covers: 1–2, 1–3, 2–4, 2–6, 3–6, 4–12, 6–12 = 7.",
+   "key": ""
+  },
+  {
+   "n": 26,
+   "s": "Relations",
+   "q": "The minimal elements of ({2, 3, 4, 6, 12}, divisibility) are",
+   "c": "",
+   "o": [
+    "2 and 3",
+    "only 2",
+    "2, 3 and 4",
+    "only 12"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "2 and 3 have no divisor inside the set other than themselves. 4 is above 2, 6 is above 2 and 3.",
+   "key": ""
+  },
+  {
+   "n": 27,
+   "s": "Relations",
+   "q": "The transitive closure of R = {(1,2), (2,3), (3,4)} on {1, 2, 3, 4} has how many ordered pairs?",
+   "c": "",
+   "o": [
+    "5",
+    "6",
+    "7",
+    "4"
+   ],
+   "a": 1,
+   "d": "Hard",
+   "sol": "Add (1,3), (2,4), (1,4) to the original 3 pairs: 6.",
+   "key": ""
+  },
+  {
+   "n": 28,
+   "s": "Relations",
+   "q": "On Z, aRb iff |a − b| ≤ 1. The relation R is",
+   "c": "",
+   "o": [
+    "an equivalence relation",
+    "antisymmetric and reflexive",
+    "transitive only",
+    "reflexive and symmetric but not transitive"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "(1,2) and (2,3) are in R, but (1,3) is not.",
+   "key": ""
+  },
+  {
+   "n": 29,
+   "s": "Functions",
+   "q": "The number of functions from a 3-element set to a 4-element set is",
+   "c": "",
+   "o": [
+    "64",
+    "81",
+    "12",
+    "24"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "4³ = 64.",
+   "key": ""
+  },
+  {
+   "n": 30,
+   "s": "Functions",
+   "q": "The number of injective functions from a 3-element set to a 5-element set is",
+   "c": "",
+   "o": [
+    "125",
+    "10",
+    "60",
+    "15"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "5 · 4 · 3 = 60.",
+   "key": ""
+  },
+  {
+   "n": 31,
+   "s": "Functions",
+   "q": "The number of onto functions from a 4-element set onto a 2-element set is",
+   "c": "",
+   "o": [
+    "16",
+    "12",
+    "14",
+    "8"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "2⁴ − 2 = 14 (remove the two constant functions).",
+   "key": ""
+  },
+  {
+   "n": 32,
+   "s": "Functions",
+   "q": "The number of onto functions from a 5-element set onto a 3-element set is",
+   "c": "",
+   "o": [
+    "243",
+    "125",
+    "150",
+    "60"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "3⁵ − 3·2⁵ + 3·1 = 243 − 96 + 3 = 150.",
+   "key": ""
+  },
+  {
+   "n": 33,
+   "s": "Functions",
+   "q": "If A is a finite set and f: A → A is injective, then f is",
+   "c": "",
+   "o": [
+    "also surjective",
+    "not necessarily surjective",
+    "a constant function",
+    "neither surjective nor bijective"
+   ],
+   "a": 0,
+   "d": "Easy–Medium",
+   "sol": "An injective map from a finite set to itself uses up all |A| images, so it is onto.",
+   "key": ""
+  },
+  {
+   "n": 34,
+   "s": "Functions",
+   "q": "If g∘f is injective, then",
+   "c": "",
+   "o": [
+    "g must be injective",
+    "both f and g must be injective",
+    "neither f nor g need be injective",
+    "f must be injective"
+   ],
+   "a": 3,
+   "d": "Hard",
+   "sol": "If f(a) = f(b) then g(f(a)) = g(f(b)), so a = b.",
+   "key": ""
+  },
+  {
+   "n": 35,
+   "s": "Functions",
+   "q": "f: Z → Z is defined by f(x) = 2x + 1. Then f is",
+   "c": "",
+   "o": [
+    "surjective but not injective",
+    "bijective",
+    "injective but not surjective",
+    "neither injective nor surjective"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "Distinct inputs give distinct outputs, but even integers are never reached.",
+   "key": ""
+  },
+  {
+   "n": 36,
+   "s": "Combinatorics",
+   "q": "The number of distinct arrangements of the letters of MISSISSIPPI is",
+   "c": "",
+   "o": [
+    "39916800",
+    "5040",
+    "11880",
+    "34650"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "11!/(4! 4! 2!) = 34650.",
+   "key": ""
+  },
+  {
+   "n": 37,
+   "s": "Combinatorics",
+   "q": "The number of non-negative integer solutions of x + y + z = 10 is",
+   "c": "",
+   "o": [
+    "66",
+    "36",
+    "120",
+    "45"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "C(10 + 3 − 1, 3 − 1) = C(12, 2) = 66.",
+   "key": ""
+  },
+  {
+   "n": 38,
+   "s": "Combinatorics",
+   "q": "The number of positive integer solutions of x + y + z = 10 is",
+   "c": "",
+   "o": [
+    "66",
+    "36",
+    "45",
+    "84"
+   ],
+   "a": 1,
+   "d": "Medium",
+   "sol": "C(10 − 1, 3 − 1) = C(9, 2) = 36.",
+   "key": ""
+  },
+  {
+   "n": 39,
+   "s": "Combinatorics",
+   "q": "The number of ways to seat 6 people around a circular table (rotations treated as the same) is",
+   "c": "",
+   "o": [
+    "720",
+    "60",
+    "120",
+    "24"
+   ],
+   "a": 2,
+   "d": "Easy–Medium",
+   "sol": "(6 − 1)! = 120.",
+   "key": ""
+  },
+  {
+   "n": 40,
+   "s": "Combinatorics",
+   "q": "The number of derangements of 4 objects is",
+   "c": "",
+   "o": [
+    "12",
+    "11",
+    "9",
+    "6"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "D₄ = 3(D₃ + D₂) = 3(2 + 1) = 9.",
+   "key": ""
+  },
+  {
+   "n": 41,
+   "s": "Combinatorics",
+   "q": "The number of structurally distinct binary trees with 4 nodes is",
+   "c": "",
+   "o": [
+    "24",
+    "12",
+    "14",
+    "16"
+   ],
+   "a": 2,
+   "d": "Hard",
+   "sol": "Catalan number C₄ = C(8, 4)/5 = 70/5 = 14.",
+   "key": ""
+  },
+  {
+   "n": 42,
+   "s": "Combinatorics",
+   "q": "The value of Σ_{k=0}^{6} k · C(6, k) is",
+   "c": "",
+   "o": [
+    "384",
+    "64",
+    "96",
+    "192"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "Σ k C(n, k) = n·2^{n−1} = 6 · 32 = 192.",
+   "key": ""
+  },
+  {
+   "n": 43,
+   "s": "Combinatorics",
+   "q": "The number of paths from (0, 0) to (4, 3) using only unit steps right or up is",
+   "c": "",
+   "o": [
+    "35",
+    "28",
+    "12",
+    "70"
+   ],
+   "a": 0,
+   "d": "Medium",
+   "sol": "Choose 3 of the 7 steps to go up: C(7, 3) = 35.",
+   "key": ""
+  },
+  {
+   "n": 44,
+   "s": "Combinatorics",
+   "q": "A committee of 3 is chosen from 5 men and 4 women. The number of committees with at least one woman is",
+   "c": "",
+   "o": [
+    "84",
+    "64",
+    "74",
+    "70"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "C(9, 3) − C(5, 3) = 84 − 10 = 74.",
+   "key": ""
+  },
+  {
+   "n": 45,
+   "s": "Combinatorics",
+   "q": "How many 5-digit numbers with distinct digits from {1, 2, 3, 4, 5} are divisible by 4?",
+   "c": "",
+   "o": [
+    "18",
+    "30",
+    "48",
+    "24"
+   ],
+   "a": 3,
+   "d": "Hard",
+   "sol": "The last two digits must form 12, 24, 32 or 52 (4 ways); the remaining 3 digits can be arranged in 3! = 6 ways: 24.",
+   "key": ""
+  },
+  {
+   "n": 46,
+   "s": "Combinatorics",
+   "q": "In a party of 10 people everyone shakes hands with everyone else exactly once. The number of handshakes is",
+   "c": "",
+   "o": [
+    "90",
+    "45",
+    "100",
+    "55"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "C(10, 2) = 45.",
+   "key": ""
+  },
+  {
+   "n": 47,
+   "s": "Pigeonhole Principle",
+   "q": "The minimum number of people needed to guarantee that two of them were born in the same month is",
+   "c": "",
+   "o": [
+    "12",
+    "13",
+    "24",
+    "366"
+   ],
+   "a": 1,
+   "d": "Easy–Medium",
+   "sol": "12 months, so 12 + 1 = 13 (pigeonhole).",
+   "key": ""
+  },
+  {
+   "n": 48,
+   "s": "Pigeonhole Principle",
+   "q": "The minimum number of cards that must be drawn from a 52-card deck to be sure of getting 3 cards of the same suit is",
+   "c": "",
+   "o": [
+    "10",
+    "8",
+    "13",
+    "9"
+   ],
+   "a": 3,
+   "d": "Medium",
+   "sol": "4 suits × 2 cards = 8 without three of a kind; the 9th card forces three of one suit.",
+   "key": ""
+  },
+  {
+   "n": 49,
+   "s": "Pigeonhole Principle",
+   "q": "The smallest size of a set of integers that guarantees two of them have a difference divisible by 7 is",
+   "c": "",
+   "o": [
+    "7",
+    "14",
+    "8",
+    "6"
+   ],
+   "a": 2,
+   "d": "Medium",
+   "sol": "There are 7 residues mod 7, so 8 integers force two with equal residue.",
+   "key": ""
+  },
+  {
+   "n": 50,
+   "s": "Pigeonhole Principle",
+   "q": "Five points are placed inside an equilateral triangle of side 1. Then two of them are at distance at most",
+   "c": "",
+   "o": [
+    "1/2",
+    "1/3",
+    "1/4",
+    "√3/2"
+   ],
+   "a": 0,
+   "d": "Hard",
+   "sol": "Cut the triangle into 4 equilateral triangles of side 1/2. Five points in four pieces force two in one piece, at distance ≤ 1/2.",
+   "key": ""
+  }
+ ]
+}
