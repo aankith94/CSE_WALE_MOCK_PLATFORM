@@ -5,16 +5,41 @@ async function markPaid(orderId, paymentId) {
     { status: 'paid', razorpay_payment_id: paymentId || null, paid_at: new Date().toISOString() });
   return rows.length;
 }
+const norm = c => String(c || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 30);
+// Works out the price after a discount code. Throws a clear message if the code cannot be used.
+async function priceWith(raw) {
+  const base = L.PRICE(), code = norm(raw);
+  if (!code) return { base, amount: base, code: null };
+  const c = (await L.select('coupons', 'code=eq.' + encodeURIComponent(code) + '&limit=1'))[0];
+  if (!c || !c.active) throw L.err(400, 'This code is not valid.');
+  if (c.max_uses != null && (await L.count('purchases', 'coupon=eq.' + encodeURIComponent(code) + '&status=eq.paid')) >= c.max_uses) throw L.err(400, 'This code has reached its limit.');
+  let amount = c.percent ? Math.round(base * (100 - c.percent) / 100) : base - (c.flat_paise || 0);
+  amount = Math.max(0, amount);
+  if (amount > 0 && amount < 100) amount = 100;          // Razorpay minimum is Rs 1
+  return { base, amount, code, row: c };
+}
 module.exports = L.wrap(async req => {
   if (req.method !== 'POST') throw L.err(405, 'POST only');
   const user = await L.getUser(req);
   const action = L.q(req).get('action');
+  if (action === 'coupon') {
+    const p = await priceWith(L.body(req).code);
+    return { ok: true, code: p.code, base: p.base / 100, amount: p.amount / 100 };
+  }
   const secret = L.env('RAZORPAY_KEY_SECRET'), keyId = L.env('RAZORPAY_KEY_ID');
   if (!secret || !keyId) throw L.err(503, 'Payments are not set up yet.');
   if (action === 'order') {
     await L.ensureProfile(user);
     if (await L.isPaid(user.id)) return { paid: true };
-    const amount = L.PRICE();
+    const p = await priceWith(L.body(req).code), amount = p.amount;
+    if (amount === 0) {                                     // 100% off: no payment window needed
+      const id = 'code_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      await L.insert('purchases', { user_id: user.id, razorpay_order_id: id, amount: 0, status: 'paid', paid_at: new Date().toISOString(), coupon: p.code, source: 'code' });
+      if (p.row.max_uses != null && (await L.count('purchases', 'coupon=eq.' + encodeURIComponent(p.code) + '&status=eq.paid')) > p.row.max_uses) {
+        await L.remove('purchases', 'razorpay_order_id=eq.' + id); throw L.err(400, 'This code has reached its limit.');
+      }
+      return { paid: true };
+    }
     const r = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Basic ' + Buffer.from(keyId + ':' + secret).toString('base64') },
@@ -22,7 +47,7 @@ module.exports = L.wrap(async req => {
     });
     const o = await r.json();
     if (!r.ok) throw L.err(502, 'Could not start the payment. Please try again.');
-    await L.insert('purchases', { user_id: user.id, razorpay_order_id: o.id, amount, status: 'created' });
+    await L.insert('purchases', Object.assign({ user_id: user.id, razorpay_order_id: o.id, amount, status: 'created' }, p.code ? { coupon: p.code } : {}));
     return { order_id: o.id, amount, currency: 'INR', key_id: keyId };
   }
   if (action === 'verify') {

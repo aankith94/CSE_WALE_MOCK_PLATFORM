@@ -171,7 +171,7 @@ body.paidv .lhero,body.paidv #statsWrap,body.paidv #who,body.paidv .bandcta,body
 .cgp{margin:0 0 1.2rem}.cgp>summary{cursor:pointer;font-weight:800;font-size:1.05rem;margin:0 0 .7rem;list-style:none}.cgp>summary::-webkit-details-marker{display:none}.cgp>summary:before{content:"▾ ";color:var(--brand)}.cgp:not([open])>summary:before{content:"▸ "}.cgp .mut{font-weight:400;font-size:.85rem;margin-left:.4rem}
 .wn{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;margin:1rem 0 0;padding:.9rem 1.1rem;border:1px solid var(--brand);background:var(--sel);border-radius:.9rem}.wn p{margin:0;flex:1 1 22rem}.wn .wa{display:flex;gap:.5rem;align-items:center}.wn .x{border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.3rem;line-height:1;cursor:pointer;padding:.2rem .5rem}.upg b.pr{font-size:1.2rem}
 .tryh{font-size:1.15rem;margin:1.4rem 0 .2rem}.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:.8rem 0 0}
-.try .tc{height:100%}.tag{align-self:flex-start;font-size:.72rem;font-weight:800;border-radius:.6rem;padding:.1rem .6rem;background:var(--ok);color:#fff}.tag.ai{background:var(--mk)}.tag.inc{background:var(--brand);color:#fff}
+.try .tc{height:100%}.tc .tag{align-self:flex-start;font-size:.72rem;font-weight:800;border-radius:.6rem;padding:.1rem .6rem;background:var(--ok);color:#fff}.tc .tag.ai{background:var(--mk)}.tc .tag.inc{background:var(--brand);color:#fff}
 .chat{display:flex;flex-direction:column;gap:.35rem;font-size:.84rem;margin:.2rem 0 .3rem}.chat span{padding:.4rem .65rem;border-radius:.7rem;max-width:92%}.chat .q{background:var(--sel);align-self:flex-end}.chat .a{background:var(--bg);border:1px solid var(--line)}
 .dsh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:.8rem 0 0}.dsh .tc{height:100%}.dsh .big{font-size:1.6rem;font-weight:800;line-height:1.1}
 .dbar{height:.5rem;border-radius:1rem;background:var(--line);overflow:hidden}.dbar i{display:block;height:100%;background:var(--an)}
@@ -405,7 +405,7 @@ body{transition:background-color .3s ease,color .3s ease}
    <div class="pr"><span class="now">₹99</span><span class="was">₹199</span></div>
    <div class="mut">Launch offer, for a limited time</div>
    <ul><li>Every mock test in the series, today and as new ones are added</li><li>Full solutions and key takeaways</li><li>Live rank among all students, plus accuracy and time analysis</li><li>Auto-saved: resume if your phone or browser closes</li><li>Practise your wrong questions again</li><li>Works on phone and laptop</li></ul>
-   <button class="btn go lg" id="buyCard">Buy now for ₹99</button><p class="mut" style="text-align:center;font-size:.8rem;margin:.6rem 0 0">One-time payment of ₹99 · no subscription · secure payment by Razorpay · instant access · see <a href="/refund.html">refund policy</a></p>
+   <button class="btn go lg" id="buyCard">Buy now for ₹99</button><p style="text-align:center;margin:.55rem 0 0"><a href="#" id="hvCode" style="font-size:.88rem">Have a discount code?</a></p><p class="mut" style="text-align:center;font-size:.8rem;margin:.6rem 0 0">One-time payment of ₹99 · no subscription · secure payment by Razorpay · instant access · see <a href="/refund.html">refund policy</a></p>
    <div class="mut" style="margin-top:.6rem;text-align:center">Secure payment by Razorpay · UPI, cards, net banking</div>
   </aside>
  </div></header>
@@ -496,6 +496,9 @@ body{transition:background-color .3s ease,color .3s ease}
 <div id="profOv" class="ov" hidden><div class="card mbox"><h2 style="margin-top:0">One last step</h2><p class="mut" style="margin-top:0">Add your mobile number so we can reach you about your tests and payment.</p>
  <input type="tel" id="pfMobile" placeholder="Mobile number (10 digits)" inputmode="numeric" maxlength="10" autocomplete="tel">
  <div class="err" id="pfErr"></div><div style="display:flex;gap:.6rem;justify-content:flex-end"><button class="btn ghost" id="pfSkip">Skip for now</button><button class="btn go" id="pfSave">Save</button></div></div></div>
+<div id="cpOv" class="ov" hidden><div class="card mbox"><h2 style="margin-top:0">Discount code</h2><p class="mut" style="margin-top:0">Enter your code to see the price you pay.</p>
+ <input type="text" id="cpIn" placeholder="Your code" maxlength="30" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase">
+ <div class="err" id="cpMsg"></div><div style="display:flex;gap:.6rem;justify-content:flex-end"><button class="btn ghost" id="cpX">Cancel</button><button class="btn go" id="cpGo">Apply code</button></div></div></div>
 <div id="loading" class="ov" hidden role="status" aria-live="polite"><div class="card"><div class="spin big"></div><p id="loadMsg">Please wait…</p></div></div>
 <div id="topbar"></div><div id="net" role="status" aria-live="polite"><span class="spin"></span><span id="netMsg"></span></div>
 <aside id="ai" aria-label="AI tutor"><div class="ah"><b>✨ AI tutor<small id="aiLeft">Explains solutions step by step</small></b><button id="aiX" aria-label="Close">×</button></div><div id="aiQ"></div><div id="aiMsgs"></div><div id="aiChips"></div><form id="aiForm"><textarea id="aiIn" maxlength="1200" placeholder="Ask your doubt…" rows="1"></textarea><button id="aiLang" type="button" hidden title="Speaking language">EN</button><button id="aiMic" type="button" hidden aria-label="Speak your doubt" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="aiGo">Send</button></form></aside>
@@ -554,7 +557,7 @@ body{transition:background-color .3s ease,color .3s ease}
   </div>
   <div class="card" id="tgtCard"></div>
   <div class="card upg" id="upgCard" hidden></div>
-  <div class="card" id="revCard"><h2>Question review</h2><div class="flt" id="flt"></div><div class="flt sflt" id="sflt"></div><div class="srtrow"><label for="srt">Sort by</label><select id="srt"><option value="n">Question number</option><option value="t">Slowest first</option><option value="h">Hardest first</option></select></div></div>
+  <div class="card" id="revCard"><h2>Question review</h2><div class="flt" id="rflt"></div><div class="flt sflt" id="sflt"></div><div class="srtrow"><label for="srt">Sort by</label><select id="srt"><option value="n">Question number</option><option value="t">Slowest first</option><option value="h">Hardest first</option></select></div></div>
   <div id="rv" class="rrv"></div>
   <div class="card"><button class="btn" id="again">Back to all tests</button></div>
  </div>
@@ -707,7 +710,7 @@ const BAND=d=>/hard/i.test(d||'')?'Hard':/easy/i.test(d||'')?'Easy':'Medium',BR=
 function review(){
  const f=[['all','All'],['ok','Correct'],['bad','Incorrect'],['skip','Unattempted'],['bm','Bookmarked']];
  const inF=r=>filter==='all'||(filter==='bm'?S[r.i].bm:r.st===filter);
- $('flt').innerHTML=f.map(x=>'<button class="chip'+(filter===x[0]?' on':'')+'" data-f="'+x[0]+'">'+x[1]+' ('+(x[0]==='all'?R.length:x[0]==='bm'?S.filter(s=>s.bm).length:R.filter(r=>r.st===x[0]).length)+')</button>').join('');
+ $('rflt').innerHTML=f.map(x=>'<button class="chip'+(filter===x[0]?' on':'')+'" data-f="'+x[0]+'">'+x[1]+' ('+(x[0]==='all'?R.length:x[0]==='bm'?S.filter(s=>s.bm).length:R.filter(r=>r.st===x[0]).length)+')</button>').join('');
  const subs=[...new Set(R.map(r=>r.q.s))];
  $('sflt').innerHTML='<button class="chip'+(sub==='all'?' on':'')+'" data-sub="all">All subjects</button>'+subs.map((x,k)=>'<button class="chip'+(sub===x?' on':'')+'" data-sub="'+k+'">'+esc(x)+' ('+R.filter(r=>r.q.s===x&&inF(r)).length+')</button>').join('');
  $('sflt').dataset.s=JSON.stringify(subs);$('srt').value=srt;
@@ -722,7 +725,7 @@ function review(){
 $('sflt').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;const v=b.dataset.sub;sub=v==='all'?'all':JSON.parse($('sflt').dataset.s)[+v];review()};
 $('srt').onchange=e=>{srt=e.target.value;review()};
 function jumpQ(i){filter='all';sub='all';srt='n';review();const el=$('q'+i);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}
-$('flt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;review()}};
+$('rflt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;review()}};
 const goHome=()=>{show('setup');refresh();window.scrollTo(0,0)};['again','backTop','backTop2'].forEach(id=>$(id).onclick=goHome);$('brandHome').onclick=e=>{e.preventDefault();if($('setup').hidden){if(!$('exam').hidden&&!confirm('Leave the test screen? Your test keeps running.'))return;goHome()}else window.scrollTo({top:0,behavior:'smooth'})};
 function ana(){
  const tg={C:0,T:0,S:0,G:0};S.forEach(s=>{if(s.tag)tg[s.tag]++});
@@ -895,10 +898,20 @@ $('lgForgot').onclick=async e=>{e.preventDefault();const em=$('lgEmail').value.t
 
 /* payment */
 const loadRzp=()=>new Promise((ok,no)=>{if(window.Razorpay)return ok();const x=document.createElement('script');x.src='https://checkout.razorpay.com/v1/checkout.js';x.onload=ok;x.onerror=()=>no(new Error('Could not load the payment window. Check your internet.'));document.head.appendChild(x)});
-let buyAsked=false;
+let buyAsked=false,CODE='',cpOk=false;
+function openCode(c){const u=user();if(!u)return openLogin(()=>openCode(c));if(u.paid)return;cpOk=false;$('cpMsg').className='err';$('cpMsg').textContent='';$('cpGo').textContent='Apply code';if(c!=null)$('cpIn').value=c;$('cpOv').hidden=false;setTimeout(()=>$('cpIn').focus(),60)}
+$('hvCode').onclick=e=>{e.preventDefault();openCode()};$('cpX').onclick=()=>{$('cpOv').hidden=true};
+$('cpIn').oninput=()=>{cpOk=false;CODE='';$('cpGo').textContent='Apply code';$('cpMsg').textContent=''};
+$('cpGo').onclick=async()=>{
+ if(cpOk){$('cpOv').hidden=true;return buy()}
+ const c=$('cpIn').value.trim();if(!c)return;
+ try{const r=await api('pay?action=coupon',{body:{code:c}});CODE=r.code;cpOk=true;$('cpMsg').className='ok';$('cpMsg').style.color='var(--an,#1a7f4b)';
+  $('cpMsg').textContent=r.amount===0?'Code applied. Your access is free.':'Code applied. You pay ₹'+r.amount+' instead of ₹'+r.base+'.';
+  $('cpGo').textContent=r.amount===0?'Get free access':'Pay ₹'+r.amount}
+ catch(e){CODE='';cpOk=false;$('cpMsg').className='err';$('cpMsg').style.color='';$('cpMsg').textContent=e.message}};
 async function buy(){const u=user();if(!u)return openLogin(buy);if(u.paid)return;
  if(!u.mobile&&!buyAsked){buyAsked=true;return askMobile(buy)}   // we need a number to reach students about payments
- try{busyOn('Preparing secure payment…');const o=await api('pay?action=order',{body:{}});if(o.paid){await refresh();return}
+ try{busyOn('Preparing secure payment…');const o=await api('pay?action=order',{body:{code:CODE}});CODE='';if(o.paid){await refresh();toast('Done. All tests are unlocked.');return}
   await loadRzp();busyOff();
   const rz=new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:'CSE WALE',description:'Complete Test Series',prefill:{name:u.name,email:u.email,contact:u.mobile||''},theme:{color:'#f5b400'},
    handler:async r=>{busyOn('Confirming your payment…');try{await api('pay?action=verify',{body:r});await refresh();toast('Payment successful. All tests are unlocked.')}catch(e){busyOff();toast('Payment received. Unlocking can take a minute. Please refresh the page.');setTimeout(refresh,6000)}},
@@ -1183,6 +1196,7 @@ window.addEventListener('scroll',stickUpdate,{passive:true});$('buyStick').oncli
    if(ev==='PASSWORD_RECOVERY'){const p=prompt('Type your new password (at least 6 characters):');if(p&&p.length>=6)SBC.auth.updateUser({password:p}).then(r=>toast(r.error?r.error.message:'Password changed.'))}});
  }
  await refresh();
+ try{const o=new URLSearchParams(location.search).get('offer');if(o&&!(user()&&user().paid))openCode(o.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,30))}catch(e){}   // link like /?offer=NITJ50
 })();
 chk();
 let Z=1;const zoom=v=>{Z=Math.min(1.8,Math.max(.7,v));document.documentElement.style.setProperty('--z',Z)};

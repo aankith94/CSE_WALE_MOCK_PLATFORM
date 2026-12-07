@@ -35,7 +35,7 @@ async function studentRows() {
   ]);
   const pay = {}; paid.forEach(x => { if (!pay[x.user_id]) pay[x.user_id] = x; });
   const at = {}; att.forEach(a => (at[a.user_id] = at[a.user_id] || []).push(a));
-  return prof.map(p => ({ id: p.id, name: p.name, email: p.email, mobile: p.mobile, joined: p.created_at, paid: !!pay[p.id], paid_at: pay[p.id] && pay[p.id].paid_at, amount: pay[p.id] ? pay[p.id].amount / 100 : 0,
+  return prof.map(p => ({ id: p.id, name: p.name, email: p.email, mobile: p.mobile, joined: p.created_at, paid: !!pay[p.id], source: pay[p.id] && pay[p.id].source, paid_at: pay[p.id] && pay[p.id].paid_at, amount: pay[p.id] ? pay[p.id].amount / 100 : 0,
     attempts: (at[p.id] || []).map(a => ({ test: a.test_id, status: a.submitted_at ? 'submitted' : 'in_progress', score: a.score, time: a.time_spent })) }));
 }
 module.exports = L.wrap(async (req, res) => {
@@ -56,7 +56,7 @@ module.exports = L.wrap(async (req, res) => {
     const days = lastDays(14), su = {}, rv = {};
     prof.forEach(x => { const d = day(x.created_at); su[d] = (su[d] || 0) + 1; });
     paid.forEach(x => { const d = day(x.paid_at); rv[d] = (rv[d] || 0) + x.amount / 100; });
-    const buyers = new Set(paid.map(x => x.user_id)).size;
+    const buyers = new Set(paid.filter(x => x.amount > 0).map(x => x.user_id)).size;
     return {
       users: prof.length, buyers, revenue: paid.reduce((s, x) => s + x.amount, 0) / 100, abandoned: created,
       inProgress: att.filter(a => !a.submitted_at).length, conversion: prof.length ? Math.min(100, Math.round(1000 * buyers / prof.length) / 10) : 0,
@@ -64,11 +64,41 @@ module.exports = L.wrap(async (req, res) => {
       tests: tests.map(t => { const o = per[t.id] || { started: 0, submitted: 0, sum: 0 }; return Object.assign({}, L.publicTest(t), { published: t.published, sort: t.sort, started: o.started, submitted: o.submitted, avg: o.submitted ? Math.round(10 * o.sum / o.submitted) / 10 : null }); })
     };
   }
+  if (action === 'codes') {
+    const [cs, pur] = await Promise.all([L.selectAll('coupons', 'order=created_at.desc'), L.selectAll('purchases', 'coupon=not.is.null&status=eq.paid&select=coupon,amount')]);
+    return { codes: cs.map(c => { const u = pur.filter(x => x.coupon === c.code); return { code: c.code, percent: c.percent, flat: c.flat_paise ? c.flat_paise / 100 : null, max_uses: c.max_uses, active: c.active, note: c.note, used: u.length, revenue: u.reduce((s, x) => s + x.amount, 0) / 100 }; }) };
+  }
+  if (action === 'code_save') {
+    const b = L.body(req), code = String(b.code || '').trim().toUpperCase();
+    if (!/^[A-Z0-9_-]{3,30}$/.test(code)) throw L.err(400, 'Code must be 3–30 letters or numbers, e.g. NITJ50.');
+    const pct = parseInt(b.percent) || 0, flat = Math.round((parseFloat(b.flat) || 0) * 100);
+    if ((pct > 0) === (flat > 0)) throw L.err(400, 'Give either a percent off or a rupee amount off, not both.');
+    if (pct > 100 || pct < 0) throw L.err(400, 'Percent must be between 1 and 100.');
+    const mx = b.max_uses === '' || b.max_uses == null ? null : parseInt(b.max_uses);
+    if (mx != null && !(mx > 0)) throw L.err(400, 'Maximum uses must be 1 or more, or empty for unlimited.');
+    if ((await L.select('coupons', 'code=eq.' + enc(code) + '&limit=1'))[0]) throw L.err(409, 'This code already exists.');
+    await L.insert('coupons', { code, percent: pct || null, flat_paise: flat || null, max_uses: mx, note: String(b.note || '').slice(0, 120), active: true });
+    return { ok: true };
+  }
+  if (action === 'code_toggle') {
+    const b = L.body(req), out = await L.update('coupons', 'code=eq.' + enc(String(b.code || '')), { active: !!b.active });
+    if (!out.length) throw L.err(404, 'Code not found.');
+    return { ok: true };
+  }
+  if (action === 'grant') {
+    const b = L.body(req), email = String(b.email || '').trim().toLowerCase();
+    if (!email) throw L.err(400, 'Enter the student\'s email.');
+    const prof = (await L.select('profiles', 'email=eq.' + enc(email) + '&limit=1'))[0];
+    if (!prof) throw L.err(404, 'No student with this email. Ask them to sign in to the site once, then try again.');
+    if (await L.isPaid(prof.id)) throw L.err(409, prof.name + ' already has full access.');
+    await L.insert('purchases', { user_id: prof.id, razorpay_order_id: 'free_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), amount: 0, status: 'paid', paid_at: new Date().toISOString(), source: 'free', coupon: null });
+    return { ok: true, name: prof.name };
+  }
   if (action === 'students') return { students: await studentRows() };
   if (action === 'payments') {
     const rows = await L.selectAll('purchases', 'order=created_at.desc');
     const prof = await profilesFor(rows.map(x => x.user_id));
-    const f = x => { const q = prof[x.user_id] || {}; return { name: q.name, email: q.email, mobile: q.mobile, amount: x.amount / 100, status: x.status, created_at: x.created_at, paid_at: x.paid_at, order: x.razorpay_order_id, payment: x.razorpay_payment_id }; };
+    const f = x => { const q = prof[x.user_id] || {}; return { name: q.name, email: q.email, mobile: q.mobile, amount: x.amount / 100, status: x.status, created_at: x.created_at, paid_at: x.paid_at, order: x.razorpay_order_id, payment: x.razorpay_payment_id, coupon: x.coupon, source: x.source }; };
     return { paid: rows.filter(x => x.status === 'paid').map(f), abandoned: rows.filter(x => x.status !== 'paid').map(f) };
   }
   if (action === 'test_detail') {
