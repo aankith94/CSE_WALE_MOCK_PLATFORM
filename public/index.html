@@ -357,6 +357,7 @@ body{transition:background-color .3s ease,color .3s ease}
 #exam .tm #clcOpen{margin-left:.3rem}
 @media(max-width:700px){#exam .hd{flex-wrap:wrap;height:auto;row-gap:.35rem;padding-top:.4rem;padding-bottom:.4rem}#exam .tm{flex-wrap:wrap;width:100%;row-gap:.35rem}}
 #aiForm #aiMic,#aiForm #aiLang{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0;height:2.9rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}#aiForm #aiMic{width:2.9rem}#aiForm #aiMic:hover,#aiForm #aiLang:hover{border-color:#f5b400}#aiForm #aiLang{font-size:.76rem;font-weight:700;width:2.4rem}#aiForm #aiMic.mon{background:#c0392b;border-color:#c0392b;color:#fff;animation:micp 1.2s ease-in-out infinite}@keyframes micp{50%{opacity:.6}}@media (prefers-reduced-motion:reduce){#aiForm #aiMic.mon{animation:none}}
+#rpC{font:inherit;padding:.5rem;border-radius:.5rem}.rpr{display:grid;gap:.45rem}.rpr label{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer;line-height:1.4}.rpb{margin:.5rem 0 0 .5rem;border:1px solid var(--line,#8a97a8);background:transparent;color:var(--ink);border-radius:.5rem;padding:.4rem .9rem;font-weight:600}.rpb:hover{background:rgba(120,140,170,.16)}.rpb.on{opacity:.75}.fxn{margin:.5rem 0 0;padding:.5rem .75rem;border-left:3px solid #f5b400;background:rgba(245,180,0,.1);font-size:.92rem}
 .askb{margin:.5rem 0 0;border:1px solid #f5b400;background:transparent;color:var(--ink);border-radius:.5rem;padding:.4rem .9rem;font-weight:600}.askb:hover{background:rgba(245,180,0,.14)}
 @media (min-width:900px){#result{transition:width .32s cubic-bezier(.2,.8,.2,1)}body.aiopen #result{width:calc(100% - min(27rem,100vw))}}
 @media (max-width:700px){#ai{top:auto;height:86vh;width:100vw;border-left:0;border-top:1px solid var(--line);border-radius:1rem 1rem 0 0;transform:translateY(105%)}}
@@ -523,7 +524,7 @@ body{transition:background-color .3s ease,color .3s ease}
   <div class="tm" id="tmBox"><span id="tmL">Time left</span><b id="tm">00:00:00</b><button id="m5">−5</button><button id="p5">+5</button><button id="pz">Pause</button><button id="clcOpen" type="button" aria-expanded="false">Calculator</button><button class="th" title="Switch theme">Theme</button></div></div>
  <div class="main">
   <section class="qa"><div class="qh"><b id="qNo"></b><span>+3 correct, −1 wrong</span></div><div class="tabs" id="tabs" hidden></div><div class="qb" id="qb"></div>
-   <div class="bar"><button class="btn mk" id="bm">Mark for Review &amp; Next</button><button class="btn ghost" id="bc">Clear Response</button><button class="btn ghost" id="bb">Bookmark</button><button class="btn ghost" id="br" hidden>Reveal answer</button><button class="btn ghost" id="bp">Previous</button><span class="sp"></span><button class="btn go" id="bs">Save &amp; Next</button></div></section>
+   <div class="bar"><button class="btn mk" id="bm">Mark for Review &amp; Next</button><button class="btn ghost" id="bc">Clear Response</button><button class="btn ghost" id="bb">Bookmark</button><button class="btn ghost" id="brp" type="button">Report question</button><button class="btn ghost" id="br" hidden>Reveal answer</button><button class="btn ghost" id="bp">Previous</button><span class="sp"></span><button class="btn go" id="bs">Save &amp; Next</button></div></section>
   <aside class="pal">
    <div class="solved"><b id="sv">0</b> of <span id="tot">100</span> solved<div class="pb"><i id="pbar"></i></div></div>
    <div class="leg"><div><i class="p an" style="width:1.5rem;height:1.5rem;display:inline-block"></i>Answered <b id="cA">0</b></div><div><i class="p na" style="width:1.5rem;height:1.5rem;display:inline-block"></i>Not answered <b id="cN">0</b></div><div><i class="p nv" style="width:1.5rem;height:1.5rem;display:inline-block"></i>Not visited <b id="cV">0</b></div><div><i class="p mk" style="width:1.5rem;height:1.5rem;display:inline-block"></i>Marked <b id="cM">0</b></div><div style="grid-column:1/3"><i class="p ma" style="width:1.5rem;height:1.5rem;display:inline-block"></i>Answered &amp; marked (counted) <b id="cMA">0</b></div></div>
@@ -534,6 +535,11 @@ body{transition:background-color .3s ease,color .3s ease}
 </div>
 
 <div id="clc" hidden role="dialog" aria-label="Calculator"><div class="clh" id="clh"><b>Calculator</b><span><button type="button" id="clM" class="clm" title="Deg / Rad">Deg</button><button type="button" id="clX" class="clm" aria-label="Close calculator">×</button></span></div><div class="cld"><div id="clE"></div><div id="clR">0</div></div><div class="clg"><button type="button" class="clk f" data-k="mc">MC</button><button type="button" class="clk f" data-k="mr">MR</button><button type="button" class="clk f" data-k="m+">M+</button><button type="button" class="clk f" data-k="m-">M−</button><button type="button" class="clk o" data-k="bs">⌫</button><button type="button" class="clk f" data-k="sin(">sin</button><button type="button" class="clk f" data-k="cos(">cos</button><button type="button" class="clk f" data-k="tan(">tan</button><button type="button" class="clk f" data-k="(">(</button><button type="button" class="clk f" data-k=")">)</button><button type="button" class="clk f" data-k="asin(">sin⁻¹</button><button type="button" class="clk f" data-k="acos(">cos⁻¹</button><button type="button" class="clk f" data-k="atan(">tan⁻¹</button><button type="button" class="clk f" data-k="^2">x²</button><button type="button" class="clk f" data-k="^">xʸ</button><button type="button" class="clk f" data-k="log(">log</button><button type="button" class="clk f" data-k="ln(">ln</button><button type="button" class="clk f" data-k="sqrt(">√</button><button type="button" class="clk f" data-k="10^(">10ˣ</button><button type="button" class="clk f" data-k="e^(">eˣ</button><button type="button" class="clk n" data-k="7">7</button><button type="button" class="clk n" data-k="8">8</button><button type="button" class="clk n" data-k="9">9</button><button type="button" class="clk o" data-k="/">÷</button><button type="button" class="clk x" data-k="c">C</button><button type="button" class="clk n" data-k="4">4</button><button type="button" class="clk n" data-k="5">5</button><button type="button" class="clk n" data-k="6">6</button><button type="button" class="clk o" data-k="*">×</button><button type="button" class="clk f" data-k="!">n!</button><button type="button" class="clk n" data-k="1">1</button><button type="button" class="clk n" data-k="2">2</button><button type="button" class="clk n" data-k="3">3</button><button type="button" class="clk o" data-k="-">−</button><button type="button" class="clk f" data-k="inv">1/x</button><button type="button" class="clk n" data-k="0">0</button><button type="button" class="clk n" data-k=".">.</button><button type="button" class="clk n" data-k="neg">±</button><button type="button" class="clk o" data-k="+">+</button><button type="button" class="clk f" data-k="π">π</button><button type="button" class="clk f" data-k="%">%</button><button type="button" class="clk f" data-k="e">e</button><button type="button" class="clk f" data-k="ans">Ans</button><button type="button" class="clk eq" data-k="=">=</button></div></div>
+<div id="rpOv" class="ov" hidden><div class="card mbox" style="max-width:30rem" role="dialog" aria-labelledby="rpH"><h2 id="rpH" style="margin-top:0">Report this question</h2><p class="mut" id="rpQ" style="margin-top:0"></p>
+ <div id="rpR" class="rpr"><label><input type="radio" name="rpr" value="syllabus"> Out of syllabus</label><label><input type="radio" name="rpr" value="wrong"> Wrong answer or wrong solution</label><label><input type="radio" name="rpr" value="unclear"> Question or option is unclear or badly worded</label><label><input type="radio" name="rpr" value="format"> Code or formatting is broken (indentation, symbols)</label><label><input type="radio" name="rpr" value="other"> Something else</label></div>
+ <textarea id="rpC" maxlength="300" rows="3" placeholder="Tell us what is wrong (optional, up to 300 characters)" style="width:100%;margin-top:.7rem"></textarea>
+ <div class="err" id="rpM"></div>
+ <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="rpW" type="button" hidden>Withdraw report</button><button class="btn ghost" id="rpX" type="button">Cancel</button><button class="btn go" id="rpS" type="button">Send report</button></div></div></div>
 <div id="pauseOv" class="ov" hidden><div class="card"><h2>Test paused</h2><p>The clock is stopped and the question is hidden.</p><button class="btn go" id="res">Resume</button></div></div>
 <div id="subOv" class="ov" hidden><div class="card"><h2>Submit the test?</h2><table id="subT"></table><p class="mut">After submitting you cannot change any answers.</p><div style="display:flex;gap:0.625rem;justify-content:flex-end"><button class="btn ghost" id="subNo">Go back</button><button class="btn go" id="subYes">Submit now</button></div></div></div>
 
@@ -616,7 +622,7 @@ const cp=q=>q.ord.indexOf(q.a);
 const stat=s=>!s.vis?'nv':s.mark?(s.ans!=null?'ma':'mk'):(s.ans!=null?'an':'na');
 function go(i){if(cur>=0)S[cur].sel=S[cur].ans;cur=i;S[i].vis=true;S[i].sel=S[i].ans;draw()}
 function draw(){
- const q=Q[cur],s=S[cur]; $('qNo').textContent='Question '+(cur+1)+' of '+Q.length;
+ const q=Q[cur],s=S[cur];setTimeout(()=>{loadRep().then(repPaint);repPaint()},0); $('qNo').textContent='Question '+(cur+1)+' of '+Q.length;
  $('qb').innerHTML='<div class="qt">'+fm(q.q)+'</div>'+(q.c?'<pre class="code">'+esc(q.c)+'</pre>':'')+
   '<div>'+q.ord.map((oi,k)=>'<label class="op'+(s.rev?(k===cp(q)?' ok':k===s.ans?' bad':'')+' lock':(s.sel===k?' on':''))+'"><input type="radio" name="o" data-k="'+k+'"'+(s.sel===k?' checked':'')+'><span class="ol">'+'ABCD'[k]+'</span><span>'+fm(q.o[oi])+'</span></label>').join('')+'</div>'+(s.rev?'<div class="sol"><b>'+(s.ans==null?'Not answered':s.ans===cp(q)?'Correct':'Incorrect')+'.</b> The correct option is '+'ABCD'[cp(q)]+'. '+fm(q.sol)+'</div><div class="key"><b>Key takeaway.</b> '+fm(q.key)+'</div>':'');
  $('bb').textContent=s.bm?'Bookmarked ★':'Bookmark';$('br').hidden=!cfg.rev||s.rev;$('bs').textContent=cfg.rev&&s.rev?'Next question':'Save & Next';
@@ -632,6 +638,25 @@ function palette(){
 }
 $('qb').onchange=e=>{if(e.target.dataset.k!=null&&!S[cur].rev){S[cur].sel=+e.target.dataset.k;draw()}};
 $('grid').onclick=e=>{const b=e.target.closest('.p');if(b)go(+b.dataset.i)};
+// ---- Report a question (exam screen and review screen) ----
+const REP={};let repLoaded=false,repQ=null;
+const rkey=q=>(q.src_t||(CUR&&CUR.id))+'|'+(q.src_n||q.n);
+async function loadRep(){if(repLoaded||!user())return;repLoaded=true;try{const r=await api('report?action=mine',{quiet:true});r.reports.forEach(x=>{REP[x.test_id+'|'+x.n]=x})}catch(e){repLoaded=false}}
+function repPaint(){const q=Q&&Q[cur];if(q&&!$('exam').hidden)$('brp').textContent=REP[rkey(q)]?'Reported ✓':'Report question';
+ document.querySelectorAll('[data-rp]').forEach(b=>{const r=R&&R[+b.dataset.rp];if(!r)return;const on=!!REP[rkey(r.q)];b.textContent=on?'Reported ✓':'Report question';b.classList.toggle('on',on)})}
+function openRep(q,label){if(!user()){toast('Sign in to report a question.');return}
+ repQ=q;const old=REP[rkey(q)];$('rpQ').textContent=label;$('rpM').textContent='';$('rpC').value=old?old.comment||'':'';
+ document.querySelectorAll('input[name=rpr]').forEach(r=>{r.checked=!!old&&r.value===old.reason});$('rpW').hidden=!old;$('rpS').textContent=old?'Update report':'Send report';$('rpOv').hidden=false}
+$('brp').onclick=()=>{loadRep().then(repPaint);const q=Q[cur];openRep(q,'Question '+(cur+1)+' · '+q.s)};
+$('rv').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(!b)return;const r=R[+b.dataset.rp];openRep(r.q,'Q'+(r.i+1)+' · '+r.q.s)});
+$('rpX').onclick=()=>{$('rpOv').hidden=true};
+$('rpS').onclick=async()=>{const v=document.querySelector('input[name=rpr]:checked');if(!v){$('rpM').textContent='Choose what is wrong with the question.';return}
+ const k=rkey(repQ),t=k.split('|')[0],n=+k.split('|')[1];
+ try{await api('report?action=submit',{body:{test_id:t,n,reason:v.value,comment:$('rpC').value}});REP[k]={test_id:t,n,reason:v.value,comment:$('rpC').value};$('rpOv').hidden=true;repPaint();toast('Thank you. The question will be checked.')}
+ catch(e){$('rpM').textContent=e.message}};
+$('rpW').onclick=async()=>{const k=rkey(repQ),t=k.split('|')[0],n=+k.split('|')[1];
+ try{await api('report?action=withdraw',{body:{test_id:t,n}});delete REP[k];$('rpOv').hidden=true;repPaint();toast('Report withdrawn.')}catch(e){$('rpM').textContent=e.message}};
+
 const nxt=()=>cur<Q.length-1?go(cur+1):(draw(),toast('This is the last question'));
 function save(mark){const s=S[cur];if(s.rev){nxt();return}s.ans=s.sel;s.mark=mark;if(cfg.rev){s.rev=true;draw()}else nxt()}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(Q.findIndex(q=>q.s===b.dataset.s))};
@@ -667,7 +692,7 @@ async function finish(){
  } else SRV=null;
  clearInterval(tick); finishing=false; renderResult();
 }
-function mergeReview(rv){[D,Q||[]].forEach(arr=>arr.forEach(q=>{const x=rv[q.n];if(x){q.a=x.a;q.sol=x.sol;q.key=x.key}}))}
+function mergeReview(rv){[D,Q||[]].forEach(arr=>arr.forEach(q=>{const x=rv[q.n];if(x){q.a=x.a;q.sol=x.sol;q.key=x.key;q.fx=!!x.fx}}))}
 async function loadResult(id){
  busyOn('Loading your result…');
  try{const r=await api('test?action=result&test='+encodeURIComponent(id));
@@ -708,6 +733,7 @@ function renderResult(){
 }
 const BAND=d=>/hard/i.test(d||'')?'Hard':/easy/i.test(d||'')?'Easy':'Medium',BR={Easy:0,Medium:1,Hard:2};
 function review(){
+ loadRep().then(repPaint);
  const f=[['all','All'],['ok','Correct'],['bad','Incorrect'],['skip','Unattempted'],['bm','Bookmarked']];
  const inF=r=>filter==='all'||(filter==='bm'?S[r.i].bm:r.st===filter);
  $('rflt').innerHTML=f.map(x=>'<button class="chip'+(filter===x[0]?' on':'')+'" data-f="'+x[0]+'">'+x[1]+' ('+(x[0]==='all'?R.length:x[0]==='bm'?S.filter(s=>s.bm).length:R.filter(r=>r.st===x[0]).length)+')</button>').join('');
@@ -720,7 +746,7 @@ function review(){
   return '<div class="card rv" id="q'+r.i+'"><h3>Q'+(r.i+1)+' <span class="tag">'+esc(q.s)+'</span><span class="tag">'+q.d+'</span><span class="tag">Paper Q'+(q.src_n||q.n)+(q.src_title?' · '+esc(q.src_title):'')+'</span><span class="tag">'+mm(r.t)+'</span>'+(S[r.i].bm?'<span class="tag">★ Bookmarked</span>':'')+'<span class="st '+r.st+'">'+{ok:'Correct +3',bad:'Incorrect −1',skip:'Unattempted'}[r.st]+'</span></h3>'+
   '<div class="qt">'+fm(q.q)+'</div>'+(q.c?'<pre class="code">'+esc(q.c)+'</pre>':'')+
   q.ord.map((oi,k)=>'<div class="ro'+(k===r.c?' ok':k===r.a?' bad':'')+'"><span><b>'+'ABCD'[k]+'.</b> '+fm(q.o[oi])+'</span><em>'+(k===r.c?'Correct answer':'')+(k===r.a?(k===r.c?' · Your answer':'Your answer'):'')+'</em></div>').join('')+
-  '<div class="sol"><b>Solution.</b> '+fm(q.sol)+'</div><div class="key"><b>Key takeaway.</b> '+fm(q.key)+'</div><button class="askb" data-ask="'+r.i+'">'+((user()&&user().paid)?'✨ Explain with AI':'🔒 Explain with AI (full series)')+'</button><div class="tags" data-i="'+r.i+'"><span class="mut">Tag:</span> '+TG.map(x=>'<button class="chip'+(S[r.i].tag===x[0]?' on':'')+'" data-tag="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div>'}).join('')||'<div class="card mut">No questions in this group.</div>';
+  (q.fx?'<div class="fxn">The correct answer to this question was corrected after you took the test. Your score and rank have not changed.</div>':'')+'<div class="sol"><b>Solution.</b> '+fm(q.sol)+'</div><div class="key"><b>Key takeaway.</b> '+fm(q.key)+'</div><button class="askb" data-ask="'+r.i+'">'+((user()&&user().paid)?'✨ Explain with AI':'🔒 Explain with AI (full series)')+'</button><button class="rpb'+(REP[rkey(q)]?' on':'')+'" data-rp="'+r.i+'" type="button">'+(REP[rkey(q)]?'Reported ✓':'Report question')+'</button><div class="tags" data-i="'+r.i+'"><span class="mut">Tag:</span> '+TG.map(x=>'<button class="chip'+(S[r.i].tag===x[0]?' on':'')+'" data-tag="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div>'}).join('')||'<div class="card mut">No questions in this group.</div>';
 }
 $('sflt').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;const v=b.dataset.sub;sub=v==='all'?'all':JSON.parse($('sflt').dataset.s)[+v];review()};
 $('srt').onchange=e=>{srt=e.target.value;review()};

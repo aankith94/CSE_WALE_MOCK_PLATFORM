@@ -47,7 +47,7 @@ async function rankOf(test, att) {
 async function buildResult(att, test) {
   const rows = await L.select('questions', 'test_id=eq.' + enc(test.id) + '&order=n.asc');
   const review = {};
-  rows.forEach(r => { review[r.n] = { a: r.answer, sol: r.solution, key: r.takeaway }; });
+  rows.forEach(r => { review[r.n] = { a: r.answer, sol: r.solution, key: r.takeaway, fx: !!(r.fixed_at && att.submitted_at && Date.parse(r.fixed_at) > Date.parse(att.submitted_at)) }; });
   const { rank, total } = await rankOf(test, att);
   return { test: L.publicTest(test), questions: rows.map(clientQ), review, state: att.state, score: att.score, correct: att.correct, wrong: att.wrong, unattempted: att.unattempted, max: rows.length * test.positive, time_spent: att.time_spent, rank, total, late: att.late };
 }

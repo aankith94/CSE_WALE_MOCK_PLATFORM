@@ -94,6 +94,43 @@ module.exports = L.wrap(async (req, res) => {
     await L.insert('purchases', { user_id: prof.id, razorpay_order_id: 'free_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), amount: 0, status: 'paid', paid_at: new Date().toISOString(), source: 'free', coupon: null });
     return { ok: true, name: prof.name };
   }
+  if (action === 'reports') {
+    const rows = await L.selectAll('question_reports', 'order=updated_at.desc');
+    const groups = {};
+    rows.forEach(r => { const k = r.test_id + '|' + r.n; const g = groups[k] = groups[k] || { test_id: r.test_id, n: r.n, count: 0, reasons: {}, comments: [], statuses: [], note: '', last_at: r.updated_at, uids: [] }; g.count++; g.reasons[r.reason] = (g.reasons[r.reason] || 0) + 1; g.statuses.push(r.status); if (r.admin_note && !g.note) g.note = r.admin_note; g.uids.push(r.user_id); if (r.comment && g.comments.length < 6) g.comments.push({ uid: r.user_id, text: r.comment, reason: r.reason }); });
+    const list = Object.values(groups);
+    const [tests, prof] = await Promise.all([L.select('tests', 'select=id,title&limit=500'), profilesFor(list.flatMap(g => g.uids))]);
+    const tt = {}; tests.forEach(t => { tt[t.id] = t.title; });
+    const qmap = {};
+    for (const id of [...new Set(list.map(g => g.test_id))]) (await L.select('questions', 'test_id=eq.' + enc(id) + '&select=n,subject,q')).forEach(q => { qmap[id + '|' + q.n] = q; });
+    return { reports: list.map(g => { const q = qmap[g.test_id + '|' + g.n] || {}; const st = g.statuses.includes('new') ? 'new' : g.statuses.includes('review') ? 'review' : g.statuses[0]; return { test_id: g.test_id, test: tt[g.test_id] || g.test_id, n: g.n, subject: q.subject || '', q: (q.q || '(question deleted)').slice(0, 220), count: g.count, reasons: g.reasons, status: st, note: g.note, last_at: g.last_at, comments: g.comments.map(c => ({ text: c.text, reason: c.reason, name: (prof[c.uid] || {}).name || '' })) }; }).sort((a, b) => (a.status === 'new' ? 0 : 1) - (b.status === 'new' ? 0 : 1) || b.count - a.count || Date.parse(b.last_at) - Date.parse(a.last_at)) };
+  }
+  if (action === 'report_set') {
+    const b = L.body(req);
+    if (!['new', 'review', 'fixed', 'nochange'].includes(b.status)) throw L.err(400, 'Unknown status.');
+    const out = await L.update('question_reports', 'test_id=eq.' + enc(String(b.test_id || '')) + '&n=eq.' + (parseInt(b.n) || 0), { status: b.status, admin_note: String(b.note || '').slice(0, 300), updated_at: new Date().toISOString() });
+    return { ok: true, updated: out.length };
+  }
+  if (action === 'question') {
+    const row = (await L.select('questions', 'test_id=eq.' + enc(p.get('test') || '') + '&n=eq.' + (parseInt(p.get('n')) || 0) + '&limit=1'))[0];
+    if (!row) throw L.err(404, 'Question not found.');
+    return { question: { test_id: row.test_id, n: row.n, subject: row.subject, difficulty: row.difficulty, q: row.q, code: row.code || '', options: row.options, answer: row.answer, solution: row.solution || '', takeaway: row.takeaway || '' } };
+  }
+  if (action === 'question_save') {
+    const b = L.body(req), n = parseInt(b.n) || 0, tid = String(b.test_id || '');
+    const old = (await L.select('questions', 'test_id=eq.' + enc(tid) + '&n=eq.' + n + '&limit=1'))[0];
+    if (!old) throw L.err(404, 'Question not found.');
+    const opts = Array.isArray(b.options) ? b.options.map(x => String(x == null ? '' : x).trim()) : [];
+    if (opts.length !== 4 || opts.some(x => !x)) throw L.err(400, 'All four options are needed.');
+    const ans = parseInt(b.answer);
+    if (!(ans >= 0 && ans <= 3)) throw L.err(400, 'Choose the correct option.');
+    const q = String(b.q || '').trim();
+    if (!q) throw L.err(400, 'The question text cannot be empty.');
+    const patch = { q, code: String(b.code || ''), options: opts, answer: ans, solution: String(b.solution || ''), takeaway: String(b.takeaway || ''), subject: String(b.subject || old.subject).trim() || old.subject };
+    if (ans !== old.answer) patch.fixed_at = new Date().toISOString();   // students who already took the test are told the answer was corrected; their score stays as it was
+    await L.update('questions', 'test_id=eq.' + enc(tid) + '&n=eq.' + n, patch);
+    return { ok: true, answer_changed: ans !== old.answer };
+  }
   if (action === 'students') return { students: await studentRows() };
   if (action === 'payments') {
     const rows = await L.selectAll('purchases', 'order=created_at.desc');

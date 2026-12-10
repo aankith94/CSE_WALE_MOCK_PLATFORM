@@ -34,7 +34,7 @@ button{cursor:pointer;border:0;border-radius:.4rem;padding:.5rem .9rem;backgroun
 .cg{border:1px solid var(--line);border-radius:.6rem;padding:.4rem .8rem;margin:.6rem 0}.cg summary{cursor:pointer;padding:.3rem 0}.drop{border:2px dashed var(--line);border-radius:.6rem;padding:1.2rem;text-align:center;color:var(--mut)}
 </style></head><body>
 <header><b>CSE <i>WALE</i> · Admin</b><span><span id="who" class="mut"></span> &nbsp; <a href="/">← Student site</a></span></header>
-<nav id="nav" hidden><button data-t="over" class="on">Overview</button><button data-t="stu">Students</button><button data-t="tests">Mock tests</button><button data-t="chap">Chapters</button><button data-t="pay">Payments</button><button data-t="codes">Discount codes</button><button data-t="add">Add tests</button></nav>
+<nav id="nav" hidden><button data-t="over" class="on">Overview</button><button data-t="stu">Students</button><button data-t="tests">Mock tests</button><button data-t="chap">Chapters</button><button data-t="pay">Payments</button><button data-t="rep">Reports <span id="repBadge" class="pill" hidden></span></button><button data-t="codes">Discount codes</button><button data-t="add">Add tests</button></nav>
 <main id="main"><div class="card" id="gate">Checking login…</div></main>
 <script>
 const $=id=>document.getElementById(id);let TOK='',SB=null,tab='over',timer=null;
@@ -58,9 +58,10 @@ async function init(){
  TOK=data.session.access_token;$('who').textContent=data.session.user.email;
  SB.auth.onAuthStateChange((e,s)=>{if(s)TOK=s.access_token});
  try{await api('admin?action=overview')}catch(e){$('gate').innerHTML='<b>Not allowed.</b> '+esc(e.message)+' This email is not in the ADMIN_EMAILS setting.';return}
- $('nav').hidden=false;$('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};go('over')}
+ $('nav').hidden=false;$('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};go('over');badge()}
+async function badge(){try{const d=await api('admin?action=reports');const n=d.reports.filter(r=>r.status==='new').length;const b=$('repBadge');b.hidden=!n;b.textContent=n}catch(e){}}
 function go(t){tab=t;clearInterval(timer);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('main').innerHTML='<div class="card mut">Loading…</div>';
- ({over:vOver,stu:vStu,tests:vTests,chap:vChap,pay:vPay,codes:vCodes,add:vAdd})[t]().catch(e=>{$('main').innerHTML='<div class="card bad">'+esc(e.message)+'</div>'});
+ ({over:vOver,stu:vStu,tests:vTests,chap:vChap,pay:vPay,rep:vReports,codes:vCodes,add:vAdd})[t]().catch(e=>{$('main').innerHTML='<div class="card bad">'+esc(e.message)+'</div>'});
  if(t==='over')timer=setInterval(()=>{if(tab==='over')vOver(true).catch(()=>{})},30000)}
 
 /* ---------- Overview ---------- */
@@ -90,6 +91,44 @@ async function vStu(){
  $('sQ').oninput=()=>{spage=0;draw()};$('sF').onchange=()=>{spage=0;draw()};$('sPrev').onclick=()=>{spage--;draw()};$('sNext').onclick=()=>{spage++;draw()};$('sCsv').onclick=()=>download('admin?action=students_csv','students.csv');$('eTry').onclick=()=>download('admin?action=email_csv&seg=tried','email-tried-not-paid.csv');$('eNone').onclick=()=>download('admin?action=email_csv&seg=none','email-never-tried.csv');
  $('gGo').onclick=async()=>{const em=$('gEm').value.trim();if(!em)return;if(!confirm('Give full access for free to '+em+'?'))return;const m=$('gMsg');
   try{const r=await api('admin?action=grant',{email:em});m.className='ok';m.textContent=r.name+' now has full access.';$('gEm').value='';vStu()}catch(e){m.className='bad';m.textContent=e.message}};draw()}
+
+
+/* ---------- Question reports ---------- */
+const RSN={syllabus:'Out of syllabus',wrong:'Wrong answer / solution',unclear:'Unclear wording',format:'Code / formatting broken',other:'Other'},RST={new:'New',review:'Looking into it',fixed:'Fixed',nochange:'No change needed'};
+let REPS=[],repF={st:'open',test:'',rs:''};
+async function vReports(){
+ const d=await api('admin?action=reports');if(tab!=='rep')return;REPS=d.reports;
+ const tests=[...new Set(REPS.map(r=>r.test_id))].map(id=>[id,(REPS.find(r=>r.test_id===id)||{}).test]);
+ $('main').innerHTML=`<div class="card"><h2>Question reports (${REPS.length})</h2><p class="mut" style="margin-top:0">Students flag questions here. Mark a report when you have looked at it. If you correct the answer key, students who already took the test keep their score; they only see a note that the answer was corrected.</p>
+ <div class="bar"><select id="rfS"><option value="open">Open (new + looking into it)</option><option value="new">New</option><option value="review">Looking into it</option><option value="fixed">Fixed</option><option value="nochange">No change needed</option><option value="all">All</option></select>
+ <select id="rfT"><option value="">All tests</option>${tests.map(t=>`<option value="${esc(t[0])}">${esc(t[1])}</option>`).join('')}</select>
+ <select id="rfR"><option value="">All reasons</option>${Object.keys(RSN).map(k=>`<option value="${k}">${RSN[k]}</option>`).join('')}</select></div></div><div id="repList"></div>`;
+ $('rfS').value=repF.st;$('rfT').value=repF.test;$('rfR').value=repF.rs;
+ ['rfS','rfT','rfR'].forEach(id=>$(id).onchange=()=>{repF={st:$('rfS').value,test:$('rfT').value,rs:$('rfR').value};drawReps()});
+ drawReps();
+}
+function drawReps(){
+ const f=REPS.filter(r=>(repF.st==='all'||(repF.st==='open'?(r.status==='new'||r.status==='review'):r.status===repF.st))&&(!repF.test||r.test_id===repF.test)&&(!repF.rs||r.reasons[repF.rs]));
+ $('repList').innerHTML=f.map((r,i)=>`<div class="card" data-k="${esc(r.test_id)}|${r.n}"><div class="bar" style="justify-content:space-between"><b>${esc(r.test)} · Q${r.n}${r.subject?' · '+esc(r.subject):''}</b><span><span class="pill ${r.status==='fixed'?'live':''}">${RST[r.status]}</span> <span class="pill">${r.count} report${r.count>1?'s':''}</span></span></div>
+ <p style="margin:.2rem 0 .5rem">${esc(r.q)}</p>
+ <p class="mut" style="margin:.2rem 0">${Object.keys(r.reasons).map(k=>(RSN[k]||k)+' ×'+r.reasons[k]).join(' · ')}</p>
+ ${r.comments.map(c=>`<p style="margin:.2rem 0;border-left:3px solid var(--line);padding-left:.6rem"><b>${esc(c.name||'Student')}:</b> ${esc(c.text)}</p>`).join('')}
+ <div class="bar"><input type="text" class="rn" placeholder="Your note (optional)" maxlength="300" value="${esc(r.note)}" style="max-width:24rem">
+ <button class="g" data-st="review">Looking into it</button><button class="g" data-st="fixed">Fixed</button><button class="g" data-st="nochange">No change needed</button><button class="g" data-ed="1">Open / edit question</button></div><div class="qed"></div></div>`).join('')||'<div class="card mut">No reports here.</div>';
+ $('repList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('[data-k]'),k=card.dataset.k.split('|');
+  if(b.dataset.st){try{await api('admin?action=report_set',{test_id:k[0],n:+k[1],status:b.dataset.st,note:card.querySelector('.rn').value});const r=REPS.find(x=>x.test_id===k[0]&&x.n===+k[1]);r.status=b.dataset.st;r.note=card.querySelector('.rn').value;drawReps();badge()}catch(er){alert(er.message)}}
+  else if(b.dataset.ed)editQ(card,k[0],+k[1])}}
+async function editQ(card,tid,n){
+ const box=card.querySelector('.qed');if(box.innerHTML){box.innerHTML='';return}
+ const d=await api('admin?action=question&test='+encodeURIComponent(tid)+'&n='+n),q=d.question;
+ box.innerHTML=`<div style="margin-top:.6rem"><label>Question text</label><textarea class="e_q" style="min-height:5rem">${esc(q.q)}</textarea>
+ <label>Code (keep the spaces exactly; leave empty if none)</label><textarea class="e_c" style="min-height:6rem" spellcheck="false">${esc(q.code)}</textarea>
+ ${[0,1,2,3].map(i=>`<div class="bar"><label style="min-width:5.5rem"><input type="radio" name="ea${n}" value="${i}" ${q.answer===i?'checked':''}> ${'ABCD'[i]} correct</label><input type="text" class="e_o" value="${esc(q.options[i])}"></div>`).join('')}
+ <label>Solution</label><textarea class="e_s" style="min-height:5rem">${esc(q.solution)}</textarea><label>Key takeaway</label><input type="text" class="e_t" value="${esc(q.takeaway)}">
+ <div class="bar"><button class="g" id="eSave">Save question</button><span class="mut e_m"></span></div></div>`;
+ box.querySelector('#eSave').onclick=async()=>{const m=box.querySelector('.e_m');
+  try{const a=box.querySelector('input[name=ea'+n+']:checked');const r=await api('admin?action=question_save',{test_id:tid,n,subject:q.subject,q:box.querySelector('.e_q').value,code:box.querySelector('.e_c').value,options:[...box.querySelectorAll('.e_o')].map(x=>x.value),answer:a?a.value:-1,solution:box.querySelector('.e_s').value,takeaway:box.querySelector('.e_t').value});
+   m.className='mut e_m ok';m.textContent=r.answer_changed?'Saved. The correct answer changed: old scores stay the same, and past students see a note.':'Saved. Students see the new text from now on.'}catch(e){m.className='mut e_m bad';m.textContent=e.message}}}
 
 /* ---------- Discount codes ---------- */
 async function vCodes(){
