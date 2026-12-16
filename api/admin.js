@@ -33,9 +33,9 @@ async function studentRows() {
     L.selectAll('purchases', 'status=eq.paid&order=paid_at.desc'),
     L.selectAll('attempts', 'select=user_id,test_id,submitted_at,score,time_spent,started_at')
   ]);
-  const pay = {}; paid.forEach(x => { if (!pay[x.user_id]) pay[x.user_id] = x; });
+  const pay = {}, pex = {}; paid.forEach(x => { if (!pay[x.user_id]) pay[x.user_id] = x; (pex[x.user_id] = pex[x.user_id] || new Set()).add(x.exam || L.DEFAULT_EXAM); });
   const at = {}; att.forEach(a => (at[a.user_id] = at[a.user_id] || []).push(a));
-  return prof.map(p => ({ id: p.id, name: p.name, email: p.email, mobile: p.mobile, joined: p.created_at, paid: !!pay[p.id], source: pay[p.id] && pay[p.id].source, paid_at: pay[p.id] && pay[p.id].paid_at, amount: pay[p.id] ? pay[p.id].amount / 100 : 0,
+  return prof.map(p => ({ id: p.id, name: p.name, email: p.email, mobile: p.mobile, joined: p.created_at, paid: !!pay[p.id], exams: [...(pex[p.id] || [])], source: pay[p.id] && pay[p.id].source, paid_at: pay[p.id] && pay[p.id].paid_at, amount: pay[p.id] ? pay[p.id].amount / 100 : 0,
     attempts: (at[p.id] || []).map(a => ({ test: a.test_id, status: a.submitted_at ? 'submitted' : 'in_progress', score: a.score, time: a.time_spent })) }));
 }
 module.exports = L.wrap(async (req, res) => {
@@ -66,7 +66,7 @@ module.exports = L.wrap(async (req, res) => {
   }
   if (action === 'codes') {
     const [cs, pur] = await Promise.all([L.selectAll('coupons', 'order=created_at.desc'), L.selectAll('purchases', 'coupon=not.is.null&status=eq.paid&select=coupon,amount')]);
-    return { codes: cs.map(c => { const u = pur.filter(x => x.coupon === c.code); return { code: c.code, percent: c.percent, flat: c.flat_paise ? c.flat_paise / 100 : null, max_uses: c.max_uses, active: c.active, note: c.note, used: u.length, revenue: u.reduce((s, x) => s + x.amount, 0) / 100 }; }) };
+    return { codes: cs.map(c => { const u = pur.filter(x => x.coupon === c.code); return { code: c.code, exam: c.exam || '', percent: c.percent, flat: c.flat_paise ? c.flat_paise / 100 : null, max_uses: c.max_uses, active: c.active, note: c.note, used: u.length, revenue: u.reduce((s, x) => s + x.amount, 0) / 100 }; }) };
   }
   if (action === 'code_save') {
     const b = L.body(req), code = String(b.code || '').trim().toUpperCase();
@@ -77,7 +77,7 @@ module.exports = L.wrap(async (req, res) => {
     const mx = b.max_uses === '' || b.max_uses == null ? null : parseInt(b.max_uses);
     if (mx != null && !(mx > 0)) throw L.err(400, 'Maximum uses must be 1 or more, or empty for unlimited.');
     if ((await L.select('coupons', 'code=eq.' + enc(code) + '&limit=1'))[0]) throw L.err(409, 'This code already exists.');
-    await L.insert('coupons', { code, percent: pct || null, flat_paise: flat || null, max_uses: mx, note: String(b.note || '').slice(0, 120), active: true });
+    await L.insert('coupons', { code, percent: pct || null, flat_paise: flat || null, max_uses: mx, note: String(b.note || '').slice(0, 120), active: true, exam: b.exam ? String(b.exam) : null });
     return { ok: true };
   }
   if (action === 'code_toggle') {
@@ -85,14 +85,38 @@ module.exports = L.wrap(async (req, res) => {
     if (!out.length) throw L.err(404, 'Code not found.');
     return { ok: true };
   }
+  if (action === 'exams') {
+    const [ex, tests, pur] = await Promise.all([L.getExams(), L.selectAll('tests', 'select=id,exam,published'), L.selectAll('purchases', 'status=eq.paid&select=exam,amount')]);
+    return { exams: ex.map(e => ({ id: e.id, title: e.title, short: e.short, blurb: e.blurb, price: e.price_paise / 100, mrp: e.mrp_paise / 100, published: !!e.published, soon: !!e.soon, image: e.image_url || '', sort: e.sort,
+      tests: tests.filter(t => (t.exam || L.DEFAULT_EXAM) === e.id).length, live: tests.filter(t => (t.exam || L.DEFAULT_EXAM) === e.id && t.published).length,
+      buyers: pur.filter(x => (x.exam || L.DEFAULT_EXAM) === e.id && x.amount > 0).length })) };
+  }
+  if (action === 'exam_save') {
+    const b = L.body(req), id = String(b.id || '').trim().toLowerCase();
+    if (!/^[a-z0-9-]{2,20}$/.test(id)) throw L.err(400, 'Exam id: 2–20 lowercase letters, numbers or dashes, e.g. bhel.');
+    const title = String(b.title || '').trim().slice(0, 100), short = String(b.short || '').trim().slice(0, 24);
+    if (!title || !short) throw L.err(400, 'Give the exam a full name and a short name.');
+    const price = Math.round((parseFloat(b.price) || 0) * 100), mrp = Math.round((parseFloat(b.mrp) || 0) * 100);
+    if (price < 100) throw L.err(400, 'The price must be at least ₹1.');
+    if (mrp < price) throw L.err(400, 'The MRP (crossed-out price) cannot be lower than the price.');
+    const img = String(b.image || '').trim().slice(0, 500);
+    if (img && !/^(https:\/\/|\/)[^\s"'<>]+$/.test(img)) throw L.err(400, 'The picture link must start with https:// or / (for example /exams/bhel.png).');
+    const row = { id, title, short, blurb: String(b.blurb || '').trim().slice(0, 240), price_paise: price, mrp_paise: mrp, published: !!b.published, soon: !!b.soon, image_url: img, sort: parseInt(b.sort) || 0 };
+    const old = await L.getExam(id);
+    if (old && (await L.select('exams', 'id=eq.' + enc(id) + '&limit=1')).length) await L.update('exams', 'id=eq.' + enc(id), row);
+    else await L.insert('exams', row);
+    return { ok: true };
+  }
   if (action === 'grant') {
     const b = L.body(req), email = String(b.email || '').trim().toLowerCase();
     if (!email) throw L.err(400, 'Enter the student\'s email.');
     const prof = (await L.select('profiles', 'email=eq.' + enc(email) + '&limit=1'))[0];
     if (!prof) throw L.err(404, 'No student with this email. Ask them to sign in to the site once, then try again.');
-    if (await L.isPaid(prof.id)) throw L.err(409, prof.name + ' already has full access.');
-    await L.insert('purchases', { user_id: prof.id, razorpay_order_id: 'free_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), amount: 0, status: 'paid', paid_at: new Date().toISOString(), source: 'free', coupon: null });
-    return { ok: true, name: prof.name };
+    const ex = await L.getExam(b.exam);
+    if (!ex) throw L.err(404, 'Exam not found.');
+    if (await L.isPaid(prof.id, ex.id)) throw L.err(409, prof.name + ' already has full access to ' + ex.short + '.');
+    await L.insert('purchases', { exam: ex.id, user_id: prof.id, razorpay_order_id: 'free_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), amount: 0, status: 'paid', paid_at: new Date().toISOString(), source: 'free', coupon: null });
+    return { ok: true, name: prof.name, exam: ex.short };
   }
   if (action === 'reports') {
     const rows = await L.selectAll('question_reports', 'order=updated_at.desc');
@@ -135,7 +159,7 @@ module.exports = L.wrap(async (req, res) => {
   if (action === 'payments') {
     const rows = await L.selectAll('purchases', 'order=created_at.desc');
     const prof = await profilesFor(rows.map(x => x.user_id));
-    const f = x => { const q = prof[x.user_id] || {}; return { name: q.name, email: q.email, mobile: q.mobile, amount: x.amount / 100, status: x.status, created_at: x.created_at, paid_at: x.paid_at, order: x.razorpay_order_id, payment: x.razorpay_payment_id, coupon: x.coupon, source: x.source }; };
+    const f = x => { const q = prof[x.user_id] || {}; return { name: q.name, email: q.email, mobile: q.mobile, amount: x.amount / 100, status: x.status, created_at: x.created_at, paid_at: x.paid_at, order: x.razorpay_order_id, payment: x.razorpay_payment_id, coupon: x.coupon, source: x.source, exam: x.exam || L.DEFAULT_EXAM }; };
     return { paid: rows.filter(x => x.status === 'paid').map(f), abandoned: rows.filter(x => x.status !== 'paid').map(f) };
   }
   if (action === 'test_detail') {
@@ -166,11 +190,13 @@ module.exports = L.wrap(async (req, res) => {
     const b = L.body(req), t = b.test || {};
     if (!/^[a-z0-9-]{2,40}$/.test(t.id || '')) throw L.err(400, 'Test id must be lowercase letters, numbers and dashes, e.g. mock-2.');
     if (!t.title) throw L.err(400, 'Title is required.');
+    const ex = await L.getExam(t.exam);
+    if (!ex) throw L.err(400, 'Unknown exam. Create it in the Exams tab first.');
     const rows = validate(b.questions);
     const done = await L.count('attempts', 'test_id=eq.' + enc(t.id));
     if (done && !b.force) throw L.err(409, done + ' students have already started this test. Replacing its questions would break their results. Tick the "replace anyway" box only if you are sure.');
     const date = v => v ? new Date(v).toISOString() : null;
-    const meta = { id: t.id, title: String(t.title).slice(0, 80), subtitle: String(t.subtitle || '').slice(0, 200), duration_min: Math.max(1, parseInt(t.duration_min) || 120), question_count: rows.length, opens_at: date(t.opens_at), closes_at: date(t.closes_at), sort: parseInt(t.sort) || 0 };
+    const meta = { id: t.id, title: String(t.title).slice(0, 80), subtitle: String(t.subtitle || '').slice(0, 200), duration_min: Math.max(1, parseInt(t.duration_min) || 120), question_count: rows.length, opens_at: date(t.opens_at), closes_at: date(t.closes_at), sort: parseInt(t.sort) || 0, exam: ex.id };
     if (t.kind === 'chapter') { if (!/^ch-/.test(t.id)) throw L.err(400, 'Chapter test ids must start with ch-, e.g. ch-em-linear-algebra.'); meta.kind = 'chapter'; meta.grp = String(t.grp || '').slice(0, 80); }
     // Keep the test hidden while its questions are being replaced, so students never see a half-saved test.
     await L.insert('tests', Object.assign({}, meta, { published: false }), { onConflict: 'id' });
@@ -185,6 +211,7 @@ module.exports = L.wrap(async (req, res) => {
     if ('published' in a) patch.published = !!a.published;
     if ('is_free' in a) patch.is_free = !!a.is_free;
     if ('duration_min' in a) patch.duration_min = Math.max(1, parseInt(a.duration_min) || 120);
+    if ('exam' in a) { if (!(await L.getExam(a.exam))) throw L.err(400, 'Unknown exam.'); patch.exam = String(a.exam); }
     if ('sort' in a) patch.sort = parseInt(a.sort) || 0;
     ['opens_at', 'closes_at'].forEach(k => { if (k in a) patch[k] = a[k] ? new Date(a[k]).toISOString() : null; });
     if (!Object.keys(patch).length) throw L.err(400, 'Nothing to change.');
@@ -194,11 +221,12 @@ module.exports = L.wrap(async (req, res) => {
   }
   if (action === 'email_csv') {
     const seg = p.get('seg') === 'none' ? 'none' : 'tried';
-    const [st, tests] = await Promise.all([studentRows(), L.selectAll('tests', 'select=id,title')]);
-    const title = {}; tests.forEach(t => { title[t.id] = t.title; });
+    const exam = p.get('exam') || L.DEFAULT_EXAM;       // people who have not bought THIS exam, and tried its tests
+    const [st, tests] = await Promise.all([studentRows(), L.selectAll('tests', 'select=id,title,exam')]);
+    const title = {}, inExam = {}; tests.forEach(t => { title[t.id] = t.title; inExam[t.id] = (t.exam || L.DEFAULT_EXAM) === exam; });
     const rows = [];
-    st.filter(x => !x.paid && x.email).forEach(x => {
-      const done = x.attempts.filter(a => a.status === 'submitted');
+    st.filter(x => !x.exams.includes(exam) && x.email).forEach(x => {
+      const done = x.attempts.filter(a => a.status === 'submitted' && inExam[a.test]);
       if (seg === 'tried' ? !done.length : done.length) return;
       const best = done.slice().sort((a, b) => (b.score || 0) - (a.score || 0))[0];
       rows.push([x.email, String(x.name || '').trim().split(/\s+/)[0] || 'there', best ? (title[best.test] || best.test) : '', best ? best.score : '', done.length]);

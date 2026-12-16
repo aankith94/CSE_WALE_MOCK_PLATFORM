@@ -89,7 +89,20 @@ async function ensureProfile(user) {
   return row;
 }
 const isAdmin = user => env('ADMIN_EMAILS').toLowerCase().split(',').map(s => s.trim()).filter(Boolean).includes(user.email);
-async function isPaid(userId) { return (await count('purchases', 'user_id=eq.' + userId + '&status=eq.paid')) > 0; }
+// ---- exams: one pass per exam. Falls back to a single built-in SSC JE exam until supabase/add-exams.sql is run ----
+const DEFAULT_EXAM = 'ssc-je';
+async function getExams() {
+  try { const rows = await select('exams', 'order=sort.asc,created_at.asc'); if (rows.length) return rows; } catch (e) { /* table not created yet */ }
+  return [{ id: DEFAULT_EXAM, title: 'SSC JE / IMD Scientific Assistant (CSE)', short: 'SSC JE', blurb: '', price_paise: PRICE(), mrp_paise: MRP(), published: true, sort: 1 }];
+}
+async function getExam(id) { return (await getExams()).find(e => e.id === (id || DEFAULT_EXAM)) || null; }
+const publicExam = e => ({ id: e.id, title: e.title, short: e.short || e.title, blurb: e.blurb || '', price: e.price_paise / 100, mrp: e.mrp_paise / 100, image: e.image_url || '', soon: !!e.soon });
+// exams this student has paid for (admin grants and 100%-off codes count as paid)
+async function paidExams(userId) {
+  const rows = await select('purchases', 'user_id=eq.' + userId + '&status=eq.paid&select=exam');
+  return [...new Set(rows.map(r => r.exam || DEFAULT_EXAM))];
+}
+async function isPaid(userId, exam) { return (await paidExams(userId)).includes(exam || DEFAULT_EXAM); }
 
 function status(t, now = Date.now()) {
   if (t.opens_at && Date.parse(t.opens_at) > now) return 'upcoming';
@@ -98,7 +111,7 @@ function status(t, now = Date.now()) {
 }
 const publicTest = t => ({ id: t.id, title: t.title, subtitle: t.subtitle, duration_min: t.duration_min, questions: t.question_count,
   total_marks: t.question_count * t.positive, positive: t.positive, negative: t.negative, opens_at: t.opens_at, closes_at: t.closes_at, status: status(t), free: !!t.is_free,
-  kind: t.kind || (/^ch-/.test(t.id) ? 'chapter' : 'mock'), grp: t.grp || '' });
+  kind: t.kind || (/^ch-/.test(t.id) ? 'chapter' : 'mock'), grp: t.grp || '', exam: t.exam || DEFAULT_EXAM });
 
 function wrap(fn) {
   return async (req, res) => {
@@ -118,4 +131,4 @@ const q = req => new URL(req.url, 'http://x').searchParams;
 const hmac = (secret, data) => crypto.createHmac('sha256', secret).update(data).digest('hex');
 const safeEq = (a, b) => { a = Buffer.from(String(a)); b = Buffer.from(String(b)); return a.length === b.length && crypto.timingSafeEqual(a, b); };
 
-module.exports = { sfetch, env, err, sb, select, selectAll, insert, update, remove, count, getUser, ensureProfile, isAdmin, isPaid, status, publicTest, wrap, body, q, hmac, safeEq, PRICE, MRP };
+module.exports = { sfetch, env, err, sb, select, selectAll, insert, update, remove, count, getUser, ensureProfile, isAdmin, isPaid, paidExams, getExams, getExam, publicExam, DEFAULT_EXAM, status, publicTest, wrap, body, q, hmac, safeEq, PRICE, MRP };

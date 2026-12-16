@@ -2,6 +2,7 @@
 process.env.CW_NOSTUB = '1';
 const { chromium } = require('playwright'), crypto = require('crypto'), fs = require('fs');
 const { start } = require('./server');
+const chf = JSON.parse(fs.readFileSync(__dirname + '/../seed/chapters/ch-em-sectional.json', 'utf8'));
 const seed = JSON.parse(fs.readFileSync(__dirname + '/../seed/mock-test-1.json', 'utf8'));
 const OUT = process.argv[2] || '/tmp';
 let bad = 0; const ok = (n, c, x) => { console.log(c ? 'ok  ' : 'FAIL', n, c ? '' : (x || '')); if (!c) bad++; };
@@ -18,6 +19,7 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
   const owner = M.addUser('owner@example.com');
   const imp = await fetch(url + '/api/admin?action=import', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + owner }, body: JSON.stringify({ test: { id: 'mock-1', title: 'Mock Test 1', subtitle: 'SSC JE · IMD Scientific Assistant · Computer Science & Engineering', duration_min: 120, published: true, closes_at: new Date(Date.now() + 20 * 3600e3).toISOString() }, questions: seed }) });
   ok('seeded Mock Test 1', (await imp.json()).questions === 100);
+  await fetch(url + '/api/admin?action=import', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + owner }, body: JSON.stringify({ test: Object.assign({}, chf.test, { kind: 'chapter', published: true }), questions: chf.questions }) });
   await fetch(url + '/api/admin?action=import', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + owner }, body: JSON.stringify({ test: { id: 'mock-2', title: 'Mock Test 2', duration_min: 120, published: true, opens_at: new Date(Date.now() + 3 * 864e5).toISOString() }, questions: seed.slice(0, 3) }) });
 
   const br = await chromium.launch(), ctx = await br.newContext({ viewport: { width: 1360, height: 900 } }), page = await ctx.newPage();
@@ -27,20 +29,22 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
   await page.exposeFunction('registerUser', (e, m) => { M.addUser(e, m); });
   await page.exposeFunction('signPay', (o, p) => crypto.createHmac('sha256', 'rzp_secret').update(o + '|' + p).digest('hex'));
 
-  await page.goto(url); await page.waitForSelector('.tc');
-  ok('landing shows 2 tests from the database', (await page.locator('.tc').count()) === 2);
-  ok('upcoming test is locked', /Not open yet/.test(await page.locator('.tc').nth(1).innerText()));
+  await page.goto(url + '/exam.html'); await page.waitForSelector('.tc');
+  ok('landing shows 2 mocks and 1 chapter test from the database', (await page.locator('#tgrid .tc').count()) === 2 && (await page.locator('#chBody .tc').count()) === 1);
+  ok('upcoming test is locked', /Not open yet/.test(await page.locator('#tgrid .tc').nth(1).innerText()));
   await page.waitForTimeout(1300);
   const heroTxt = await page.locator('.lhero').innerText(), whoTxt = await page.locator('#who').innerText();
   ok('home page says SSC JE, IMD Scientific Assistant and Computer Science & Engineering', /SSC JE/.test(heroTxt) && /IMD Scientific Assistant/.test(heroTxt) && /Computer Science & Engineering/i.test(heroTxt) && /SSC JE IMD/.test(await page.title().then(t => t.replace(' Scientific Assistant (CSE)', '').replace('SSC JE IMD', 'SSC JE IMD'))), heroTxt.slice(0, 200));
   ok('"Is this series for you?" says who it is for and who it is not for', /for you if/.test(whoTxt) && /not for you if/.test(whoTxt) && /other IMD departments/.test(whoTxt));
-  ok('test card says SSC JE IMD Scientific Assistant CSE', /IMD Scientific Assistant/.test(await page.locator('.tc').first().innerText()));
-  ok('upcoming test shows a ticking countdown', /Opens in \d+d \d\d:\d\d:\d\d/.test(await page.locator('.tc').nth(1).innerText()));
+  ok('test card says SSC JE IMD Scientific Assistant CSE', /IMD Scientific Assistant/.test(await page.locator('#tgrid .tc').first().innerText()));
+  ok('upcoming test shows a ticking countdown', /Opens in \d+d \d\d:\d\d:\d\d/.test(await page.locator('#tgrid .tc').nth(1).innerText()));
   ok('FAQ no longer claims you can pause the ranked test', /Can I pause the test\?/.test(await page.locator('#faq').innerText()) && !/Pause the clock any time/.test(await page.locator('#faq').innerText()));
   await page.evaluate(() => scrollTo(0, 1400)); await page.waitForTimeout(600);
   ok('sticky buy bar slides in after scrolling (not paid)', await page.locator('#stick.show').count() === 1);
   await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300);
+  ok('syllabus chips list stays in the page flow (not stretched over it)', await page.evaluate(() => { const c = [...document.querySelectorAll('.sec .chips')][0]; return !!c && getComputedStyle(c).position !== 'absolute'; }));
   await page.screenshot({ path: OUT + '/e2e-landing.png' });
+  for (let y = 0; y < 5000; y += 450) { await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(90); } await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400); await page.screenshot({ path: OUT + '/e2e-landing-full.png', fullPage: true });
   await page.click('[data-act="buy"]');                       // not logged in -> login pop-up
   ok('buy asks for login first', await page.locator('#loginOv').isVisible());
   await page.click('.tabs2 [data-mode=up]');
@@ -55,6 +59,12 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
   await page.check('#insOk'); await page.click('#insGo');
   await page.waitForSelector('#exam:not([hidden])');
   ok('question area has the slide-in animation', await page.locator('#qb.qin').count() === 1);
+  // report a question during the exam
+  await page.click('#brp'); await page.waitForSelector('#rpOv:not([hidden])'); await page.waitForTimeout(600); await page.screenshot({ path: OUT + '/e2e-report.png' });
+  await page.click('#rpS'); ok('report: must choose a reason', (await page.textContent('#rpM')).length > 5 && await page.locator('#rpOv:not([hidden])').count() === 1);
+  await page.check('input[name=rpr][value=format]'); await page.fill('#rpC', 'Indentation is lost'); await page.click('#rpS');
+  await page.waitForSelector('#rpOv', { state: 'hidden' }); await page.waitForTimeout(200);
+  ok('report: button turns to Reported after sending (exam)', (await page.textContent('#brp')).includes('Reported'));
   ok('sticky buy bar is hidden once paid', await page.locator('#stick.show').count() === 0);
   const leak = await page.evaluate(() => D.some(q => 'a' in q || 'sol' in q || 'key' in q));
   ok('questions in the browser have NO answers or solutions', !leak);
@@ -90,10 +100,20 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
   ok('real rank shown', /Rank 1 of 1 students/.test(await page.locator('#rRank').innerText()));
   ok('solutions present after submit', (await page.locator('#rv .sol').count()) === 100);
   await page.screenshot({ path: OUT + '/e2e-result.png' });
+  await page.locator('#revCard').scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
+  ok('review: Correct / Incorrect / Unattempted filter buttons are visible', await page.locator('#rflt .chip').count() === 5 && await page.locator('#rflt .chip').first().isVisible());
+  ok('review: subject and difficulty labels are readable', await page.locator('#rv .tag').first().evaluate(e => getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)'));
+  ok('report: the reported question is marked in the review', await page.locator('#rv [data-rp]').first().evaluate(e => /Reported/.test(e.textContent)) && await page.locator('#rv [data-rp]').count() > 5);
+  await page.locator('#rv [data-rp]').nth(1).click(); await page.waitForSelector('#rpOv:not([hidden])'); await page.check('input[name=rpr][value=syllabus]'); await page.click('#rpS'); await page.waitForSelector('#rpOv', { state: 'hidden' });
+  ok('report: can report from the review screen too', /Reported/.test(await page.locator('#rv [data-rp]').nth(1).textContent()));
+  await page.locator('#lossCard').screenshot({ path: OUT + '/e2e-loss.png' });
+  const f1 = await page.locator('#factCard h3').innerText(); await page.click('#factCard [data-fd="1"]'); await page.waitForTimeout(600);
+  ok('fact card shows a fact and the next button changes it', f1.length > 2 && (await page.locator('#factCard h3').innerText()) !== f1 && /\d+ \/ 6\d/.test(await page.locator('#factCard .fc').innerText()));
+  await page.locator('#factCard').scrollIntoViewIfNeeded(); await page.waitForTimeout(500); await page.screenshot({ path: OUT + '/e2e-fact.png' });
   const top = await page.evaluate(() => { const b = document.getElementById('backTop').getBoundingClientRect(), r = document.querySelector('#rv .card').getBoundingClientRect(); return { b: b.top + scrollY, firstSolution: r.top + scrollY, vis: b.width > 0 }; });
   ok('Back to all tests button is at the TOP of the result page, above the solutions', top.vis && top.b < 120 && top.b < top.firstSolution - 500, JSON.stringify(top));
   await page.click('#backTop'); await page.waitForSelector('.tc');
-  ok('card shows DONE with score', /DONE/.test(await page.locator('.tc').first().innerText()));
+  ok('card shows DONE with score', /DONE/.test(await page.locator('#tgrid .tc').first().innerText()));
   await page.reload(); await page.waitForSelector('.tc'); await page.click('[data-act="result"]');
   await page.waitForSelector('#result:not([hidden])');
   ok('result reopens after reload with same score and rank', (await page.locator('#rScore').innerText()) === String(exp) && /Rank 1 of 1/.test(await page.locator('#rRank').innerText()));
@@ -102,11 +122,19 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
   await page.click('#sub'); await page.click('#subYes'); await page.waitForSelector('#result:not([hidden])');
   ok('practice result says not ranked', /not ranked/i.test(await page.locator('#rRank').innerText()));
   await page.click('#backTop2'); await page.waitForSelector('.tc');
-  ok('ranked attempt still intact after practice', /DONE/.test(await page.locator('.tc').first().innerText()));
+  ok('ranked attempt still intact after practice', /DONE/.test(await page.locator('#tgrid .tc').first().innerText()));
+  await page.waitForSelector('#progSec:not([hidden])', { timeout: 6000 });
+  ok('progress card: score chart and subject table', (await page.locator('#progSec svg.pgchart').count()) === 1 && (await page.locator('#progSec .hm tr').count()) > 5);
+  await page.locator('#progSec').screenshot({ path: OUT + '/e2e-progress.png' }); await page.setViewportSize({width:390,height:844}); await page.waitForTimeout(300); await page.locator('#progSec').screenshot({ path: OUT + '/m-progress.png' }); await page.setViewportSize({width:1360,height:900});
+  await page.click('#weakGo'); await page.waitForSelector('#exam:not([hidden])');
+  ok('weak practice: at most 30 questions, not ranked', (+(await page.locator('#tot').innerText())) <= 30 && await page.locator('#pz').isVisible());
+  await page.click('#sub'); await page.click('#subYes'); await page.waitForSelector('#result:not([hidden])');
+  ok('weak practice result is titled and has the marks analysis', /Weak-topic/.test(await page.locator('#rT').innerText()) && (await page.locator('#lossCard tr').count()) === 4);
+  await page.click('#backTop2'); await page.waitForSelector('.tc');
   // Google login on a fresh context
   const p2 = await (await br.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
   await p2.route('**/@supabase/supabase-js**', r => r.fulfill({ contentType: 'text/javascript', body: SUPA })); await p2.exposeFunction('registerUser', (e, m) => { M.addUser(e, m); });
-  await p2.goto(url); await p2.waitForSelector('.tc'); await p2.click('#loginTop'); await p2.click('#gLogin');
+  await p2.goto(url + '/exam.html'); await p2.waitForSelector('.tc'); await p2.click('#loginTop'); await p2.click('#gLogin');
   await p2.waitForFunction(() => /Google User/.test(document.getElementById('userNm').textContent));
   ok('Google login takes the name from the Google account', true);
   ok('login pop-up closes after login', await p2.locator('#loginOv').isHidden());
@@ -116,6 +144,11 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
   await p2.reload(); await p2.waitForSelector('#tgrid > *'); await p2.waitForTimeout(1500);
   ok('after Skip the mobile box does NOT come back on refresh', await p2.locator('#profOv').isHidden());
   await p2.reload(); await p2.waitForSelector('#tgrid > *'); await p2.waitForTimeout(800);
+  await p2.click('#tabChap');
+  ok('chapter tests have their own tab, grouped by subject', await p2.isVisible('#paneC') && !(await p2.isVisible('#paneM')) && /Engineering Mathematics/.test(await p2.textContent('#chBody')) && /36 min/.test(await p2.textContent('#chBody')) && !/Engineering Mathematics Sectional/.test(await p2.textContent('#tgrid')));
+  await p2.locator('#tests').scrollIntoViewIfNeeded(); await p2.waitForTimeout(1200); await p2.locator('#tests').screenshot({ path: OUT + '/e2e-chapters.png' });
+  await p2.click('#flt [data-f=done]'); ok('Done filter hides chapter tests that are not done', /No tests match/.test(await p2.textContent('#chBody')));
+  await p2.click('#flt [data-f=all]'); await p2.click('.tsw [data-tab=mock]');
   await p2.click('#buyHero'); await p2.waitForSelector('#profOv:not([hidden])');
   ok('it is asked once more at the Buy step (no mobile on file)', true);
   await p2.fill('#pfMobile', '123'); await p2.click('#pfSave');
@@ -126,7 +159,7 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
   ok('with a saved number it is never asked again', await p2.locator('#profOv').isHidden());
   const pm = await (await br.newContext({ viewport: { width: 390, height: 780 } })).newPage();
   await pm.route('**/@supabase/supabase-js**', r => r.fulfill({ contentType: 'text/javascript', body: SUPA })); await pm.exposeFunction('registerUser', (e, m) => { M.addUser(e, m); });
-  await pm.goto(url); await pm.waitForSelector('#loginTop');
+  await pm.goto(url + '/exam.html'); await pm.waitForSelector('#loginTop');
   const navFit = await pm.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, lk: getComputedStyle(document.querySelector('.nav a.lk')).display, h: document.querySelector('.nav').getBoundingClientRect().height }));
   ok('phone: header fits, no sideways scroll', navFit.sw <= navFit.iw && navFit.lk === 'none' && navFit.h < 80, JSON.stringify(navFit));
   await pm.screenshot({ path: OUT + '/e2e-phone.png' });
@@ -135,6 +168,44 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
   await pm.fill('#lgEmail', 'plain@gmail.com'); await pm.fill('#lgPass', 'secret1'); await pm.press('#lgPass', 'Enter');
   await pm.waitForFunction(() => /plain/i.test(document.getElementById('userNm').textContent), null, { timeout: 6000 });
   ok('plain email login (Enter key) works and closes the pop-up', await pm.locator('#loginOv').isHidden());
+  // multiple exams
+  await fetch(url + '/api/admin?action=exam_save', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + owner }, body: JSON.stringify({ id: 'ssc-je', title: 'SSC JE / IMD Scientific Assistant (CSE)', short: 'SSC JE', price: 99, mrp: 199, published: true, sort: 1 }) });
+  await fetch(url + '/api/admin?action=exam_save', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + owner }, body: JSON.stringify({ id: 'bhel', title: 'BHEL Engineer Trainee (CSE)', short: 'BHEL', price: 149, mrp: 299, published: true, sort: 2 }) });
+  await fetch(url + '/api/admin?action=exam_save', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + owner }, body: JSON.stringify({ id: 'barc', title: 'BARC Scientific Officer (CSE)', short: 'BARC', price: 199, mrp: 399, published: true, soon: true, sort: 3 }) });
+  await fetch(url + '/api/admin?action=import', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + owner }, body: JSON.stringify({ test: { id: 'bhel-mock-1', title: 'BHEL Mock 1', duration_min: 60, exam: 'bhel', published: true }, questions: seed.slice(0, 5) }) });
+  const px = await (await br.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
+  const pxErr = []; px.on('pageerror', e => pxErr.push(e.message));
+  await px.route('**/@supabase/supabase-js**', r => r.fulfill({ contentType: 'text/javascript', body: SUPA })); await px.exposeFunction('registerUser', (e, m) => { M.addUser(e, m); });
+  await px.goto(url + '/e/bhel'); await px.waitForSelector('#xGrid .s_xc'); await px.waitForTimeout(500);
+  ok('exam link opens BHEL: heading, price and picker', /BHEL/.test(await px.locator('#xH1').innerText()) && /149/.test(await px.locator('#buyCard').innerText()) && /50%|5\d% OFF/.test(await px.locator('#xOff').innerText()) && (await px.locator('#xGrid .s_xc').count()) === 2 && !(await px.locator('#xGrid [data-xid=bhel]').count()));
+  ok('BHEL page shows only BHEL tests and no SSC hero numbers', /BHEL Mock 1/.test(await px.locator('#tgrid').innerText()) && !/Mock Test 1/.test(await px.locator('#tgrid').innerText()) && await px.locator('#xStats').isHidden());
+  await px.screenshot({ path: OUT + '/e2e-exam-bhel.png' });
+  await px.locator('#series').scrollIntoViewIfNeeded(); await px.waitForTimeout(300); await px.screenshot({ path: OUT + '/e2e-series.png' }); await Promise.all([px.waitForURL('**/e/ssc-je'), px.click('#xGrid [data-xid=ssc-je]')]); await px.waitForSelector('#tgrid .tc'); await px.waitForTimeout(500);
+  ok('switching back to SSC JE restores its copy and price', /IMD Scientific Assistant/.test(await px.locator('#xH1').innerText()) && /99/.test(await px.locator('#buyCard').innerText()) && /Mock Test 1/.test(await px.locator('#tgrid').innerText()));
+  const hp = await (await br.newContext({ viewport: { width: 1360, height: 900 } })).newPage(); const hpErr = []; hp.on('pageerror', e => hpErr.push(e.message));
+  await hp.goto(url + '/'); await hp.waitForSelector('#track .xc'); await hp.waitForTimeout(500);
+  ok('main page: brand hero, exam cards with prices, youtube, no app', /Your mocks should be too/.test(await hp.locator('h1').innerText()) && (await hp.locator('#track .xc').count()) >= 2 && /₹99/.test(await hp.locator('#track').innerText()) && (await hp.locator('#ytf').getAttribute('src')).includes('UU_wUbwwIk7c0kpdvHgCuj1g') && !(await hp.locator('#tgrid').count()));
+  ok('main page: coming-soon exam shows a badge and is not a link', /Coming soon/.test(await hp.locator('#track .xc.soon').first().innerText()) && (await hp.locator('#track a.xc[href="/e/barc"]').count()) === 0);
+  await hp.click('#tOpts button[data-i="1"]'); ok('main page: try-a-question marks a wrong answer −1', /−1/.test(await hp.locator('#tScore').innerText()));
+  await hp.screenshot({ path: OUT + '/e2e-home.png' }); await hp.locator('#series').scrollIntoViewIfNeeded(); await hp.waitForTimeout(300); await hp.screenshot({ path: OUT + '/e2e-home-series.png' });
+  await hp.goto(url + '/?offer=NEW10'); await hp.waitForURL('**/e/ssc-je?offer=NEW10'); ok('old ?offer= email links still reach the SSC JE page', true);
+  await hp.goto(url + '/?exam=bhel'); await hp.waitForURL('**/e/bhel'); ok('old ?exam= links reach the exam page', true);
+  await hp.goto(url + '/e/barc'); await hp.waitForURL(u => u.pathname === '/'); ok('a coming-soon exam link goes back to the main page', true);
+  await hp.locator('#tutor').scrollIntoViewIfNeeded(); await hp.waitForFunction(() => document.querySelectorAll('#msgs .m').length >= 3, null, { timeout: 15000 }); await hp.waitForTimeout(1500); await hp.screenshot({ path: OUT + '/e2e-tutor.png' });
+  ok('main page: AI tutor example conversation plays and is labelled as an example', /Example conversation/.test(await hp.locator('.chat .bar').innerText()) && /XOR/i.test(await hp.locator('#msgs').innerText()));
+  // login on the main page stays on the main page
+  const hl = await (await br.newContext({ viewport: { width: 1360, height: 900 } })).newPage(); const hlErr = []; hl.on('pageerror', e => hlErr.push(e.message));
+  await hl.route('**/@supabase/supabase-js**', r => r.fulfill({ contentType: 'text/javascript', body: SUPA })); await hl.exposeFunction('registerUser', (e, m) => { M.addUser(e, m); });
+  await hl.goto(url + '/'); await hl.waitForSelector('#track .xc'); await hl.waitForTimeout(400);
+  await hl.click('#loginTop'); ok('main page: Log in opens a pop-up and stays on the main page', await hl.locator('#loginOv').isVisible() && new URL(hl.url()).pathname === '/');
+  await hl.click('#gLogin'); await hl.waitForFunction(() => !document.getElementById('who').hidden);
+  ok('main page: after login it still shows the main page with a My tests chip', new URL(hl.url()).pathname === '/' && /My tests/.test(await hl.locator('#who').innerText()) && await hl.locator('#loginTop').isHidden() && await hl.locator('#loginOv').isHidden());
+  ok('main page: hero button becomes Go to my tests', /my tests/i.test(await hl.locator('.cta .btn.pri').innerText()));
+  await hl.screenshot({ path: OUT + '/e2e-home-loggedin.png' });
+  await hl.click('#logout'); await hl.waitForFunction(() => document.getElementById('who').hidden); ok('main page: Log out returns to the Log in button', await hl.locator('#loginTop').isVisible());
+  ok('no JavaScript errors on main-page login', hlErr.length === 0, hlErr.join(' | '));
+  ok('no JavaScript errors on the main page', hpErr.length === 0, hpErr.join(' | '));
+  ok('no JavaScript errors while switching exams', pxErr.length === 0, pxErr.join(' | '));
   // admin
   const p3 = await (await br.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
   await p3.route('**/@supabase/supabase-js**', r => r.fulfill({ contentType: 'text/javascript', body: SUPA })); await p3.exposeFunction('registerUser', (e, m) => { M.addUser(e, m); });

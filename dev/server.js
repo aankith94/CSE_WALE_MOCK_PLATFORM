@@ -16,7 +16,7 @@ signOut:async()=>{set(null)},resetPasswordForEmail:async()=>({error:null}),updat
 document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.textContent='PREVIEW MODE: fake login, fake payment, fake data. Run "npm run live" for the real site.';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#d9534f;color:#fff;text-align:center;font:600 13px system-ui;padding:4px';document.body.appendChild(b);document.body.style.paddingTop='26px'});
 window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=function(){};
 window.Razorpay.prototype.open=async function(){if(!confirm('LOCAL PREVIEW: pretend the payment of Rs '+(this.o.amount/100)+' succeeded?'))return this.o.modal.ondismiss();const pid='pay_local';const sig=await (await fetch('/dev/sign?o='+this.o.order_id+'&p='+pid)).text();this.o.handler({razorpay_order_id:this.o.order_id,razorpay_payment_id:pid,razorpay_signature:sig})};})();`;
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png' };
 function start(port = 0) {
   const srv = http.createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x');
@@ -32,7 +32,7 @@ function start(port = 0) {
     if (mock && u.pathname === '/dev/stubs.js') { res.setHeader('Content-Type', 'text/javascript'); return res.end(STUBS); }
     if (mock && u.pathname === '/dev/register') { const e = u.searchParams.get('email'); if (!Object.values(mock.users).some(x => x.email === e)) mock.addUser(e, JSON.parse(u.searchParams.get('meta') || '{}')); return res.end('{}'); }
     if (mock && u.pathname === '/dev/sign') return res.end(require('crypto').createHmac('sha256', 'rzp_secret').update(u.searchParams.get('o') + '|' + u.searchParams.get('p')).digest('hex'));
-    let f = path.join(root, 'public', u.pathname === '/' ? 'index.html' : u.pathname);
+    let f = path.join(root, 'public', u.pathname === '/' ? 'index.html' : /^\/e\/[a-z0-9-]+$/.test(u.pathname) ? 'exam.html' : u.pathname);
     if (!f.startsWith(path.join(root, 'public')) || !fs.existsSync(f)) { res.statusCode = 404; return res.end('not found'); }
     res.setHeader('Content-Type', types[path.extname(f)] || 'application/octet-stream');
     if (!LIVE && !process.env.CW_NOSTUB && path.extname(f) === '.html') return res.end(fs.readFileSync(f, 'utf8').replace(/<script src="https:\/\/cdn\.jsdelivr\.net[^"]*supabase[^"]*"><\/script>/, '<script src="/dev/stubs.js"></script>'));

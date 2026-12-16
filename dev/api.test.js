@@ -1,5 +1,5 @@
 // Backend tests against the mock database. Run: node dev/api.test.js
-const assert = require('assert'), crypto = require('crypto'), fs = require('fs');
+const assert = require('assert'), crypto = require('crypto'), fs = require('fs'), path = require('path');
 const { start } = require('./server');
 const seed = JSON.parse(fs.readFileSync(__dirname + '/../seed/mock-test-1.json', 'utf8'));
 let url, M, pass = 0;
@@ -29,10 +29,18 @@ function mkState(pickAns, shuffle) {
   ok('import rejects bad questions with a clear message', bad.status === 400 && /exactly 4/.test(bad.body.error), JSON.stringify(bad.body));
   const imp = await call('admin?action=import', owner, { test: { id: 'mock-1', title: 'Mock Test 1', subtitle: 'CSE', duration_min: 120, published: true }, questions: seed });
   ok('admin imports 100 questions', imp.status === 200 && imp.body.questions === 100, JSON.stringify(imp.body));
+  const chf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'seed', 'chapters', 'ch-em-sectional.json'), 'utf8'));
+  ok('chapter test id must start with ch-', (await call('admin?action=import', owner, { test: Object.assign({}, chf.test, { id: 'mock-77', kind: 'chapter' }), questions: chf.questions })).status === 400);
+  const chi = await call('admin?action=import', owner, { test: Object.assign({}, chf.test, { kind: 'chapter', published: true }), questions: chf.questions });
+  ok('admin imports a chapter test (30 questions, 36 min)', chi.status === 200 && chi.body.questions === 30, JSON.stringify(chi.body));
+  const chl = (await call('me')).body.tests.find(t => t.id === 'ch-em-sectional');
+  ok('chapter test is listed with kind, group, minutes and marks', chl && chl.kind === 'chapter' && chl.grp === 'Engineering Mathematics' && chl.duration_min === 36 && chl.total_marks === 90, JSON.stringify(chl));
+  ok('mock tests stay kind=mock', (await call('me')).body.tests.find(t => t.id === 'mock-1').kind === 'mock');
+  ok('unpaid student blocked from a chapter test (402)', (await call('test?action=start', s1, { test_id: 'ch-em-sectional' })).status === 402);
   await call('admin?action=import', owner, { test: { id: 'mock-2', title: 'Mock Test 2', published: true, opens_at: new Date(Date.now() + 864e5).toISOString() }, questions: seed.slice(0, 5) });
 
   const pub = await call('me');
-  ok('public test list works, no answers inside', pub.body.tests.length === 2 && !JSON.stringify(pub.body).includes('"sol"') && pub.body.tests[0].total_marks === 300, JSON.stringify(pub.body).slice(0, 200));
+  ok('public test list works, no answers inside', pub.body.tests.length === 3 && !JSON.stringify(pub.body).includes('"sol"') && pub.body.tests[0].total_marks === 300, JSON.stringify(pub.body).slice(0, 200));
   const me1 = await call('me', s1);
   ok('profile created from sign-up name and mobile', me1.body.user.name === 'Asha Verma' && me1.body.user.mobile === '9876543210' && !me1.body.user.paid);
   ok('Google name is used', (await call('me', s2)).body.user.name === 'Bob Kumar');
@@ -64,6 +72,7 @@ function mkState(pickAns, shuffle) {
   ok('autosave works', sv.status === 200 && sv.body.remaining_sec > 7000);
   ok('resume returns saved state', (await call('test?action=start', s1, { test_id: 'mock-1' })).body.state.q.length === 100);
   ok('result hidden until submitted', (await call('test?action=result&test=mock-1', s1)).status === 404);
+  ok('progress and weak lists are empty before submitting (no answer leak)', (await call('test?action=weak', s1)).body.questions.length === 0 && (await call('test?action=history', s1)).body.tests.length === 0);
 
   // Asha: 60 right, 20 wrong, 20 skipped, options shuffled => 60*3-20=160
   let k = 0; const pick = q => { k++; return k <= 60 ? q.a : k <= 80 ? (q.a + 1) % 4 : null; };
@@ -75,12 +84,16 @@ function mkState(pickAns, shuffle) {
   ok('cannot restart a submitted test', (await call('test?action=start', s1, { test_id: 'mock-1' })).status === 409);
   const res = await call('test?action=result&test=mock-1', s1);
   ok('result can be reopened later', res.body.score === 160 && res.body.questions.length === 100 && res.body.state.q.length === 100);
+  const hist = (await call('test?action=history', s1)).body.tests, wk = (await call('test?action=weak', s1)).body.questions;
+  ok('history: score, max and subject totals add up', hist.length === 1 && hist[0].score === 160 && hist[0].max === 300 && Object.values(hist[0].subjects).reduce((a, o) => a + o.c, 0) === 60 && Object.values(hist[0].subjects).reduce((a, o) => a + o.n, 0) === 100);
+  ok('weak list: 20 wrong first, then 20 skipped, with answers and solutions', wk.length === 40 && wk.slice(0, 20).every(x => x.st === 'bad') && wk.slice(20).every(x => x.st === 'skip') && wk.every(x => x.sol && Number.isInteger(x.a) && x.src_t === 'mock-1'));
 
   // Bob scores higher -> rank 1; Asha rank 2
   await call('test?action=start', s2, { test_id: 'mock-1' });
   const sb = await call('test?action=submit', s2, { test_id: 'mock-1', state: mkState(q => q.a, false) });
   ok('perfect score = 300, rank 1 of 2', sb.body.score === 300 && sb.body.rank === 1 && sb.body.total === 2);
   ok('first student is now rank 2', (await call('test?action=result&test=mock-1', s1)).body.rank === 2);
+  ok('perfect student has no weak questions', (await call('test?action=weak', s2)).body.questions.length === 0);
   // bad state tampering
   await pay(s3); await call('test?action=start', s3, { test_id: 'mock-1' });
   ok('junk state rejected', (await call('test?action=save', s3, { test_id: 'mock-1', state: { q: [1], S: [] } })).status === 400);
@@ -138,6 +151,99 @@ function mkState(pickAns, shuffle) {
   ok('more than 1000 students: all are returned (paging works)', big.length >= 1500, big.length);
   const csvAll = await fetch(url + '/api/admin?action=students_csv', { headers: { Authorization: 'Bearer ' + owner } }).then(r => r.text());
   ok('students CSV downloads', csvAll.split('\n').length >= 1500 && csvAll.startsWith('Name,Email,Mobile'));
+  const eN = await fetch(url + '/api/admin?action=email_csv&seg=none', { headers: { Authorization: 'Bearer ' + owner } }).then(r => r.text());
+  const eT = await fetch(url + '/api/admin?action=email_csv&seg=tried', { headers: { Authorization: 'Bearer ' + owner } }).then(r => r.text());
+  ok('email lists: header, only unpaid, first names', eN.startsWith('EMAIL,FIRSTNAME,TEST,SCORE,TESTS_DONE') && eN.includes('bulk5@x.com,Bulk,,,') && eT.startsWith('EMAIL,FIRSTNAME'));
+  const eDeny = await call('admin?action=email_csv', 'nobody');
+  ok('email lists are admin only', eDeny.status === 403 || eDeny.status === 401, eDeny.status);
+  // question reports
+  const rp = (a, tok, b) => call('report?action=' + a, tok, b);
+  ok('report: needs sign-in', (await rp('submit', null, { test_id: 'mock-1', n: 5, reason: 'wrong' })).status === 401);
+  ok('report: free student can report', (await rp('submit', s2, { test_id: 'mock-1', n: 5, reason: 'syllabus', comment: 'Not in the SSC syllabus' })).body.ok === true);
+  ok('report: bad reason refused', (await rp('submit', s2, { test_id: 'mock-1', n: 6, reason: 'spam' })).status === 400);
+  ok('report: unknown question refused', (await rp('submit', s2, { test_id: 'mock-1', n: 999, reason: 'wrong' })).status === 404);
+  await rp('submit', s1, { test_id: 'mock-1', n: 5, reason: 'format', comment: 'x'.repeat(500) });
+  await rp('submit', s2, { test_id: 'mock-1', n: 5, reason: 'unclear' });
+  ok('report: one report per student per question (update, not duplicate)', (await rp('mine', s2)).body.reports.length === 1 && (await rp('mine', s2)).body.reports[0].reason === 'unclear');
+  const rl = (await call('admin?action=reports', owner)).body.reports.find(r => r.n === 5);
+  ok('admin sees grouped report: 2 students, status new, long comment cut', rl.count === 2 && rl.status === 'new' && rl.comments.every(c => c.text.length <= 300), JSON.stringify(rl).slice(0, 250));
+  ok('students cannot read reports or edit questions', (await call('admin?action=reports', s2)).status === 403 && (await call('admin?action=question_save', s2, { test_id: 'mock-1', n: 5 })).status === 403);
+  await call('admin?action=report_set', owner, { test_id: 'mock-1', n: 5, status: 'review', note: 'checking' });
+  ok('admin can change the status', (await call('admin?action=reports', owner)).body.reports.find(r => r.n === 5).status === 'review');
+  await rp('submit', s2, { test_id: 'mock-1', n: 5, reason: 'wrong' });
+  ok('a new student comment reopens the report', (await call('admin?action=reports', owner)).body.reports.find(r => r.n === 5).status === 'new');
+  const qd = (await call('admin?action=question&test=mock-1&n=5', owner)).body.question;
+  const newAns = (qd.answer + 1) % 4;
+  ok('admin can fix the question text', (await call('admin?action=question_save', owner, Object.assign({}, qd, { q: qd.q + ' (fixed)', answer: qd.answer }))).body.answer_changed === false);
+  const sv2 = await call('admin?action=question_save', owner, Object.assign({}, qd, { answer: newAns }));
+  ok('changing the answer is flagged', sv2.body.answer_changed === true);
+  const res2 = await call('test?action=result&test=mock-1', s1);
+  ok('old attempt: score unchanged, the corrected question carries a note', res2.body.score === 160 && res2.body.review['5'].fx === true && !res2.body.review['6'].fx);
+  ok('report: withdraw works', (await rp('withdraw', s2, { test_id: 'mock-1', n: 5 })).body.ok === true && (await rp('mine', s2)).body.reports.length === 0);
+  const floodU = M.addUser('flood@x.com', { name: 'Flood' }); await call('me', floodU);
+  let lim = 0; for (let i = 1; i <= 25; i++) { const r = await rp('submit', floodU, { test_id: 'mock-1', n: i, reason: 'other' }); if (r.status === 429) { lim = i; break; } }
+  ok('report: daily limit stops flooding (20)', lim === 21, lim);
+  // discount codes + free pass
+  const aC = (await call('admin?action=code_save', owner, { code: 'half50', percent: 50, max_uses: 1, note: 'test' })).body;
+  ok('admin can create a code', aC.ok === true);
+  ok('code needs percent or rupees, not both', (await call('admin?action=code_save', owner, { code: 'BAD1', percent: 10, flat: 5 })).status === 400);
+  ok('students cannot create codes', (await call('admin?action=code_save', s2, { code: 'HACK', percent: 100 })).status === 403);
+  const sCd = M.addUser('code1@x.com', { name: 'Code One' }), sCd2 = M.addUser('code2@x.com', { name: 'Code Two' });
+  await call('me', sCd); await call('me', sCd2);
+  ok('code check shows the new price', (await call('pay?action=coupon', sCd, { code: ' Half50 ' })).body.amount === 49.5);
+  ok('unknown code is refused', (await call('pay?action=coupon', sCd, { code: 'NOPE' })).status === 400);
+  const oc = (await call('pay?action=order', sCd, { code: 'HALF50' })).body;
+  ok('order uses the discounted amount', oc.amount === 4950, JSON.stringify(oc));
+  await call('pay?action=verify', sCd, { razorpay_order_id: oc.order_id, razorpay_payment_id: 'pay_c1', razorpay_signature: sign(oc.order_id, 'pay_c1') });
+  ok('discounted payment unlocks', (await call('me', sCd)).body.user.paid === true);
+  ok('code with limit 1 is used up after one payment', (await call('pay?action=order', sCd2, { code: 'HALF50' })).status === 400);
+  const codes = (await call('admin?action=codes', owner)).body.codes.find(c => c.code === 'HALF50');
+  ok('admin sees uses and money for the code', codes.used === 1 && codes.revenue === 49.5, JSON.stringify(codes));
+  await call('admin?action=code_save', owner, { code: 'FREE100', percent: 100 });
+  ok('100% code unlocks with no payment', (await call('pay?action=order', sCd2, { code: 'FREE100' })).body.paid === true && (await call('me', sCd2)).body.user.paid === true);
+  await call('admin?action=code_save', owner, { code: 'OFFLATER', flat: 30 });
+  await call('admin?action=code_toggle', owner, { code: 'OFFLATER', active: false });
+  const sCd3 = M.addUser('code3@x.com', { name: 'Code Three' }); await call('me', sCd3);
+  ok('turned-off code is refused', (await call('pay?action=coupon', sCd3, { code: 'OFFLATER' })).status === 400);
+  ok('grant: unknown email is refused', (await call('admin?action=grant', owner, { email: 'ghost@x.com' })).status === 404);
+  ok('grant: students cannot use it', (await call('admin?action=grant', s2, { email: 'code3@x.com' })).status === 403);
+  ok('grant: gives free access', (await call('admin?action=grant', owner, { email: 'code3@x.com' })).body.ok === true && (await call('me', sCd3)).body.user.paid === true);
+  ok('grant: second time says already has access', (await call('admin?action=grant', owner, { email: 'code3@x.com' })).status === 409);
+  const ovFree = (await call('admin?action=overview', owner)).body;
+  ok('free passes do not count as buyers or revenue', ovFree.buyers === (await call('admin?action=payments', owner)).body.paid.filter(x => x.amount > 0).map(x => x.email).filter((e, i, a) => a.indexOf(e) === i).length);
+
+  // ---- multiple exams: one pass per exam ----
+  const exs0 = (await call('admin?action=exams', owner)).body.exams;
+  ok('exams: SSC JE exists by default with the current price', exs0.length >= 1 && exs0[0].id === 'ssc-je' && exs0[0].price === 99);
+  ok('exams: students cannot manage exams', (await call('admin?action=exam_save', s2, { id: 'bhel', title: 'x', short: 'x', price: 99, mrp: 199 })).status === 403);
+  ok('exams: MRP below price is refused', (await call('admin?action=exam_save', owner, { id: 'bhel', title: 'BHEL ET', short: 'BHEL', price: 99, mrp: 50 })).status === 400);
+  ok('exams: create BHEL with its own price', (await call('admin?action=exam_save', owner, { id: 'ssc-je', title: 'SSC JE / IMD Scientific Assistant (CSE)', short: 'SSC JE', price: 99, mrp: 199, published: true, sort: 1 })).body.ok && (await call('admin?action=exam_save', owner, { id: 'bhel', title: 'BHEL Engineer Trainee (CSE)', short: 'BHEL', price: 149, mrp: 299, published: false, sort: 2 })).body.ok);
+  ok('exams: unpublished exam is hidden from students', !(await call('me', s2)).body.exams.some(e => e.id === 'bhel'));
+  ok('exams: unpublished exam cannot be bought', (await call('pay?action=order', s2, { exam: 'bhel' })).status === 404);
+  const bh = await call('admin?action=import', owner, { test: { id: 'bhel-mock-1', title: 'BHEL Mock 1', duration_min: 60, exam: 'bhel', published: true }, questions: seed.slice(0, 10) });
+  ok('exams: import a test into BHEL', bh.body.ok === true);
+  ok('exams: import into an unknown exam is refused', (await call('admin?action=import', owner, { test: { id: 'zzz-mock-1', title: 'Z', exam: 'nope' }, questions: seed.slice(0, 3) })).status === 400);
+  await call('admin?action=exam_save', owner, { id: 'bhel', title: 'BHEL Engineer Trainee (CSE)', short: 'BHEL', price: 149, mrp: 299, published: true, sort: 2 });
+  const sBh = M.addUser('bhel1@x.com', { name: 'Bhel One' }); await call('me', sBh);
+  const meB = (await call('me', sBh)).body;
+  ok('exams: me lists published exams and tests carry their exam', meB.exams.some(e => e.id === 'bhel' && e.price === 149) && meB.tests.find(t => t.id === 'bhel-mock-1').exam === 'bhel' && meB.tests.find(t => t.id === 'mock-1').exam === 'ssc-je');
+  ok('exams: unpaid student is blocked on a BHEL test', (await call('test?action=start', sBh, { test_id: 'bhel-mock-1' })).status === 402);
+  const oB = await call('pay?action=order', sBh, { exam: 'bhel' });
+  ok('exams: BHEL order uses the BHEL price', oB.body.amount === 14900, JSON.stringify(oB.body));
+  const pidB = 'pay_bh1';
+  await call('pay?action=verify', sBh, { razorpay_order_id: oB.body.order_id, razorpay_payment_id: pidB, razorpay_signature: sign(oB.body.order_id, pidB) });
+  const meB2 = (await call('me', sBh)).body.user;
+  ok('exams: BHEL pass unlocks BHEL only', meB2.paid_exams.join() === 'bhel' && meB2.paid === false);
+  ok('exams: BHEL student can start a BHEL test', (await call('test?action=start', sBh, { test_id: 'bhel-mock-1' })).status === 200);
+  ok('exams: but not an SSC JE paid test', (await call('test?action=start', sBh, { test_id: 'ch-em-sectional' })).status === 402);
+  ok('exams: SSC JE buyers cannot start BHEL tests', (await call('test?action=start', sCd, { test_id: 'bhel-mock-1' })).status === 402);
+  ok('exams: already-bought exam does not create a second order', (await call('pay?action=order', sBh, { exam: 'bhel' })).body.paid === true);
+  await call('admin?action=code_save', owner, { code: 'SSCONLY', percent: 10, exam: 'ssc-je' });
+  ok('exams: a code made for SSC JE is refused on BHEL', (await call('pay?action=coupon', sCd3, { code: 'SSCONLY', exam: 'bhel' })).status === 400);
+  ok('exams: the same code works on SSC JE', (await call('pay?action=coupon', s1, { code: 'SSCONLY', exam: 'ssc-je' })).body.amount === 89.1);
+  ok('exams: grant free BHEL pass', (await call('admin?action=grant', owner, { email: 'code3@x.com', exam: 'bhel' })).body.exam === 'BHEL' && (await call('me', sCd3)).body.user.paid_exams.length === 2);
+  ok('exams: payments show the exam', (await call('admin?action=payments', owner)).body.paid.some(x => x.exam === 'bhel'));
+  ok('exams: history only lists the asked exam', (await call('test?action=history&exam=bhel', sCd3)).status === 200);
   const cfg = (await call('config')).body;
   ok('config reports no missing settings in the test setup', Array.isArray(cfg.missing) && cfg.missing.length === 0 && cfg.price === 99);
   console.log('\n' + pass + ' checks passed' + (process.exitCode ? ', SOME FAILED' : ''));

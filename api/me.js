@@ -18,15 +18,19 @@ module.exports = L.wrap(async req => {
     return { ok: true };
   }
   const tests = (await L.select('tests', 'published=eq.true&order=sort.asc,created_at.asc')).map(L.publicTest);
+  const exams = (await L.getExams()).filter(e => e.published).map(e => {
+    const mine = tests.filter(t => (t.exam || L.DEFAULT_EXAM) === e.id);
+    return Object.assign(L.publicExam(e), { mocks: mine.filter(t => t.kind !== 'chapter').length, chapters: mine.filter(t => t.kind === 'chapter').length });
+  });
   const user = await L.getUser(req, false);
   const stats = await publicStats();
-  if (!user) return { tests, user: null, stats };
+  if (!user) return { tests, exams, user: null, stats };
   const profile = await L.ensureProfile(user);
-  const [paid, att] = await Promise.all([L.isPaid(user.id), L.select('attempts', 'user_id=eq.' + user.id + '&select=test_id,submitted_at,score,started_at,duration_sec')]);
+  const [paidEx, att] = await Promise.all([L.paidExams(user.id), L.select('attempts', 'user_id=eq.' + user.id + '&select=test_id,submitted_at,score,started_at,duration_sec')]);
   const attempts = {};
   att.forEach(a => {
     const over = Date.parse(a.started_at) + a.duration_sec * 1000 + 90000 < Date.now();
     attempts[a.test_id] = a.submitted_at ? { status: 'submitted', score: a.score } : { status: over ? 'expired' : 'in_progress' };
   });
-  return { tests, stats, user: { id: user.id, name: profile.name, email: profile.email, mobile: profile.mobile, paid, admin: L.isAdmin(user) }, attempts };
+  return { tests, exams, stats, user: { id: user.id, name: profile.name, email: profile.email, mobile: profile.mobile, paid: paidEx.includes(L.DEFAULT_EXAM), paid_exams: paidEx, admin: L.isAdmin(user) }, attempts };
 });

@@ -36,7 +36,12 @@ module.exports = L.wrap(async req => {
   const b = L.body(req);
   const key = L.env('OPENAI_API_KEY');
   if (!key && !process.env.CW_FAKE_AI) throw L.err(503, 'The AI tutor is not switched on yet.');
-  if (!L.isAdmin(user) && !(await L.isPaid(user.id))) throw L.err(402, 'The AI tutor is available with the full test series.');
+  if (!L.isAdmin(user)) {
+    const mine = await L.paidExams(user.id);          // the AI tutor works for the exams this student has bought
+    let need = null;
+    if (b.test_id) { const t = (await L.select('tests', 'id=eq.' + enc(String(b.test_id)) + '&select=exam&limit=1'))[0]; need = t ? (t.exam || L.DEFAULT_EXAM) : null; }
+    if (need ? !mine.includes(need) : !mine.length) throw L.err(402, 'The AI tutor is available with the full test series.');
+  }
 
   // Never help during a running test: block while any of the student's attempts is still in progress.
   const open = await L.select('attempts', 'user_id=eq.' + user.id + '&submitted_at=is.null&select=started_at,duration_sec');

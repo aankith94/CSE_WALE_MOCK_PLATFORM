@@ -67,17 +67,17 @@ async function doSubmit(att, test, state, late) {
 }
 
 // Progress across mocks and weak-question practice: both use only tests this student has already SUBMITTED, so no answers leak early.
-async function progress(user, action) {
+async function progress(user, action, exam) {
   const atts = await L.select('attempts', 'user_id=eq.' + user.id + '&submitted_at=not.is.null&select=test_id,score,time_spent,state');
   if (!atts.length) return action === 'weak' ? { questions: [] } : { tests: [] };
   const ids = [...new Set(atts.map(a => a.test_id))].map(enc).join(',');
   const [tests, qs] = await Promise.all([
-    L.select('tests', 'id=in.(' + ids + ')&published=eq.true&order=sort.asc,created_at.asc&select=id,title,sort,positive,negative'),
+    L.select('tests', 'id=in.(' + ids + ')&published=eq.true&order=sort.asc,created_at.asc&select=id,title,sort,positive,negative,exam'),
     L.selectAll('questions', 'test_id=in.(' + ids + ')&order=n.asc')
   ]);
   const by = {}; qs.forEach(r => { (by[r.test_id] = by[r.test_id] || []).push(r); });
   const out = [], weak = [];
-  tests.forEach(t => {
+  tests.filter(t => !exam || (t.exam || L.DEFAULT_EXAM) === exam).forEach(t => {
     const a = atts.find(x => x.test_id === t.id), rows = by[t.id] || [];
     if (!a || !rows.length) return;
     const key = {}; rows.forEach(r => { key[r.n] = r.answer; });
@@ -106,11 +106,11 @@ module.exports = L.wrap(async req => {
     if (!att || !att.submitted_at) throw L.err(404, 'No submitted attempt for this test.');
     return buildResult(att, test);
   }
-  if (action === 'history' || action === 'weak') return progress(user, action);
+  if (action === 'history' || action === 'weak') return progress(user, action, p.get('exam'));
   if (req.method !== 'POST') throw L.err(405, 'POST only');
   const b = L.body(req);
   const test = await getTest(b.test_id);
-  if (!test.is_free && !(await L.isPaid(user.id))) throw L.err(402, 'Buy the test series to start.');
+  if (!test.is_free && !(await L.isPaid(user.id, test.exam))) throw L.err(402, 'Buy the test series to start.');
   let att = await getAttempt(user.id, test.id);
 
   if (action === 'start') {
