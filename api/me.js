@@ -20,7 +20,7 @@ module.exports = L.wrap(async req => {
   const tests = (await L.select('tests', 'published=eq.true&order=sort.asc,created_at.asc')).map(L.publicTest);
   const exams = (await L.getExams()).filter(e => e.published).map(e => {
     const mine = tests.filter(t => (t.exam || L.DEFAULT_EXAM) === e.id);
-    return Object.assign(L.publicExam(e), { mocks: mine.filter(t => t.kind !== 'chapter').length, chapters: mine.filter(t => t.kind === 'chapter').length });
+    return Object.assign(L.publicExam(e), { mocks: mine.filter(t => t.kind !== 'chapter' && t.kind !== 'pyq').length, pyqs: mine.filter(t => t.kind === 'pyq').length, chapters: mine.filter(t => t.kind === 'chapter').length });
   });
   const user = await L.getUser(req, false);
   const stats = await publicStats();

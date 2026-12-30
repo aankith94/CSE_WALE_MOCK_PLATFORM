@@ -1,5 +1,6 @@
 // Owner dashboard API. Only emails listed in ADMIN_EMAILS can use it. Everything here is read from the real database.
 const L = require('./_lib');
+const Sc = require('./_score');
 const enc = encodeURIComponent;
 const safe = v => (typeof v === 'string' && /^[=+\-@\t\r]/.test(v)) ? "'" + v : v;   // stop Excel running a student's name as a formula
 const csv = rows => rows.map(r => r.map(v => { v = v == null ? '' : String(safe(v)); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\n');
@@ -87,7 +88,7 @@ module.exports = L.wrap(async (req, res) => {
   }
   if (action === 'exams') {
     const [ex, tests, pur] = await Promise.all([L.getExams(), L.selectAll('tests', 'select=id,exam,published'), L.selectAll('purchases', 'status=eq.paid&select=exam,amount')]);
-    return { exams: ex.map(e => ({ id: e.id, title: e.title, short: e.short, blurb: e.blurb, price: e.price_paise / 100, mrp: e.mrp_paise / 100, published: !!e.published, soon: !!e.soon, image: e.image_url || '', sort: e.sort,
+    return { exams: ex.map(e => ({ id: e.id, title: e.title, short: e.short, blurb: e.blurb, price: e.price_paise / 100, mrp: e.mrp_paise / 100, published: !!e.published, soon: !!e.soon, image: e.image_url || '', sort: e.sort, grp: e.grp || '', level: e.level || '',
       tests: tests.filter(t => (t.exam || L.DEFAULT_EXAM) === e.id).length, live: tests.filter(t => (t.exam || L.DEFAULT_EXAM) === e.id && t.published).length,
       buyers: pur.filter(x => (x.exam || L.DEFAULT_EXAM) === e.id && x.amount > 0).length })) };
   }
@@ -101,7 +102,10 @@ module.exports = L.wrap(async (req, res) => {
     if (mrp < price) throw L.err(400, 'The MRP (crossed-out price) cannot be lower than the price.');
     const img = String(b.image || '').trim().slice(0, 500);
     if (img && !/^(https:\/\/|\/)[^\s"'<>]+$/.test(img)) throw L.err(400, 'The picture link must start with https:// or / (for example /exams/bhel.png).');
-    const row = { id, title, short, blurb: String(b.blurb || '').trim().slice(0, 240), price_paise: price, mrp_paise: mrp, published: !!b.published, soon: !!b.soon, image_url: img, sort: parseInt(b.sort) || 0 };
+    const grp = String(b.grp || '').trim(), level = String(b.level || '').trim();
+    if (grp && grp !== 'bpsc-tre') throw L.err(400, 'Unknown group.');
+    if (grp && !['9-10', '11-12'].includes(level)) throw L.err(400, 'Pick the class level (9-10 or 11-12) for a BPSC subject.');
+    const row = { id, title, short, blurb: String(b.blurb || '').trim().slice(0, 240), price_paise: price, mrp_paise: mrp, published: !!b.published, soon: !!b.soon, image_url: img, sort: parseInt(b.sort) || 0, grp: grp, level: level };
     const old = await L.getExam(id);
     if (old && (await L.select('exams', 'id=eq.' + enc(id) + '&limit=1')).length) await L.update('exams', 'id=eq.' + enc(id), row);
     else await L.insert('exams', row);
@@ -197,6 +201,14 @@ module.exports = L.wrap(async (req, res) => {
     if (done && !b.force) throw L.err(409, done + ' students have already started this test. Replacing its questions would break their results. Tick the "replace anyway" box only if you are sure.');
     const date = v => v ? new Date(v).toISOString() : null;
     const meta = { id: t.id, title: String(t.title).slice(0, 80), subtitle: String(t.subtitle || '').slice(0, 200), duration_min: Math.max(1, parseInt(t.duration_min) || 120), question_count: rows.length, opens_at: date(t.opens_at), closes_at: date(t.closes_at), sort: parseInt(t.sort) || 0, exam: ex.id };
+    // Marking rules: "bpsc-tre" = 5 options with E to skip, 1/3 off for wrong or unmarked, parts with a language qualifying mark.
+    if (t.rules) {
+      const pat = Sc.preset(String(t.rules), rows.length);
+      if (!pat) throw L.err(400, 'Unknown marking rules. Use one of: ' + Sc.PRESETS.join(', ') + '.');
+      if (rows.some(r => r.n < 1 || r.n > rows.length)) throw L.err(400, 'With these rules, question numbers must run 1 to ' + rows.length + ' with no gaps, because the parts are split by number (Language 1-30, General Studies 31-70, Subject 71-150).');
+      Object.assign(meta, { pattern: pat, positive: 1, negative: 0 });
+      if (!t.duration_min) meta.duration_min = 150;
+    } else meta.pattern = null;
     if (t.kind === 'chapter') { if (!/^ch-/.test(t.id)) throw L.err(400, 'Chapter test ids must start with ch-, e.g. ch-em-linear-algebra.'); meta.kind = 'chapter'; meta.grp = String(t.grp || '').slice(0, 80); }
     // Keep the test hidden while its questions are being replaced, so students never see a half-saved test.
     await L.insert('tests', Object.assign({}, meta, { published: false }), { onConflict: 'id' });

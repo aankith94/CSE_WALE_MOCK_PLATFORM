@@ -96,7 +96,7 @@ async function getExams() {
   return [{ id: DEFAULT_EXAM, title: 'SSC JE / IMD Scientific Assistant (CSE)', short: 'SSC JE', blurb: '', price_paise: PRICE(), mrp_paise: MRP(), published: true, sort: 1 }];
 }
 async function getExam(id) { return (await getExams()).find(e => e.id === (id || DEFAULT_EXAM)) || null; }
-const publicExam = e => ({ id: e.id, title: e.title, short: e.short || e.title, blurb: e.blurb || '', price: e.price_paise / 100, mrp: e.mrp_paise / 100, image: e.image_url || '', soon: !!e.soon });
+const publicExam = e => ({ id: e.id, title: e.title, short: e.short || e.title, blurb: e.blurb || '', price: e.price_paise / 100, mrp: e.mrp_paise / 100, image: e.image_url || '', soon: !!e.soon, grp: e.grp || '', level: e.level || '' });
 // exams this student has paid for (admin grants and 100%-off codes count as paid)
 async function paidExams(userId) {
   const rows = await select('purchases', 'user_id=eq.' + userId + '&status=eq.paid&select=exam');
@@ -111,7 +111,8 @@ function status(t, now = Date.now()) {
 }
 const publicTest = t => ({ id: t.id, title: t.title, subtitle: t.subtitle, duration_min: t.duration_min, questions: t.question_count,
   total_marks: t.question_count * t.positive, positive: t.positive, negative: t.negative, opens_at: t.opens_at, closes_at: t.closes_at, status: status(t), free: !!t.is_free,
-  kind: t.kind || (/^ch-/.test(t.id) ? 'chapter' : 'mock'), grp: t.grp || '', exam: t.exam || DEFAULT_EXAM });
+  kind: /^pyq-/.test(t.id) ? 'pyq' : t.kind || (/^ch-/.test(t.id) ? 'chapter' : 'mock'), grp: t.grp || '', exam: t.exam || DEFAULT_EXAM,
+  pattern: (t.pattern && typeof t.pattern === 'object') ? t.pattern : null });
 
 function wrap(fn) {
   return async (req, res) => {

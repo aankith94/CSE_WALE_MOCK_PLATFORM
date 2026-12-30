@@ -32,7 +32,7 @@ function start(port = 0) {
     if (mock && u.pathname === '/dev/stubs.js') { res.setHeader('Content-Type', 'text/javascript'); return res.end(STUBS); }
     if (mock && u.pathname === '/dev/register') { const e = u.searchParams.get('email'); if (!Object.values(mock.users).some(x => x.email === e)) mock.addUser(e, JSON.parse(u.searchParams.get('meta') || '{}')); return res.end('{}'); }
     if (mock && u.pathname === '/dev/sign') return res.end(require('crypto').createHmac('sha256', 'rzp_secret').update(u.searchParams.get('o') + '|' + u.searchParams.get('p')).digest('hex'));
-    let f = path.join(root, 'public', u.pathname === '/' ? 'index.html' : /^\/e\/[a-z0-9-]+$/.test(u.pathname) ? 'exam.html' : u.pathname);
+    let f = path.join(root, 'public', u.pathname === '/' ? 'index.html' : u.pathname === '/bpsc' ? 'bpsc.html' : /^\/e\/[a-z0-9-]+$/.test(u.pathname) ? 'exam.html' : u.pathname);
     if (!f.startsWith(path.join(root, 'public')) || !fs.existsSync(f)) { res.statusCode = 404; return res.end('not found'); }
     res.setHeader('Content-Type', types[path.extname(f)] || 'application/octet-stream');
     if (!LIVE && !process.env.CW_NOSTUB && path.extname(f) === '.html') return res.end(fs.readFileSync(f, 'utf8').replace(/<script src="https:\/\/cdn\.jsdelivr\.net[^"]*supabase[^"]*"><\/script>/, '<script src="/dev/stubs.js"></script>'));

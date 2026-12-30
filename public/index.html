@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CSE WALE · Mock tests made only for CSE students</title>
-<meta name="description" content="Learn smart. Practice daily. Crack government jobs. Exam-style mock tests made only for Computer Science & Engineering aspirants: SSC JE, IMD Scientific Assistant and more.">
+<meta name="description" content="Learn smart. Practice daily. Crack government jobs. Exam-style test series made only for Computer Science & Engineering aspirants: SSC JE, IMD Scientific Assistant, BPSC TRE and more.">
 <link rel="icon" href="/logo.jpg">
 <script>
 /* The main page is only for the brand. Anything that belongs to the test app is passed on to it. */
@@ -229,17 +229,17 @@ footer small{display:block;margin-top:.7rem;color:#74869a}
  <div>
   <p class="tag">Learn smart. Practice daily. Crack government jobs.</p>
   <h1>Your exam is CSE.<em>Your mocks should be too.</em></h1>
-  <p class="lead">Test series made only for Computer Science &amp; Engineering aspirants. Real exam pace, honest solutions, and one price for the exam you are actually writing.</p>
+  <p class="lead">Test series made only for Computer Science &amp; Engineering aspirants. Every exam is practised in its own real format, with honest solutions and one price for the exam you are actually writing.</p>
   <div class="cta"><a class="btn pri" href="#series">Explore test series</a><a class="btn out" href="https://www.youtube.com/@cse_wale" target="_blank" rel="noopener">Watch on YouTube</a></div>
   <div class="nums" id="nums" hidden></div>
  </div>
 
  <div class="try" id="try" aria-live="polite">
-  <div class="top"><span><b>Try one question</b> · same screen style as the real test</span><span id="tScore">+3 / −1</span></div>
+  <div class="top"><span><b>Try one question</b> · SSC JE style, same screen as the real test</span><span id="tScore">+3 / −1</span></div>
   <div class="bar"><i id="tBar"></i></div>
   <p class="qt" id="tQ"></p><pre id="tCode"></pre>
   <div class="opts" id="tOpts"></div>
-  <div class="fb" id="tFb">Pick an option. You get +3 for a right answer and −1 for a wrong one, just like the exam.</div>
+  <div class="fb" id="tFb">Pick an option. In SSC JE you get +3 for a right answer and −1 for a wrong one. Every exam here uses its own marking.</div>
   <div class="foot"><span id="tCnt"></span><button id="tNext" hidden>Next question</button></div>
  </div>
 </div></section>
@@ -255,11 +255,11 @@ footer small{display:block;margin-top:.7rem;color:#74869a}
 <section class="sec motive" id="why"><div class="wrap">
  <div>
   <h2>Why we built CSE WALE</h2>
-  <p>Too many test series give a CSE student ten questions from their own branch and ninety from everything else. The paper you will sit does not work like that. So we built the practice to match it: every hour here is an hour spent on the real syllabus.</p>
+  <p>Too many test series use one generic format for every exam, with a few questions from your branch. Every exam is different: its own marking, timer and paper layout. So we build each series to match the exam it prepares you for, and every hour here is an hour spent on the real syllabus.</p>
  </div>
  <div class="lines">
-  <div>Every question is <span>Computer Science.</span> No filler.</div>
-  <div>Practice at the real pace: <span>72 seconds</span> a question, +3 / −1.</div>
+  <div>Built for <span>your exam&#39;s</span> real paper: marking, timer, parts.</div>
+  <div>Practice at the <span>real pace,</span> with that exam&#39;s own marking.</div>
   <div>Every mistake comes with a <span>reason,</span> not just a red mark.</div>
   <div>Pay once, for <span>your exam</span> only.</div>
  </div>
@@ -271,7 +271,8 @@ footer small{display:block;margin-top:.7rem;color:#74869a}
  <table class="cmp">
   <thead><tr><th></th><th>Common elsewhere</th><th>CSE WALE</th></tr></thead>
   <tbody>
-   <tr><td>Questions</td><td>A mix of subjects, with a few from your branch</td><td>100% Computer Science &amp; Engineering</td></tr>
+   <tr><td>Questions</td><td>A mix of subjects, with a few from your branch</td><td>Computer Science &amp; Engineering questions, written for your exam</td></tr>
+   <tr><td>Exam format</td><td>One format for every exam</td><td>Each exam in its own pattern: marking, timer, answer sheet style and part-wise results where the exam has them</td></tr>
    <tr><td>Syllabus</td><td>Questions from outside the syllabus, such as Java when it is not even listed</td><td>Only the topics in the exam's given syllabus. No time wasted on what will not be asked</td></tr>
    <tr><td>Solutions</td><td>An answer key or a one-line hint</td><td>Concept, step-by-step working and a watch-out for every question</td></tr>
    <tr><td>Stuck on a solution?</td><td>Ask in a group and wait</td><td>An AI tutor that explains it step by step</td></tr>
@@ -310,8 +311,8 @@ footer small{display:block;margin-top:.7rem;color:#74869a}
  <h2>How it works</h2>
  <p class="sub">From the channel to your first score in a few minutes.</p>
  <div class="steps">
-  <div><b>Choose your exam</b><p>Open its page and look through the mock tests and chapter tests.</p></div>
-  <div><b>Sit the test</b><p>A timed, exam-style screen with a question palette and negative marking. Your answers save as you go.</p></div>
+  <div><b>Choose your exam</b><p>Open its page and look through the mock tests, chapter tests and previous year papers.</p></div>
+  <div><b>Sit the test</b><p>A timed, exam-style screen with a question palette and that exam&#39;s own marking. Your answers save as you go.</p></div>
   <div><b>Learn from the result</b><p>Subject-wise accuracy, your rank, and a full solution for every question.</p></div>
  </div>
 </div></section>
@@ -360,12 +361,12 @@ let qi=0,pts=0;
 function loadQ(){const x=QS[qi],t=$('try');t.classList.remove('done');
  $('tQ').textContent=x.q;$('tCode').textContent=x.c;$('tCnt').textContent='Question '+(qi+1)+' of '+QS.length;
  $('tOpts').innerHTML=x.o.map((o,i)=>'<button type="button" data-i="'+i+'"><span>'+'ABCD'[i]+'</span>'+esc(o)+'</button>').join('');
- $('tFb').textContent='Pick an option. You get +3 for a right answer and −1 for a wrong one, just like the exam.';
+ $('tFb').textContent='Pick an option. In SSC JE you get +3 for a right answer and −1 for a wrong one. Every exam here uses its own marking.';
  $('tNext').hidden=true;const b=$('tBar');b.style.animation='none';b.offsetHeight;b.style.animation=''}
 $('tOpts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const x=QS[qi],i=+b.dataset.i,ok=i===x.a;
  [...$('tOpts').children].forEach((n,k)=>{n.disabled=true;if(k===x.a)n.classList.add('right');else if(k===i)n.classList.add('wrong')});
  pts+=ok?3:-1;$('try').classList.add('done');$('tScore').textContent='Score: '+(pts>0?'+'+pts:pts<0?'−'+Math.abs(pts):'0');
- $('tFb').innerHTML=(ok?'<b class="ok">Correct, +3.</b> ':'<b class="no">Not quite, −1.</b> ')+esc(x.e)+(qi===QS.length-1?' That is the demo. The real tests have 100 questions.':'');
+ $('tFb').innerHTML=(ok?'<b class="ok">Correct, +3.</b> ':'<b class="no">Not quite, −1.</b> ')+esc(x.e)+(qi===QS.length-1?' That is the demo. The real tests are full papers.':'');
  $('tNext').hidden=false;$('tNext').textContent=qi===QS.length-1?'Start again':'Next question'};
 $('tNext').onclick=()=>{qi=(qi+1)%QS.length;if(qi===0){pts=0;$('tScore').textContent='+3 / −1'}loadQ()};
 loadQ();
@@ -373,15 +374,18 @@ loadQ();
 /* ---- exam cards ---- */
 let PAID=new Set();
 function card(e,clone){let h=0;for(const c of e.id)h=(h*31+c.charCodeAt(0))%360;
- const own=PAID.has(e.id),off=Math.max(1,Math.round(100*(1-e.price/e.mrp))),n=[];
- if(e.mocks)n.push(e.mocks+' full mocks');if(e.chapters)n.push(e.chapters+' chapter tests');
- const inner='<div class="xb" style="--h:'+h+'">'+(e.image?'<img src="'+esc(e.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<b>'+esc(e.short)+'</b><small>CSE Test Series</small>'+(e.soon?'<span class="pill cs">Coming soon</span>':own?'<span class="pill ow">Purchased ✓</span>':'')+'</div>'
+ const own=e.own||PAID.has(e.id),off=Math.max(1,Math.round(100*(1-e.price/e.mrp))),n=[];
+ if(e.mocks)n.push(e.mocks+(e.mocks===1?' full mock':' full mocks'));if(e.chapters)n.push(e.chapters+' chapter tests');
+ const inner='<div class="xb" style="--h:'+h+'">'+(e.image?'<img src="'+esc(e.image)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<b>'+esc(e.short)+'</b><small>'+(e.sub||'CSE Test Series')+'</small>'+(e.soon?'<span class="pill cs">Coming soon</span>':own?'<span class="pill ow">Purchased ✓</span>':'')+'</div>'
   +'<div class="xi"><h3>'+esc(e.title)+'</h3><div class="m">'+(e.soon?'Tests are being prepared':esc(n.join(' · ')||'Tests coming soon'))+'</div>'
-  +(e.soon||own?'':'<div class="p"><s>₹'+e.mrp+'</s><b>₹'+e.price+'</b><em>'+off+'% off</em></div>')
-  +'<div class="go">'+(e.soon?'Coming soon':own?'Open your tests →':'View tests →')+'</div></div>';
+  +(e.soon||own?'':'<div class="p"><s>₹'+e.mrp+'</s><b>'+(e.from?'from ':'')+'₹'+e.price+'</b><em>'+off+'% off</em></div>')
+  +'<div class="go">'+(e.soon?'Coming soon':e.href?'Pick class and subject →':own?'Open your tests →':'View tests →')+'</div></div>';
  const at=clone?' aria-hidden="true" tabindex="-1"':'';
- return e.soon?'<div class="xc soon"'+(clone?' aria-hidden="true"':'')+'>'+inner+'</div>':'<a class="xc" href="/e/'+encodeURIComponent(e.id)+'"'+at+'>'+inner+'</a>'}
-function drawRail(ex){const rail=$('rail'),tr=$('track');
+ return e.soon?'<div class="xc soon"'+(clone?' aria-hidden="true"':'')+'>'+inner+'</div>':'<a class="xc" href="'+(e.href||'/e/'+encodeURIComponent(e.id))+'"'+at+'>'+inner+'</a>'}
+function fold(ex){const g=ex.filter(e=>e.grp==='bpsc-tre');if(!g.length)return ex;const live=g.filter(e=>!e.soon),pr=live.map(e=>e.price),mk=live.map(e=>e.mrp),out=ex.filter(e=>e.grp!=='bpsc-tre');
+ const own=g.some(e=>PAID.has(e.id));
+ out.push({id:'bpsc',href:'/bpsc',title:'BPSC TRE 4.0 Teacher Recruitment (Class 9–10 and 11–12)',short:'BPSC TRE',sub:g.length+' subjects',mocks:g.reduce((a,e)=>a+(e.mocks||0),0),chapters:0,soon:!live.length,own:own,from:pr.length?Math.min.apply(null,pr):0,mrp:mk.length?Math.min.apply(null,mk):0,price:pr.length?Math.min.apply(null,pr):0,image:''});return out}
+function drawRail(ex0){const ex=fold(ex0),rail=$('rail'),tr=$('track');
  tr.innerHTML=ex.map(e=>card(e)).join('');
  const cw=17.5*16+19.2,fits=ex.length*cw<=rail.clientWidth;      // few cards: show them still. Many cards: slide
  rail.className='rail '+(fits?'static':'move');
@@ -389,8 +393,8 @@ function drawRail(ex){const rail=$('rail'),tr=$('track');
  else $('railNote').hidden=true}
 let EX=[];
 fetch('/api/me').then(r=>r.json()).then(d=>{EX=d.exams||[];if(!EX.length)throw 0;drawRail(EX);
- const m=EX.reduce((a,e)=>a+(e.mocks||0),0),c=EX.reduce((a,e)=>a+(e.chapters||0),0),n=$('nums');
- const bits=[];if(m)bits.push('<div><b>'+m+'</b>full mock tests</div>');if(c)bits.push('<div><b>'+c+'</b>chapter tests</div>');bits.push('<div><b>100%</b>Computer Science</div>');
+ const BG=EX.filter(e=>e.grp==='bpsc-tre'),E0=EX.filter(e=>e.grp!=='bpsc-tre'),m=E0.reduce((a,e)=>a+(e.mocks||0),0),c=E0.reduce((a,e)=>a+(e.chapters||0),0),n=$('nums');
+ const bits=[];if(m)bits.push('<div><b>'+m+'</b>full mock test'+(m===1?'':'s')+'</div>');if(c)bits.push('<div><b>'+c+'</b>chapter tests</div>');bits.push(BG.length?'<div><b>'+BG.length+'</b>BPSC TRE subjects</div>':'<div><b>100%</b>Computer Science</div>');
  n.innerHTML=bits.join('');n.hidden=false;
 }).catch(()=>{$('track').innerHTML='<a class="xc" href="/exam.html"><div class="xb" style="--h:40"><b>SSC JE</b><small>CSE Test Series</small></div><div class="xi"><h3>SSC JE / IMD Scientific Assistant (CSE)</h3><div class="go">View tests →</div></div></a>';$('rail').className='rail static'});
 

@@ -505,7 +505,7 @@ body.paidv #glanceWrap{display:none}
    <div class="cta"><button class="btn lg gold" id="buyHero">Unlock this series · <span class="px">₹99</span></button><a class="btn lg line" href="#tests">Try the free demo</a></div>
    <div class="stats" id="xStats"><div><b data-count="100">100</b><span>questions per test</span></div><div><b data-count="300">300</b><span>marks, +3 / −1</span></div><div><b data-count="120">120</b><span>minutes</span></div><div><b>CSE</b><span>only paper</span></div></div>
   </div>
-<div class="rcol"><div class="bento"><div class="bt rgt"><div class="rg" aria-hidden="true"><i>120</i></div><div><small>Real exam timer</small><b>120 min</b><span>300 marks · +3 / −1</span></div></div><div class="bt" id="hxNext"><small>Tests in this series</small><b>Live now</b><span>Full mocks and chapter tests</span></div></div>
+<div class="rcol"><div class="bento"><div class="bt rgt" id="hxTime"><div class="rg" aria-hidden="true"><i>120</i></div><div><small>Real exam timer</small><b>120 min</b><span>300 marks · +3 / −1</span></div></div><div class="bt" id="hxNext"><small>Tests in this series</small><b>Live now</b><span>Full mocks and chapter tests</span></div></div>
   <aside class="price" id="pricing">
    <span class="off" id="xOff">50% OFF</span>
    <h3>Complete Test Series</h3><div class="mut" id="xPs">SSC JE · IMD Scientific Assistant · CSE. One payment, all mock tests.</div>
@@ -515,7 +515,7 @@ body.paidv #glanceWrap{display:none}
    <button class="btn go lg" id="buyCard">Buy now for <span class="px">₹99</span></button><p style="text-align:center;margin:.55rem 0 0"><a href="#" id="hvCode" style="font-size:.88rem">Have a discount code?</a></p><p class="mut" style="text-align:center;font-size:.8rem;margin:.6rem 0 0">One-time payment of <span class="px">₹99</span> · no subscription · secure payment by Razorpay · instant access · see <a href="/refund.html">refund policy</a></p>
      </aside></div>
  </div>
- <div class="subj" aria-hidden="true"><div class="subjt"><span>C Programming</span><span>Data Structures</span><span>Algorithms</span><span>DBMS</span><span>Operating Systems</span><span>Computer Networks</span><span>Digital Logic</span><span>Computer Organization</span><span>Theory of Computation</span><span>Compiler Design</span><span>Discrete Maths</span><span>Software Engineering</span><span>C Programming</span><span>Data Structures</span><span>Algorithms</span><span>DBMS</span><span>Operating Systems</span><span>Computer Networks</span><span>Digital Logic</span><span>Computer Organization</span><span>Theory of Computation</span><span>Compiler Design</span><span>Discrete Maths</span><span>Software Engineering</span></div></div></header>
+ <div class="subj" id="xSubj" aria-hidden="true"><div class="subjt"><span>C Programming</span><span>Data Structures</span><span>Algorithms</span><span>DBMS</span><span>Operating Systems</span><span>Computer Networks</span><span>Digital Logic</span><span>Computer Organization</span><span>Theory of Computation</span><span>Compiler Design</span><span>Discrete Maths</span><span>Software Engineering</span><span>C Programming</span><span>Data Structures</span><span>Algorithms</span><span>DBMS</span><span>Operating Systems</span><span>Computer Networks</span><span>Digital Logic</span><span>Computer Organization</span><span>Theory of Computation</span><span>Compiler Design</span><span>Discrete Maths</span><span>Software Engineering</span></div></div></header>
  <div class="wrap" id="statsWrap"><div class="strip"><span id="stBase" data-x="1">🎯 Made only for <b>CSE students</b> · SSC JE · IMD Scientific Assistant</span><span id="stNum" hidden>🎓 <b id="stStu">0</b> students registered</span><span id="stNum2" hidden>✅ <b id="stSub">0</b> tests completed</span></div></div>
 
  <div class="wrap" id="glanceWrap"><div class="glance" id="glance" hidden></div></div>
@@ -537,15 +537,16 @@ body.paidv #glanceWrap{display:none}
 
   <section class="sec rvl" id="tests">
    <h2 class="t">Choose your test</h2><p class="sub">Full mock tests and chapter tests are in the same <span class="px">₹99</span> pass. New ones are added without paying again.</p>
-   <div class="tbar"><div class="tsw" role="tablist" aria-label="Test type"><button type="button" role="tab" data-tab="mock" class="on">Full mocks <i id="cntM"></i></button><button type="button" role="tab" data-tab="chap" id="tabChap">Chapter tests <i id="cntC"></i></button></div>
+   <div class="tbar"><div class="tsw" role="tablist" aria-label="Test type"><button type="button" role="tab" data-tab="mock" class="on">Full mocks <i id="cntM"></i></button><button type="button" role="tab" data-tab="chap" id="tabChap">Chapter tests <i id="cntC"></i></button><button type="button" role="tab" data-tab="pyq" id="tabPyq" hidden>Previous year papers <i id="cntP"></i></button></div>
     <div class="tfl" id="flt" aria-label="Filter tests"><button type="button" data-f="all" class="on">All</button><button type="button" data-f="free">Free</button><button type="button" data-f="todo">Not attempted</button><button type="button" data-f="done">Done</button></div></div>
    <div id="paneM"><div class="tg" id="tgrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
    <div id="paneC" hidden><div id="chBody"></div></div>
+   <div id="paneP" hidden><p class="mut" id="pyqNote" style="margin:.2rem 0 1rem"></p><div class="tg" id="pyqGrid"></div></div>
   </section>
 
   <section class="sec rvl">
-   <h2 class="t">What the tests cover</h2><p class="sub">The Computer Science &amp; Engineering syllabus, subject by subject.</p>
-   <div class="chips"><span>Engineering Mathematics</span><span>Digital Logic</span><span>Computer Organization &amp; Architecture</span><span>Programming &amp; Data Structures</span><span>Algorithms</span><span>Theory of Computation</span><span>Compiler Design</span><span>Operating Systems</span><span>Databases (DBMS)</span><span>Computer Networks</span></div>
+   <h2 class="t" id="xCovT">What the tests cover</h2><p class="sub" id="xCovS">The Computer Science &amp; Engineering syllabus, subject by subject.</p>
+   <div class="chips" id="xCov"><span>Engineering Mathematics</span><span>Digital Logic</span><span>Computer Organization &amp; Architecture</span><span>Programming &amp; Data Structures</span><span>Algorithms</span><span>Theory of Computation</span><span>Compiler Design</span><span>Operating Systems</span><span>Databases (DBMS)</span><span>Computer Networks</span></div>
   </section>
 
   <section class="sec rvl">
@@ -567,7 +568,7 @@ body.paidv #glanceWrap{display:none}
   <section class="sec rvl" id="faq">
    <h2 class="t">Questions</h2>
    <details class="fq"><summary>Who is this test series for?</summary><p id="xFaq">Candidates preparing for the SSC JE, IMD Scientific Assistant post in the Computer Science &amp; Engineering stream. It does not cover the other IMD departments or other engineering branches.</p></details>
-   <details class="fq"><summary>Is there a free demo?</summary><p>Yes. Mock Test 1 is free for every logged-in student, so you can try the exam interface, the paper, the solutions and the report card before you pay. The other tests unlock with the <span class="px">₹99</span> pass.</p></details>
+   <details class="fq"><summary>Is there a free demo?</summary><p>Yes, where a test is marked FREE on this page. Log in and take it to try the exam screen, the paper, the solutions and the report card before you pay. The other tests unlock with the <span class="px">₹99</span> pass.</p></details>
    <details class="fq"><summary>Is <span class="px">₹99</span> one-time?</summary><p>Yes. One payment unlocks every test in this exam's series, including the ones added later. Other exams have their own pass.</p></details>
    <details class="fq"><summary>Can I pause the test?</summary><p>No. Like the real exam, the timer runs continuously and is kept by our server. If your phone or browser closes, your answers are saved and you can come back and resume until the time runs out.</p></details>
    <details class="fq"><summary>Can I attempt a test again?</summary><p>Your first attempt is the ranked one. After that you can practise again as often as you like: the full test, only the wrong questions, or the wrong plus unattempted ones. Practice attempts do not change your rank.</p></details>
@@ -583,7 +584,7 @@ body.paidv #glanceWrap{display:none}
  <h2 style="margin-top:0">Exam instructions</h2>
  <p class="mut" style="margin-top:0">Read carefully before you begin. <b id="insWho"></b></p>
  <div class="insg">
-  <div><b>Total questions</b><span id="insQ">100</span></div><div><b>Maximum marks</b><span id="insMax">300</span></div><div><b>Duration</b><span id="insMin">120 min</span></div><div><b>Correct answer</b><span style="color:var(--an)" id="insPos">+3</span></div><div><b>Wrong answer</b><span style="color:var(--bad)" id="insNeg">−1</span></div><div><b>Unattempted</b><span>0</span></div>
+  <div><b>Total questions</b><span id="insQ">100</span></div><div><b>Maximum marks</b><span id="insMax">300</span></div><div><b>Duration</b><span id="insMin">120 min</span></div><div><b>Correct answer</b><span style="color:var(--an)" id="insPos">+3</span></div><div><b>Wrong answer</b><span style="color:var(--bad)" id="insNeg">−1</span></div><div><b id="insUnL">Unattempted</b><span id="insUn">0</span></div>
  </div>
  <ol class="rules" style="margin-top:1rem">
   <li id="xIns">Every question has four options and <b>only one is correct</b>. This is the <b>Computer Science &amp; Engineering</b> paper for <b>SSC JE, IMD Scientific Assistant</b>.</li>
@@ -631,7 +632,7 @@ body.paidv #glanceWrap{display:none}
  <div class="hd"><div class="brand"><span class="logo"></span><div><b id="eT">Mock Test 1</b><small id="eN"></small></div></div>
   <div class="tm" id="tmBox"><span id="tmL">Time left</span><b id="tm">00:00:00</b><button id="m5">−5</button><button id="p5">+5</button><button id="pz">Pause</button><button id="clcOpen" type="button" aria-expanded="false">Calculator</button><button class="th" title="Switch theme">Theme</button></div></div>
  <div class="main">
-  <section class="qa"><div class="qh"><b id="qNo"></b><span>+3 correct, −1 wrong</span></div><div class="tabs" id="tabs" hidden></div><div class="qb" id="qb"></div>
+  <section class="qa"><div class="qh"><b id="qNo"></b><span id="qRule">+3 correct, −1 wrong</span></div><div class="tabs" id="tabs" hidden></div><div class="qb" id="qb"></div>
    <div class="bar"><button class="btn mk" id="bm">Mark for Review &amp; Next</button><button class="btn ghost" id="bc">Clear Response</button><button class="btn ghost" id="bb">Bookmark</button><button class="btn ghost" id="brp" type="button">Report question</button><button class="btn ghost" id="br" hidden>Reveal answer</button><button class="btn ghost" id="bp">Previous</button><span class="sp"></span><button class="btn go" id="bs">Save &amp; Next</button></div></section>
   <aside class="pal">
    <div class="solved"><b id="sv">0</b> of <span id="tot">100</span> solved<div class="pb"><i id="pbar"></i></div></div>
@@ -649,7 +650,7 @@ body.paidv #glanceWrap{display:none}
  <div class="err" id="rpM"></div>
  <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="rpW" type="button" hidden>Withdraw report</button><button class="btn ghost" id="rpX" type="button">Cancel</button><button class="btn go" id="rpS" type="button">Send report</button></div></div></div>
 <div id="pauseOv" class="ov" hidden><div class="card"><h2>Test paused</h2><p>The clock is stopped and the question is hidden.</p><button class="btn go" id="res">Resume</button></div></div>
-<div id="subOv" class="ov" hidden><div class="card"><h2>Submit the test?</h2><table id="subT"></table><p class="mut">After submitting you cannot change any answers.</p><div style="display:flex;gap:0.625rem;justify-content:flex-end"><button class="btn ghost" id="subNo">Go back</button><button class="btn go" id="subYes">Submit now</button></div></div></div>
+<div id="subOv" class="ov" hidden><div class="card"><h2>Submit the test?</h2><table id="subT"></table><p class="warn" id="subWarn" hidden></p><p class="mut">After submitting you cannot change any answers.</p><div style="display:flex;gap:0.625rem;justify-content:flex-end"><button class="btn ghost" id="subNo">Go back</button><button class="btn go" id="subYes">Submit now</button></div></div></div>
 
 <div id="cardOv" class="ov" hidden><div class="card" style="max-width:34rem"><h2>Your result card</h2><img id="cardImg" style="width:100%;border-radius:.5rem" alt="Result card"><p class="mut">Press and hold the image (phone) or right-click it (laptop) to save it, or use Download.</p><div class="acts" style="justify-content:flex-end"><a class="btn go" id="cardDl" download="cse-wale-result.png">Download</a><button class="btn ghost" id="cardX">Close</button></div></div></div>
 <div id="result" hidden>
@@ -669,6 +670,7 @@ body.paidv #glanceWrap{display:none}
    <div class="col lf"><div class="card"><h2>Subject-wise performance</h2><div style="overflow:auto"><table id="subj"></table></div></div><div class="card fact" id="factCard" aria-live="off"></div></div>
    <div class="col"><div class="card" id="anaCard"></div><div class="card" id="lossCard"></div><div class="card" id="nextCard"></div></div>
   </div>
+  <div class="card" id="bpCard" hidden></div>
   <div class="card" id="tgtCard"></div>
   <div class="card upg" id="upgCard" hidden></div>
   <div class="card" id="revCard"><h2>Question review</h2><div class="flt" id="rflt"></div><div class="flt sflt" id="sflt"></div><div class="srtrow"><label for="srt">Sort by</label><select id="srt"><option value="n">Question number</option><option value="t">Slowest first</option><option value="h">Hardest first</option></select></div></div>
@@ -687,6 +689,11 @@ const qfm=s=>{s=String(s||'');if(/(?:^|\s)(?:S1|Statement\s?(?:1|I)|Assertion \(
  s=s.replace(/\s+(?=(?:S[1-9]|Statement\s?(?:[1-9]|IV|I{1,3})|Assertion \(A\)|Reason \(R\))\s?[:.)])/g,'\n').replace(/([.;])\s+(Which (?:one |ones )?(?:of|are|is)\b[^\n]*\?)\s*$/,'$1\n$2')}
  return fm(s)};
 const fm=s=>esc(s).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>');
+const pat=()=>CUR&&CUR.pattern||null,mp=()=>CUR&&CUR.positive!=null?CUR.positive:3;
+const ngv=()=>{const p=pat();return p?mp()*p.neg[0]/p.neg[1]:(CUR&&CUR.negative!=null?CUR.negative:1)};
+const num=v=>{v=Math.round((+v||0)*100)/100;return String(v)};
+const mscore=(ok,bad,blank,sub)=>{const p=pat();if(!p)return ok*mp()-bad*ngv();const f=mp()*p.neg[0]/p.neg[1];return Math.round((ok*mp()-(bad+(p.blank_penalty?blank:0))*f)*10000)/10000};
+const eRow=s=>pat()?'<label class="op eop'+(s.rev?' lock':(s.sel===4?' on':''))+'"><input type="radio" name="o" data-k="4"'+(s.sel===4?' checked':'')+'><span class="ol">E</span><span>I do not want to answer <span class="mut">(skip: no marks lost)</span></span></label>':'';
 const fmt=t=>{t=Math.max(0,Math.floor(t));return [t/3600|0,(t%3600)/60|0,t%60].map(v=>String(v).padStart(2,'0')).join(':')};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let Q,S,cur,cfg,limit,spent,last,paused,tick,filter='all',sub='all',srt='n',anaTab='slow',R,RS,lastSave=0;
@@ -715,6 +722,7 @@ function begin(pool,label,saved){
  limit=cfg.nolim?0:Math.max(5,Math.round(cfg.min*pool.length/D.length))*60; spent=0; paused=false; last=Date.now(); cur=-1; let go0=0;
  if(saved){Q=saved.q.map(([n,o])=>({...D.find(d=>d.n===n),ord:o}));S=saved.S;limit=saved.limit;spent=saved.spent;go0=saved.cur}
  if(ranked){spent=saved?saved.spent:0;limit=spent+REM;lastSrv=Date.now()}
+ $('qRule').textContent=pat()?'+'+mp()+' correct · −1/3 wrong or unmarked · E = skip':'+'+mp()+' correct, −'+num(ngv())+' wrong';
  $('eN').textContent=cfg.name;$('eT').textContent=CUR.title+label;
  const sec=cfg.order==='sec';$('tabs').hidden=!sec;$('tabs').innerHTML=sec?[...new Set(Q.map(q=>q.s))].map(s=>'<button data-s="'+esc(s)+'">'+esc(s)+'</button>').join(''):''; $('tot').textContent=Q.length;
  $('tmBox').hidden=false; $('tm').hidden=!cfg.showtm; $('tmL').hidden=!cfg.showtm; $('tmL').textContent=limit?'Time left':'Time taken';
@@ -736,7 +744,7 @@ function go(i){if(cur>=0)S[cur].sel=S[cur].ans;cur=i;S[i].vis=true;S[i].sel=S[i]
 function draw(){
  const q=Q[cur],s=S[cur];setTimeout(()=>{loadRep().then(repPaint);repPaint()},0); $('qNo').textContent='Question '+(cur+1)+' of '+Q.length;
  $('qb').innerHTML='<div class="qt">'+qfm(q.q)+'</div>'+(q.c?'<pre class="code">'+esc(q.c)+'</pre>':'')+
-  '<div>'+q.ord.map((oi,k)=>'<label class="op'+(s.rev?(k===cp(q)?' ok':k===s.ans?' bad':'')+' lock':(s.sel===k?' on':''))+'"><input type="radio" name="o" data-k="'+k+'"'+(s.sel===k?' checked':'')+'><span class="ol">'+'ABCD'[k]+'</span><span>'+fm(q.o[oi])+'</span></label>').join('')+'</div>'+(s.rev?'<div class="sol"><b>'+(s.ans==null?'Not answered':s.ans===cp(q)?'Correct':'Incorrect')+'.</b> The correct option is '+'ABCD'[cp(q)]+'. '+fm(q.sol)+'</div><div class="key"><b>Key takeaway.</b> '+fm(q.key)+'</div>':'');
+  '<div>'+q.ord.map((oi,k)=>'<label class="op'+(s.rev?(k===cp(q)?' ok':k===s.ans?' bad':'')+' lock':(s.sel===k?' on':''))+'"><input type="radio" name="o" data-k="'+k+'"'+(s.sel===k?' checked':'')+'><span class="ol">'+'ABCD'[k]+'</span><span>'+fm(q.o[oi])+'</span></label>').join('')+eRow(s)+'</div>'+(s.rev?'<div class="sol"><b>'+(s.ans==null?'Not answered':s.ans===4?'Skipped (E)':s.ans===cp(q)?'Correct':'Incorrect')+'.</b> The correct option is '+'ABCD'[cp(q)]+'. '+fm(q.sol)+'</div><div class="key"><b>Key takeaway.</b> '+fm(q.key)+'</div>':'');
  $('bb').textContent=s.bm?'Bookmarked ★':'Bookmark';$('br').hidden=!cfg.rev||s.rev;$('bs').textContent=cfg.rev&&s.rev?'Next question':'Save & Next';
  $('qb').scrollTop=0; palette(); persist();
  if(draw.last!==cur){const qb=$('qb');qb.classList.remove('qin');void qb.offsetWidth;qb.classList.add('qin');draw.last=cur}
@@ -779,15 +787,18 @@ $('bc').onclick=()=>{if(S[cur].rev)return;S[cur].sel=S[cur].ans=null;draw()};
 $('bp').onclick=()=>cur>0&&go(cur-1);
 document.addEventListener('keydown',e=>{
  if($('exam').hidden||!$('pauseOv').hidden||!$('subOv').hidden||/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='radio'||e.ctrlKey||e.metaKey||e.altKey)return;
- const k=e.key.toLowerCase(), i='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
+ const k=e.key.toLowerCase(), L5=pat()?'abcde':'abcd',D5=pat()?'12345':'1234',i=D5.indexOf(k)>=0?D5.indexOf(k):L5.indexOf(k);
  if(k.length===1&&i>=0){if(!S[cur].rev){S[cur].sel=i;draw()}} else if(k==='enter'||k==='n'){e.preventDefault();save(false)}
  else if(k==='m')save(true); else if(k==='x'||k==='delete'||k==='backspace')$('bc').click(); else if(k==='k')$('bb').click(); else if(k==='r'&&cfg.rev&&!S[cur].rev)$('br').click();
  else if(k==='arrowright'&&cur<Q.length-1)go(cur+1); else if(k==='arrowleft'&&cur>0)go(cur-1);
 });
 
-$('sub').onclick=()=>{const s=S[cur];s.ans=s.sel;const c=palette();
- $('subT').innerHTML=[['Answered',c.an],['Answered & marked for review',c.ma],['Marked, not answered',c.mk],['Not answered',c.na],['Not visited',c.nv]].map(r=>'<tr><td>'+r[0]+'</td><td class="n"><b>'+r[1]+'</b></td></tr>').join('');
- $('subOv').hidden=false};
+function subDraw(){const c=palette(),p=pat(),eN=p?S.filter(x=>x.ans===4).length:0,bl=p?S.filter(x=>x.ans==null).length:0;
+ const rows=p?[['Answered',c.an-eN+c.ma-0],['Marked E (skipped, no penalty)',eN],['Not marked at all',bl]]:[['Answered',c.an],['Answered & marked for review',c.ma],['Marked, not answered',c.mk],['Not answered',c.na],['Not visited',c.nv]];
+ $('subT').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td class="n"><b>'+r[1]+'</b></td></tr>').join('');
+ const w=$('subWarn');w.hidden=!(p&&bl);if(p&&bl)w.innerHTML='<b>'+bl+' question'+(bl===1?'':'s')+' not marked.</b> Each unmarked question costs −'+num(mp()*p.neg[0]/p.neg[1])+' mark, same as a wrong answer ('+num(bl*mp()*p.neg[0]/p.neg[1])+' in total). Mark E to skip without a penalty. <button class="btn" id="subE" type="button">Mark all unmarked as E</button>'}
+$('sub').onclick=()=>{const s=S[cur];s.ans=s.sel;subDraw();$('subOv').hidden=false};
+$('subOv').addEventListener('click',e=>{if(e.target.id==='subE'){S.forEach(x=>{if(x.ans==null){x.ans=4;x.sel=4}});subDraw();draw()}});
 $('subNo').onclick=()=>$('subOv').hidden=true;
 $('subYes').onclick=()=>finish();
 
@@ -820,33 +831,40 @@ function drawUpg(){const c=$('upgCard'),u=user();if(!u||u.paid||!CUR||!CUR.free)
  c.innerHTML='<h2>Want to fix these and rank higher?</h2><p>You got '+ws+' question'+(ws===1?'':'s')+' wrong or skipped. The ₹'+CFG.price+' pass unlocks every full mock, all chapter tests, weak-question practice and the AI tutor that explains each answer.</p><p><button class="btn go" id="upgBuy" type="button">Get the pass for ₹'+CFG.price+'</button> <span class="mut">MRP ₹'+CFG.mrp+'</span></p>';c.hidden=false}
 $('upgCard').onclick=e=>{if(e.target.closest('#upgBuy'))buy()};
 function renderResult(){
- R=Q.map((q,i)=>{const a=S[i].ans,c=cp(q);return{q,i,a,c,t:S[i].t||0,st:a==null?'skip':a===c?'ok':'bad'}});
+ R=Q.map((q,i)=>{const a=S[i].ans,c=cp(q);return{q,i,a,c,t:S[i].t||0,st:a==null?'skip':(a===4&&pat())?'e':a===c?'ok':'bad'}});
  drawUpg();
- const ok=R.filter(r=>r.st==='ok').length,bad=R.filter(r=>r.st==='bad').length,sk=Q.length-ok-bad,score=ok*3-bad;
+ const ok=R.filter(r=>r.st==='ok').length,bad=R.filter(r=>r.st==='bad').length,sk=Q.length-ok-bad,ee=R.filter(r=>r.st==='e').length,bl=sk-ee,score=mscore(ok,bad,bl);
  $('rT').textContent='Result: '+CUR.title+cfg.label; $('rWho').textContent=cfg.name;
- $('rScore').textContent=SRV?SRV.score:score;$('rMax').textContent=Q.length*3;
+ $('rScore').textContent=num(SRV?SRV.score:score);$('rMax').textContent=Q.length*mp();
  const full=!!SRV;$('rRank').innerHTML=full?'<span class="rk">Rank <b>'+SRV.rank.toLocaleString('en-IN')+'</b></span> <span class="mut">of '+SRV.total.toLocaleString('en-IN')+' students so far</span>':'<span class="mut">Practice attempt, not ranked</span>';
  $('rNote').textContent=full?'This is your ranked first attempt. The rank updates as more students submit.'+(SRV.late?' (Submitted after the timer, so only your last autosaved answers counted.)':''):'Practice attempts do not change your rank.';
  const att=ok+bad;RS={ok,bad,sk,score:SRV?SRV.score:score,rank:SRV?SRV.rank:0,N:SRV?SRV.total:0,full,att};
- $('kpi').innerHTML=[['Correct',ok,'k-ok'],['Wrong',bad,'k-bad'],['Unattempted',sk,'k-sk'],['Accuracy',att?(100*ok/att).toFixed(1)+'%':'0%',''],['Attempted',att+' / '+Q.length,''],['Time taken',fmt(spent),'']].map(k=>'<div class="'+k[2]+'">'+k[0]+'<b>'+k[1]+'</b></div>').join('');
+ $('kpi').innerHTML=[['Correct',ok,'k-ok'],['Wrong',bad,'k-bad'],...(pat()?[['Marked E (skipped)',ee,'k-sk'],['Left unmarked',bl,'k-sk']]:[['Unattempted',sk,'k-sk']]),['Accuracy',att?(100*ok/att).toFixed(1)+'%':'0%',''],['Attempted',att+' / '+Q.length,''],['Time taken',fmt(spent),'']].map(k=>'<div class="'+k[2]+'">'+k[0]+'<b>'+k[1]+'</b></div>').join('');
  const pc=n=>(100*n/Q.length).toFixed(2)+'%';
  $('seg').innerHTML='<div class="sb" role="img" aria-label="'+ok+' correct, '+bad+' wrong, '+sk+' unattempted"><i class="s-ok" style="width:'+pc(ok)+'"></i><i class="s-bad" style="width:'+pc(bad)+'"></i><i class="s-sk" style="width:'+pc(sk)+'"></i></div>';
- const mx0=Q.length*3,sc0=SRV?SRV.score:score,fr=Math.max(0,Math.min(1,sc0/mx0)),rf=$('ringF');rf.style.strokeDashoffset='326.7';requestAnimationFrame(()=>requestAnimationFrame(()=>{rf.style.strokeDashoffset=String(326.7*(1-fr))}));
+ const mx0=Q.length*mp(),sc0=SRV?SRV.score:score,fr=Math.max(0,Math.min(1,sc0/mx0)),rf=$('ringF');rf.style.strokeDashoffset='326.7';requestAnimationFrame(()=>requestAnimationFrame(()=>{rf.style.strokeDashoffset=String(326.7*(1-fr))}));
  $('rChips').innerHTML=(full&&SRV.total>1?'<span class="chip2 gold">Top '+Math.max(1,Math.ceil(100*SRV.rank/SRV.total))+'%</span>':'')+'<span class="chip2">'+(att?(100*ok/att).toFixed(0):0)+'% accuracy</span><span class="chip2">'+fmt(spent)+'</span>';
  const subs=[...new Set(D.map(d=>d.s))];
  $('subj').innerHTML='<tr><th>Subject</th><th class="n">Attempted</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Marks</th><th class="n">Time</th><th>Accuracy</th></tr>'+subs.map(s=>{const r=R.filter(x=>x.q.s===s),c=r.filter(x=>x.st==='ok').length,w=r.filter(x=>x.st==='bad').length,a=c+w;
-  return '<tr><td>'+esc(s)+' ('+r.length+')</td><td class="n">'+a+'</td><td class="n">'+c+'</td><td class="n">'+w+'</td><td class="n"><b>'+(3*c-w)+'</b></td><td class="n">'+mm(r.reduce((a,x)=>a+x.t,0))+'</td><td><div class="acc"><i style="width:'+(a?100*c/a:0)+'%"></i></div></td></tr>'}).join('');
+  return '<tr><td>'+esc(s)+' ('+r.length+')</td><td class="n">'+a+'</td><td class="n">'+c+'</td><td class="n">'+w+'</td><td class="n"><b>'+num(mscore(c,w,r.length-c-w-r.filter(x=>x.st==='e').length))+'</b></td><td class="n">'+mm(r.reduce((a,x)=>a+x.t,0))+'</td><td><div class="acc"><i style="width:'+(a?100*c/a:0)+'%"></i></div></td></tr>'}).join('');
  const wr=R.filter(r=>r.st==='bad'),nw=R.filter(r=>r.st!=='ok'),pick=a=>a.map(r=>D.find(d=>d.n===r.q.n));
  $('acts').innerHTML='<button class="btn" data-r="all">Practice full test again</button>'+(wr.length?'<button class="btn ghost" data-r="bad">Practice wrong ('+wr.length+')</button>':'')+(nw.length?'<button class="btn ghost" data-r="nw">Practice wrong + unattempted ('+nw.length+')</button>':'');
  $('acts').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const k=b.dataset.r;ranked=false;SRV=null;k==='all'?begin(D,' (practice)'):begin(pick(k==='bad'?wr:nw),k==='bad'?' (practice: wrong questions)':' (practice: wrong + unattempted)')};
  const ws=subs.map(s=>[s,R.filter(x=>x.q.s===s&&x.st!=='ok').length,R.filter(x=>x.q.s===s).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]/b[2]-a[1]/a[2]).slice(0,2);
  $('nextCard').innerHTML='<h2>What next?</h2>'+(ws.length?'<p>Your weakest subjects this time: <b>'+ws.map(x=>esc(x[0])).join('</b> and <b>')+'</b>. Find the notes for them at <a href="https://csewale.vercel.app" target="_blank" rel="noopener">csewale.vercel.app</a>.</p>':'<p>Every question was correct. Move on to the next mock test.</p>')+'<p><button class="btn ghost" id="weakNext" type="button">Practice my weak questions from all mocks</button></p><p class="mut">Subscribe to CSE WALE on YouTube for more mock tests and live practice sessions.</p>';
- filter='all';sub='all';srt='n';anaTab='slow'; ana(); tgt(); loss(); facts(); review(); show('result'); window.scrollTo(0,0);
+ filter='all';sub='all';srt='n';anaTab='slow'; ana(); tgt(); loss(); facts(); $('tgtCard').hidden=$('lossCard').hidden=!!pat(); bpReport(); review(); show('result'); window.scrollTo(0,0);
 }
+function bpReport(){const c=$('bpCard'),r=SRV&&SRV.report;if(!pat()||!r){c.hidden=true;return}
+ const row=p=>'<tr><td><b>'+esc(p.name)+'</b>'+(p.qualify_pct?' <span class="tag">qualifying '+p.qualify_pct+'%</span>':'')+(p.merit?'':' <span class="tag">not in merit</span>')+'</td><td class="n">'+p.n+'</td><td class="n">'+p.c+'</td><td class="n">'+p.w+'</td><td class="n">'+p.e+'</td><td class="n">'+p.b+'</td><td class="n"><b>'+num(p.marks)+'</b> / '+p.max+'</td><td>'+(p.qualify_pct?(p.qualified?'<span class="pos">Qualified</span>':'<span class="neg">Not qualified</span>'):'')+'</td></tr>';
+ c.innerHTML='<h2>BPSC TRE report</h2><div style="overflow:auto"><table class="tgt-t"><tr><th>Part</th><th class="n">Questions</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Marked E</th><th class="n">Unmarked</th><th class="n">Marks</th><th></th></tr>'+r.parts.map(row).join('')+'</table></div>'+
+  '<p><b>Merit score: '+num(r.merit.marks)+' / '+r.merit.max+'</b> <span class="mut">(parts that count for merit)</span></p>'+
+  '<p class="mut">Marks lost to wrong answers: <b>'+num(r.lost.wrong)+'</b>. Marks lost to unmarked questions: <b>'+num(r.lost.blank)+'</b>'+(r.lost.blank>0?' (mark E on questions you cannot answer).':'.')+'</p>'+
+  (r.cutoffs.length?'<div style="overflow:auto"><table class="tgt-t"><tr><th>Category</th><th class="n">Qualifying %</th><th class="n">Marks needed</th><th>You</th></tr>'+r.cutoffs.map(x=>'<tr><td>'+esc(x.label)+'</td><td class="n">'+x.pct+'%</td><td class="n">'+num(x.need)+'</td><td>'+(x.met&&r.lang_ok?'<span class="pos">Above</span>':x.met?'<span class="neg">Above, but language not qualified</span>':'<span class="neg">Below</span>')+'</td></tr>').join('')+'</table></div><p class="mut">Qualifying percentages as published by coaching sites for TRE 4.0. Check the official BPSC notification for the final cutoffs.</p>':'');
+ c.hidden=false}
 const BAND=d=>/hard/i.test(d||'')?'Hard':/easy/i.test(d||'')?'Easy':'Medium',BR={Easy:0,Medium:1,Hard:2};
 function review(){
  loadRep().then(repPaint);
- const f=[['all','All'],['ok','Correct'],['bad','Incorrect'],['skip','Unattempted'],['bm','Bookmarked']];
+ const f=[['all','All'],['ok','Correct'],['bad','Incorrect'],['skip',pat()?'Left unmarked':'Unattempted'],...(pat()?[['e','Marked E']]:[]),['bm','Bookmarked']];
  const inF=r=>filter==='all'||(filter==='bm'?S[r.i].bm:r.st===filter);
  $('rflt').innerHTML=f.map(x=>'<button class="chip'+(filter===x[0]?' on':'')+'" data-f="'+x[0]+'">'+x[1]+' ('+(x[0]==='all'?R.length:x[0]==='bm'?S.filter(s=>s.bm).length:R.filter(r=>r.st===x[0]).length)+')</button>').join('');
  const subs=[...new Set(R.map(r=>r.q.s))];
@@ -855,9 +873,9 @@ function review(){
  let list=R.filter(r=>inF(r)&&(sub==='all'||r.q.s===sub));
  if(srt==='t')list=[...list].sort((a,b)=>b.t-a.t);else if(srt==='h')list=[...list].sort((a,b)=>BR[BAND(b.q.d)]-BR[BAND(a.q.d)]||a.i-b.i);
  $('rv').innerHTML=list.map(r=>{const q=r.q;
-  return '<div class="card rv" id="q'+r.i+'"><h3>Q'+(r.i+1)+' <span class="tag">'+esc(q.s)+'</span><span class="tag">'+q.d+'</span><span class="tag">Paper Q'+(q.src_n||q.n)+(q.src_title?' · '+esc(q.src_title):'')+'</span><span class="tag">'+mm(r.t)+'</span>'+(S[r.i].bm?'<span class="tag">★ Bookmarked</span>':'')+'<span class="st '+r.st+'">'+{ok:'Correct +3',bad:'Incorrect −1',skip:'Unattempted'}[r.st]+'</span></h3>'+
+  return '<div class="card rv" id="q'+r.i+'"><h3>Q'+(r.i+1)+' <span class="tag">'+esc(q.s)+'</span><span class="tag">'+q.d+'</span><span class="tag">Paper Q'+(q.src_n||q.n)+(q.src_title?' · '+esc(q.src_title):'')+'</span><span class="tag">'+mm(r.t)+'</span>'+(S[r.i].bm?'<span class="tag">★ Bookmarked</span>':'')+'<span class="st '+r.st+'">'+{ok:'Correct +'+mp(),bad:'Incorrect −'+num(ngv()),skip:pat()?'Left unmarked −'+num(ngv()):'Unattempted',e:'Marked E (skipped)'}[r.st]+'</span></h3>'+
   '<div class="qt">'+qfm(q.q)+'</div>'+(q.c?'<pre class="code">'+esc(q.c)+'</pre>':'')+
-  q.ord.map((oi,k)=>'<div class="ro'+(k===r.c?' ok':k===r.a?' bad':'')+'"><span><b>'+'ABCD'[k]+'.</b> '+fm(q.o[oi])+'</span><em>'+(k===r.c?'Correct answer':'')+(k===r.a?(k===r.c?' · Your answer':'Your answer'):'')+'</em></div>').join('')+
+  q.ord.map((oi,k)=>'<div class="ro'+(k===r.c?' ok':k===r.a?' bad':'')+'"><span><b>'+'ABCD'[k]+'.</b> '+fm(q.o[oi])+'</span><em>'+(k===r.c?'Correct answer':'')+(k===r.a?(k===r.c?' · Your answer':'Your answer'):'')+'</em></div>').join('')+(pat()?'<div class="ro'+(r.a===4?' bad':'')+'"><span><b>E.</b> I do not want to answer</span><em>'+(r.a===4?'Your answer (skipped, no penalty)':'')+'</em></div>':'')+
   (q.fx?'<div class="fxn">The correct answer to this question was corrected after you took the test. Your score and rank have not changed.</div>':'')+'<div class="sol"><b>Solution.</b> '+fm(q.sol)+'</div><div class="key"><b>Key takeaway.</b> '+fm(q.key)+'</div><button class="askb" data-ask="'+r.i+'">'+((user()&&user().paid)?'✨ Explain with AI':'🔒 Explain with AI (full series)')+'</button><button class="rpb'+(REP[rkey(q)]?' on':'')+'" data-rp="'+r.i+'" type="button">'+(REP[rkey(q)]?'Reported ✓':'Report question')+'</button><div class="tags" data-i="'+r.i+'"><span class="mut">Tag:</span> '+TG.map(x=>'<button class="chip'+(S[r.i].tag===x[0]?' on':'')+'" data-tag="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></div>'}).join('')||'<div class="card mut">No questions in this group.</div>';
 }
 $('sflt').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;const v=b.dataset.sub;sub=v==='all'?'all':JSON.parse($('sflt').dataset.s)[+v];review()};
@@ -950,6 +968,8 @@ function applyExam(x){
  setX('xFw',def?null:'For <b>Computer Science &amp; Engineering</b> candidates only · '+T);
  setX('xLead',def?null:'Exam-style mock tests with negative marking and a live timer. Detailed solutions and a key takeaway for every question, plus a subject-wise report to show where you lose marks.');
  $('xStats').hidden=!def;
+ const bp=x.grp==='bpsc-tre',cr=document.querySelector('.lhero .crumb');
+ if(cr){cr.href=bp?'/bpsc':'/#series';cr.textContent=bp?'← All BPSC TRE subjects':'← All exams'}
  setX('xPs',def?null:S+' · CSE. One payment, all tests.');
  setX('stBase',def?null:'🎯 Made only for <b>CSE students</b> · '+S);
  setX('xYes',def?null:'<h3>✅ This is for you if</h3><ul class="rules"><li>You are preparing for <b>'+T+'</b>.</li><li>You want exam-style practice with negative marking and a real timer.</li><li>You want to see your rank among other aspirants and fix your weak subjects.</li></ul>');
@@ -960,10 +980,29 @@ function applyExam(x){
  setX('xFaq',def?null:esc(x.blurb)||'Candidates preparing for '+T+'.');
  setX('xTake',def?null:'Timed, auto-saved.');
  setX('xIns',def?null:'Every question has four options and <b>only one is correct</b>. This is the <b>Computer Science &amp; Engineering</b> paper for <b>'+S+'</b>.');
+ if(bp){const L=esc(x.short)+' · Class '+esc(x.level);
+  setX('xEy','<i class="dot"></i>BPSC TRE 4.0 · Class '+esc(x.level)+' · '+S);
+  setX('xH1','Practise the real <em>BPSC TRE '+S+'</em> paper, OMR style');
+  setX('xFw','For candidates preparing for <b>'+T+'</b>');
+  setX('xLead','Full 150-question papers in the real BPSC pattern: Language 30, General Studies 40 and '+S+' 80, with option E to skip and the 1/3 mark cut. Detailed solutions and a part-wise report that shows your merit marks and the Language qualifying mark.');
+  setX('hxTime','<div class="rg" aria-hidden="true"><i>150</i></div><div><small>Real exam timer</small><b>150 min</b><span>150 marks · +1 · −1/3 · E to skip</span></div>');
+  setX('xPs',L+'. One payment, all tests.');
+  setX('stBase','🎯 BPSC TRE 4.0 · '+L);
+  setX('xYes','<h3>✅ This is for you if</h3><ul class="rules"><li>You are preparing for <b>'+T+'</b>.</li><li>You want OMR-style practice with the real marking, including option E and the 1/3 cut.</li><li>You want to see your part-wise marks and fix your weak areas.</li></ul>');
+  setX('xNo','<h3>🚫 This is not for you if</h3><ul class="rules"><li>You are preparing for a different subject or a different class level. Each subject has its own pass.</li></ul>');
+  setX('xWhy','Built for '+L+', in the BPSC TRE 4.0 pattern.');
+  setX('xBand','Ready for your BPSC TRE '+S+' paper?');
+  setX('xStick','<b><span class="px"></span></b> <s><span class="pxm"></span></s> · BPSC TRE · '+S);
+  setX('xIns','Every question has five options. Mark <b>one</b> of A to D, or mark <b>E</b> if you do not want to answer. This is the <b>BPSC TRE 4.0</b> paper for <b>'+S+'</b> (Class '+esc(x.level)+').');
+  setX('xCovT','What each paper covers');
+  setX('xCovS','Every full mock follows the real BPSC TRE 4.0 booklet.');
+  setX('xCov','<span>Language (30 questions, qualifying)</span><span>General Studies (40 questions)</span><span>'+S+' (80 questions)</span><span>Merit = General Studies + '+S+'</span>');
+  const sj=$('xSubj');if(sj)sj.hidden=true}
+ else{const sj=$('xSubj');if(sj)sj.hidden=false}
  document.querySelectorAll('.px').forEach(e=>e.textContent='₹'+x.price);document.querySelectorAll('.pxm').forEach(e=>e.textContent='₹'+x.mrp);
  $('xOff').textContent=Math.max(1,Math.round(100*(1-x.price/x.mrp)))+'% OFF';
  try{document.title=def?'CSE WALE · SSC JE IMD Scientific Assistant (CSE) Mock Tests':'CSE WALE · '+x.title+' Mock Tests';const m=document.querySelector('meta[name=description]');if(m&&!applyExam.m)applyExam.m=m.content;if(m)m.content=def?applyExam.m:'Mock tests for '+x.title+', made only for Computer Science & Engineering students. One-time ₹'+x.price+' for all tests.'}catch(e){}}
-function drawPick(){const g=$('xGrid'),sec=$('series');if(!g)return;const others=EXAMS.filter(e=>e.id!==CURX);sec.hidden=!others.length;$('navSer').hidden=!others.length;if(!others.length)return;
+function drawPick(){const g=$('xGrid'),sec=$('series');if(!g)return;const cx=EXAMS.find(e=>e.id===CURX),others=EXAMS.filter(e=>e.id!==CURX&&(!cx||cx.grp!=='bpsc-tre'||e.grp==='bpsc-tre'));sec.hidden=!others.length;$('navSer').hidden=!others.length;if(!others.length)return;
  const own=(RAW&&RAW.user&&RAW.user.paid_exams)||[];
  g.innerHTML=others.map(e=>{let h=0;for(const c of e.id)h=(h*31+c.charCodeAt(0))%360;
   const off=Math.max(1,Math.round(100*(1-e.price/e.mrp))),has=own.includes(e.id),n=[];
@@ -991,26 +1030,28 @@ function uiUser(){const u=user();
 const fmtDT=s=>new Date(s).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true});
 function drawTests(){setTimeout(tickCd,0);const u=user(),paid=u&&u.paid,at=(ME&&ME.attempts)||{},ts=(ME&&ME.tests)||[];
  const card=t=>{const a=at[t.id]||{};let badge=t.free?'<span class="badge" style="background:#16a34a;color:#fff">FREE DEMO</span>':'<span class="badge">LIVE</span>',btn,cls='tc live';
-  if(a.status==='submitted'){badge='<span class="badge" style="background:#2563eb">DONE · '+a.score+' / '+t.total_marks+'</span>';btn='<button class="btn" data-act="result" data-id="'+t.id+'">View result and rank</button>'}
+  if(a.status==='submitted'){badge='<span class="badge" style="background:#2563eb">DONE · '+num(a.score)+' / '+t.total_marks+'</span>';btn='<button class="btn" data-act="result" data-id="'+t.id+'">View result and rank</button>'}
   else if(a.status==='in_progress'){badge='<span class="badge" style="background:#d9534f">IN PROGRESS</span>';btn='<button class="btn go" data-act="resume" data-id="'+t.id+'">Resume test</button>'}
   else if(a.status==='expired'){badge='<span class="badge soon">TIME OVER</span>';btn='<button class="btn" data-act="resume" data-id="'+t.id+'">See my result</button>'}
   else if(t.status==='upcoming'){cls='tc dim';badge='<span class="badge soon">OPENS '+esc(fmtDT(t.opens_at)).toUpperCase()+'</span>';btn='<button class="btn ghost" disabled>Not open yet</button>'}
   else if(t.status==='closed'){cls='tc dim';badge='<span class="badge soon">CLOSED</span>';btn='<button class="btn ghost" disabled>Test closed</button>'}
   else btn=(paid||t.free)?'<button class="btn go" data-act="start" data-id="'+t.id+'">'+(!paid&&t.free?'Start free demo':'Start this test')+'</button>':'<button class="btn go" data-act="buy">Buy to unlock · ₹'+CFG.price+'</button>';
   return '<div class="'+cls+'">'+badge+'<h4>'+esc(t.title)+'</h4>'+(t.subtitle?'<div class="meta">'+esc(t.subtitle)+'</div>':'')+'<div class="meta">'+t.questions+' questions · '+t.duration_min+' min · '+t.total_marks+' marks</div>'+(t.status==='live'&&t.closes_at&&!a.status?'<div class="meta">Closes '+esc(fmtDT(t.closes_at))+' · <span class="cd" data-k="close" data-t="'+esc(t.closes_at)+'"></span></div>':'')+(t.status==='upcoming'?'<div class="meta">Opens in <span class="cd" data-k="open" data-t="'+esc(t.opens_at)+'"></span></div>':'')+btn+'</div>'};
- const mk=ts.filter(t=>t.kind!=='chapter'),chs=ts.filter(t=>t.kind==='chapter'),st=t=>(at[t.id]||{}).status,
+ const mk=ts.filter(t=>t.kind!=='chapter'&&t.kind!=='pyq'),chs=ts.filter(t=>t.kind==='chapter'),pq=ts.filter(t=>t.kind==='pyq'),st=t=>(at[t.id]||{}).status,
   ok=t=>FLT==='all'||(FLT==='free'&&t.free)||(FLT==='done'&&st(t)==='submitted')||(FLT==='todo'&&st(t)!=='submitted'),
   none='<div class="empty">No tests match this filter.</div>';
- const mm=mk.filter(ok),cc=chs.filter(ok);
+ const mm=mk.filter(ok),cc=chs.filter(ok),pp=pq.filter(ok);
  const gh=mk.length?(mm.length?mm.map(card).join(''):none):'<div class="empty">🚧 '+(CURX==='ssc-je'?'No tests are published yet.':'Tests for '+esc(exX().short)+' are being prepared.')+' Check back soon.</div>';
  const grp=[];cc.forEach(t=>{const g=t.grp||'Chapter tests';let o=grp.find(x=>x.g===g);if(!o)grp.push(o={g,l:[]});o.l.push(t)});
  const ch=chs.length?(grp.length?grp.map(o=>{const all=chs.filter(t=>(t.grp||'Chapter tests')===o.g),done=all.filter(t=>st(t)==='submitted').length;return '<details class="cgp" open><summary>'+esc(o.g)+' <span class="mut">'+done+' of '+all.length+' done</span></summary><div class="tg">'+o.l.map(card).join('')+'</div></details>'}).join(''):none):'<div class="empty">Chapter tests are coming soon.</div>';
+ const ph=pq.length?(pp.length?pp.map(card).join(''):none):'';
+ $('cntP').textContent=pq.length?'('+pq.length+')':'';$('tabPyq').hidden=!pq.length;if(!pq.length&&TAB==='pyq')TAB='mock';$('pyqNote').textContent=pq.length?'Real questions from earlier BPSC Computer Science papers, in the same pass. Each paper has only the Computer Science part.':'';
  $('cntM').textContent=mk.length?'('+mk.length+')':'';$('cntC').textContent=chs.length?'('+chs.length+')':'';$('tabChap').hidden=!chs.length;if(!chs.length&&TAB==='chap')TAB='mock';
  setTab(TAB,true);
- const h=gh+'|'+ch;if(drawTests.h!==h){drawTests.h=h;$('tgrid').innerHTML=gh;$('chBody').innerHTML=ch;tickCd()}
+ const h=gh+'|'+ch+'|'+ph;if(drawTests.h!==h){drawTests.h=h;$('tgrid').innerHTML=gh;$('chBody').innerHTML=ch;$('pyqGrid').innerHTML=ph;tickCd()}
  drawHome()}
-let TAB='mock',FLT='all';try{TAB=sessionStorage.getItem('cw-tab')==='chap'?'chap':'mock'}catch(e){}
-function setTab(t,quiet){TAB=t;document.querySelectorAll('.tsw [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('paneM').hidden=t!=='mock';$('paneC').hidden=t!=='chap';if(!quiet)try{sessionStorage.setItem('cw-tab',t)}catch(e){}}
+let TAB='mock',FLT='all';try{TAB=['chap','pyq'].includes(sessionStorage.getItem('cw-tab'))?sessionStorage.getItem('cw-tab'):'mock'}catch(e){}
+function setTab(t,quiet){TAB=t;document.querySelectorAll('.tsw [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$('paneM').hidden=t!=='mock';$('paneC').hidden=t!=='chap';$('paneP').hidden=t!=='pyq';if(!quiet)try{sessionStorage.setItem('cw-tab',t)}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){setTab(b.dataset.tab);if(b.tagName==='A'){e.preventDefault();$('tests').scrollIntoView({behavior:'smooth'})}}
  const f=e.target.closest('#flt [data-f]');if(f){FLT=f.dataset.f;document.querySelectorAll('#flt [data-f]').forEach(x=>x.classList.toggle('on',x===f));drawTests.h=null;drawTests()}});
 const WNK='cw-whatsnew-1',SEENK='cw-seen';
@@ -1032,9 +1073,9 @@ async function miniGo(){const id=++miniRun,m=$('mini');if(!m)return;const live=(
   for(const ch of MINI[i][1]){if(!live())return;a.textContent+=ch;await sl(22)}await sl(2600)}}
 let glT=0;
 function fmtLeft(ms){const m=Math.max(1,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),n=m%60;return d?d+'d '+h+'h':h?h+'h '+n+'m':n+'m'}
-function drawGlance(){const g=$('glance');if(!g)return;const ts=(ME&&ME.tests)||[],mk=ts.filter(t=>t.kind!=='chapter'),ch=ts.filter(t=>t.kind==='chapter');
+function drawGlance(){const g=$('glance');if(!g)return;const ts=(ME&&ME.tests)||[],mk=ts.filter(t=>t.kind!=='chapter'&&t.kind!=='pyq'),ch=ts.filter(t=>t.kind==='chapter');
  if(!ts.length){g.hidden=true;return}
- const up=ts.filter(t=>t.status==='upcoming'&&t.opens_at).sort((a,b)=>Date.parse(a.opens_at)-Date.parse(b.opens_at))[0],live=ts.filter(t=>t.status==='live'),newest=live[live.length-1];
+ const up=ts.filter(t=>t.status==='upcoming'&&t.opens_at).sort((a,b)=>Date.parse(a.opens_at)-Date.parse(b.opens_at))[0],live=ts.filter(t=>t.status==='live'&&t.kind!=='pyq'),newest=live[live.length-1];
  let h='';if(mk.length)h+='<div class="g"><b>'+mk.length+'</b><span>full mock tests</span></div>';if(ch.length)h+='<div class="g"><b>'+ch.length+'</b><span>chapter tests</span></div>';
  const fr=ts.filter(t=>t.free).length;if(fr)h+='<div class="g"><b>'+fr+'</b><span>free to try</span></div>';
  if(up)h+='<div class="g hot"><span>Next test opens in</span><b id="glCd" data-t="'+esc(up.opens_at)+'">'+fmtLeft(Date.parse(up.opens_at)-Date.now())+'</b><span>'+esc(up.title)+'</span></div>';
@@ -1047,10 +1088,10 @@ function drawHome(){const u=user(),paid=!!(u&&u.paid),ts=(ME&&ME.tests)||[],at=(
   act=(t,lbl)=>st(t)==='submitted'?'<button class="btn" data-act="result" data-id="'+t.id+'">View result and rank</button>':st(t)==='in_progress'?'<button class="btn go" data-act="resume" data-id="'+t.id+'">Resume test</button>':live(t)?'<button class="btn go" data-act="start" data-id="'+t.id+'">'+(lbl||'Start this test')+'</button>':'',
   meta=t=>'<div class="meta">'+t.questions+' questions · '+t.duration_min+' min · '+t.total_marks+' marks</div>';
  if(!paid){
-  const fm=ts.find(t=>t.kind!=='chapter'&&t.free),fc=ts.find(t=>t.kind==='chapter'&&t.free),nc=ts.filter(t=>t.kind==='chapter').length;let c='';
+  const fm=ts.find(t=>t.kind!=='chapter'&&t.kind!=='pyq'&&t.free),fc=ts.find(t=>t.kind==='chapter'&&t.free),nc=ts.filter(t=>t.kind==='chapter').length;let c='';
   if(fm)c+='<div class="tc"><span class="tag">FREE · FULL MOCK</span><h4>'+esc(fm.title)+'</h4>'+meta(fm)+'<div class="meta">The complete exam experience: timer, solutions, rank and report card. No payment needed.</div>'+act(fm,'Try the free mock')+'</div>';
   if(fc)c+='<div class="tc"><span class="tag">FREE · CHAPTER TEST</span><h4>'+esc(fc.title)+'</h4>'+meta(fc)+'<div class="meta">Practise one chapter at a time, with a subtopic-wise score.</div>'+act(fc,'Try the free chapter test')+'</div>';
-  else if(nc)c+='<div class="tc"><span class="tag inc">INCLUDED IN ₹'+CFG.price+'</span><h4>Chapter tests</h4><div class="meta">'+nc+' chapter tests with a subtopic-wise score. Timed at 72 seconds per question.</div><button class="btn" data-tab="chap">Browse chapter tests</button></div>';
+  else if(nc)c+='<div class="tc"><span class="tag inc">INCLUDED IN ₹'+CFG.price+'</span><h4>Chapter tests</h4><div class="meta">'+nc+' chapter tests with a subtopic-wise score. Timed like the real exam.</div><button class="btn" data-tab="chap">Browse chapter tests</button></div>';
   c+='<div class="tc ai"><span class="tag ai">AI TUTOR</span><h4>Ask why, not just what</h4><div class="mini" id="mini" aria-label="Example conversation with the AI tutor"></div><div class="meta">Example conversation. Tap ✨ AI tutor on any question in your result. Part of the ₹'+CFG.price+' pass.</div></div>';
   $('tryBand').innerHTML='<h2 class="tryh">Try it free first</h2><div class="try">'+c+'</div>';miniGo();return}
  const nm=((u.name||'').split(' ')[0])||'there',cur=ts.find(t=>st(t)==='in_progress'),nxt=ts.find(t=>live(t)&&!st(t)),done=ts.filter(t=>st(t)==='submitted').length,tot=ts.filter(live).length+ts.filter(t=>!live(t)&&st(t)==='submitted').length||1;
@@ -1130,7 +1171,13 @@ async function buy(){const u=user();if(!u)return openLogin(buy);if(u.paid)return
 
 /* starting a test */
 function startTest(id){const u=user();if(!u)return openLogin(()=>startTest(id));CUR=ME.tests.find(t=>t.id===id);if(!u.paid&&!(CUR&&CUR.free))return buy();if(CUR)showIns()}
-function showIns(){const u=user();$('insWho').textContent='Candidate: '+u.name+'.';$('insMin').textContent=CUR.duration_min+' min';$('insQ').textContent=CUR.questions;$('insMax').textContent=CUR.total_marks;$('insPos').textContent='+'+CUR.positive;$('insNeg').textContent='−'+CUR.negative;$('insOk').checked=false;$('insGo').disabled=true;$('insOv').hidden=false}
+function showIns(){const u=user();$('insWho').textContent='Candidate: '+u.name+'.';$('insMin').textContent=CUR.duration_min+' min';$('insQ').textContent=CUR.questions;$('insMax').textContent=CUR.total_marks;$('insPos').textContent='+'+CUR.positive;$('insNeg').textContent='−'+(pat()?'1/3':CUR.negative);
+ const xi=$('xIns');if(!xi.dataset.o)xi.dataset.o=xi.innerHTML;xi.innerHTML=xi.dataset.o;$('insUnL').textContent=pat()?'Left unmarked':'Unattempted';$('insUn').textContent=pat()?'−1/3 (mark E to skip)':'0';
+ let ip=$('insPat');if(!ip){ip=document.createElement('li');ip.id='insPat';xi.parentNode.insertBefore(ip,xi.nextSibling)}
+ if(pat()){const P=pat(),ps=P.parts.map(x=>x.name+' ('+(x.to-x.from+1)+')'+(x.qualify_pct?' is qualifying only, you need '+x.qualify_pct+'%':'')).join(', ');
+  xi.innerHTML='Every question has options <b>A to D</b> (only one is correct) and a fifth option <b>E: I do not want to answer</b>.';
+  ip.hidden=false;ip.innerHTML='<b>BPSC TRE pattern.</b> A wrong answer costs <b>1/3 mark</b> and so does a question left <b>unmarked</b>. Mark <b>E</b> to skip without losing marks. Parts: '+esc(ps)+'. Your merit score is the total of the parts that count for merit.'}else ip.hidden=true;
+ $('insOk').checked=false;$('insGo').disabled=true;$('insOv').hidden=false}
 $('insOk').onchange=()=>$('insGo').disabled=!$('insOk').checked;
 $('insX').onclick=()=>$('insOv').hidden=true;
 $('insGo').onclick=()=>{if($('insOk').checked&&CUR)launch(CUR.id)};
@@ -1256,7 +1303,7 @@ function drawProgress(){const sec=$('progSec');if(!HIST||!HIST.length){sec.hidde
  const T=HIST,pct=t=>Math.max(0,Math.round(100*t.score/t.max)),n=T.length,W=640,H=190,l=36,r=18,tp=20,b=34;
  const x=i=>n===1?(l+(W-l-r)/2):l+i*(W-l-r)/(n-1),y=v=>tp+(100-v)*(H-tp-b)/100;
  const grid=[0,50,100].map(v=>'<line class="gl" x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="gt" x="'+(l-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>').join('');
- const dots=T.map((t,i)=>'<circle class="gd" cx="'+x(i)+'" cy="'+y(pct(t))+'" r="5"><title>'+esc(t.title)+': '+t.score+' / '+t.max+'</title></circle><text class="gv" x="'+x(i)+'" y="'+(y(pct(t))-10)+'" text-anchor="middle">'+pct(t)+'</text><text class="gt" x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle">'+esc(shortT(t.title))+'</text>').join('');
+ const dots=T.map((t,i)=>'<circle class="gd" cx="'+x(i)+'" cy="'+y(pct(t))+'" r="5"><title>'+esc(t.title)+': '+num(t.score)+' / '+t.max+'</title></circle><text class="gv" x="'+x(i)+'" y="'+(y(pct(t))-10)+'" text-anchor="middle">'+pct(t)+'</text><text class="gt" x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle">'+esc(shortT(t.title))+'</text>').join('');
  const best=T.reduce((a,t)=>pct(t)>pct(a)?t:a,T[0]),last=T[n-1],prev=n>1?T[n-2]:null,d=prev?last.score-prev.score:0;
  const line=n>1?'<polyline class="gp" points="'+T.map((t,i)=>x(i)+','+y(pct(t))).join(' ')+'"/>':'';
  const sums=[...new Set(T.flatMap(t=>Object.keys(t.subjects)))];
@@ -1265,7 +1312,7 @@ function drawProgress(){const sec=$('progSec');if(!HIST||!HIST.length){sec.hidde
  const wk={};let tw=0;sums.forEach(s=>{wk[s]=T.reduce((a,t)=>{const o=t.subjects[s];return o?a+o.w+(o.n-o.c-o.w):a},0);tw+=wk[s]});
  if(weakSub!=='all'&&!wk[weakSub])weakSub='all';
  const chips='<button class="chip'+(weakSub==='all'?' on':'')+'" data-wsub="all">All subjects ('+tw+')</button>'+sums.filter(s=>wk[s]).sort((a,c)=>wk[c]-wk[a]).map(s=>'<button class="chip'+(weakSub===s?' on':'')+'" data-wsub="'+esc(s)+'">'+esc(s)+' ('+wk[s]+')</button>').join('');
- sec.innerHTML='<h2 class="t">Your progress</h2><p class="sub">'+n+' mock'+(n>1?'s':'')+' done. Best: <b>'+esc(shortT(best.title))+'</b> ('+best.score+' / '+best.max+')'+(prev?'. Latest vs previous: <b class="'+(d>=0?'pos':'neg')+'">'+(d>=0?'+':'−')+Math.abs(d)+' marks</b>':'')+'.</p>'+
+ sec.innerHTML='<h2 class="t">Your progress</h2><p class="sub">'+n+' mock'+(n>1?'s':'')+' done. Best: <b>'+esc(shortT(best.title))+'</b> ('+num(best.score)+' / '+best.max+')'+(prev?'. Latest vs previous: <b class="'+(d>=0?'pos':'neg')+'">'+(d>=0?'+':'−')+Math.abs(d)+' marks</b>':'')+'.</p>'+
   '<div class="two"><div class="card"><h3>Score in every mock</h3><svg class="pgchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Score percentage per mock">'+grid+line+dots+'</svg>'+(n===1?'<p class="mut">Take one more mock to see your trend line.</p>':'')+'</div>'+
   '<div class="card"><h3>Practice my weak questions</h3>'+(tw?'<p>'+tw+' questions you got wrong or skipped, across '+n+' mock'+(n>1?'s':'')+'. Pick a subject, or practise them all. A session has up to 30 questions, wrong ones first.</p><div class="flt">'+chips+'</div><div class="acts"><button class="btn go" id="weakGo" type="button">Start weak-question practice</button></div>':'<p>No weak questions so far. Every question you attempted was correct.</p>')+'</div></div>'+
   '<div class="card"><h3>Subjects across mocks</h3><div class="hm"><table><tr><th>Subject</th>'+T.map(t=>'<th class="c">'+esc(shortT(t.title))+'</th>').join('')+'<th class="c">Change</th></tr>'+sums.map(s=>'<tr><td>'+esc(s)+'</td>'+T.map(t=>cell(t.subjects[s])).join('')+trend(s)+'</tr>').join('')+'</table></div><p class="mut">Each cell is the share of that subject\'s marks you scored. Change compares your last two mocks.</p></div>';

@@ -247,7 +247,85 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
   await p3.click('#fGo'); await p3.waitForFunction(() => /2 of 2 tests added/.test(document.getElementById('m3').textContent));
   const t4 = M.DB.tests.find(t => t.id === 'mock-4'), t5 = M.DB.tests.find(t => t.id === 'mock-5');
   ok('both tests saved with opening times 7 days apart and a 14-day window', t4 && t5 && Math.round((Date.parse(t5.opens_at) - Date.parse(t4.opens_at)) / 864e5) === 7 && Math.round((Date.parse(t4.closes_at) - Date.parse(t4.opens_at)) / 864e5) === 14 && t4.published && t4.question_count === 3 && t5.question_count === 6);
+  // previous year papers through the same batch form
+  fs.writeFileSync('/tmp/claude-0/shots/pyq-bpsc-2023.json', JSON.stringify(seed.slice(0, 4))); fs.writeFileSync('/tmp/claude-0/shots/pyq-bpsc-2024.json', JSON.stringify(seed.slice(0, 7)));
+  await p3.click('#nav [data-t=add]'); await p3.waitForSelector('#fFiles'); await p3.selectOption('#fKind', 'pyq');
+  await p3.setInputFiles('#fFiles', ['/tmp/claude-0/shots/pyq-bpsc-2023.json', '/tmp/claude-0/shots/pyq-bpsc-2024.json']); await p3.waitForTimeout(250);
+  await p3.fill('#fOpen', '2020-01-01T09:00');
+  const pt0 = await p3.locator('#fT').innerText();
+  ok('pyq batch: ids start with pyq- and minutes follow the question count', /pyq-bpsc-2023/.test(pt0) && /pyq-bpsc-2024/.test(pt0) && /4 · 4/.test(pt0) && /7 · 7/.test(pt0), pt0);
+  await p3.locator('.ft').first().fill('BPSC PGT Computer Science 2023');
+  await p3.click('#fGo'); await p3.waitForFunction(() => /2 of 2 tests added/.test(document.getElementById('m3').textContent));
+  const q1 = M.DB.tests.find(t => t.id === 'pyq-bpsc-2023'), q2 = M.DB.tests.find(t => t.id === 'pyq-bpsc-2024');
+  ok('pyq batch: both saved, same opening time, own title, duration = questions', q1 && q2 && q1.opens_at === q2.opens_at && q1.title === 'BPSC PGT Computer Science 2023' && q1.duration_min === 4 && q2.duration_min === 7 && q1.published);
   await p3.screenshot({ path: OUT + '/e2e-admin.png', fullPage: true });
   ok('no JavaScript errors in the page', errs.length === 0, errs.join(' | '));
+  // ---- BPSC TRE: option E, 1/3 penalty, submit warning, part-wise report ----
+  { const api = (a, b) => fetch(url + '/api/' + a, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + owner }, body: JSON.stringify(b) });
+    await api('admin?action=exam_save', { id: 'bpsc-tre-cs', title: 'BPSC TRE 4.0 Computer Science (PGT)', short: 'Computer Science', grp: 'bpsc-tre', level: '11-12', blurb: 'Bihar TRE 4.0 Computer Science, Class 11-12.', price: 149, mrp: 249, published: true });
+    const bq = Array.from({ length: 150 }, (_, i) => ({ n: i + 1, s: i < 30 ? 'Language' : i < 70 ? 'General Studies' : 'Computer Science', q: 'Question number ' + (i + 1), o: ['Right', 'Wrong 1', 'Wrong 2', 'Wrong 3'], a: 0, d: 'Medium', sol: 'Because.', key: '' }));
+    await api('admin?action=import', { test: { id: 'bpsc-tre-cs-mock-1', title: 'BPSC TRE Mock 1', exam: 'bpsc-tre-cs', rules: 'bpsc-tre', published: true }, questions: bq });
+    M.addUser('bp@x.com', { name: 'Bihar Student', mobile: '9876543210' }); await fetch(url + '/api/me', { headers: { Authorization: 'Bearer tok-bp@x.com' } }); await api('admin?action=grant', { email: 'bp@x.com', exam: 'bpsc-tre-cs' });
+    const bc = await br.newContext({ viewport: { width: 1360, height: 900 } }), bp = await bc.newPage(), bErr = []; bp.on('pageerror', e => bErr.push(e.message));
+    await bp.route('**/@supabase/supabase-js**', r => r.fulfill({ contentType: 'text/javascript', body: SUPA })); await bp.exposeFunction('registerUser', (e, m) => { M.addUser(e, m); });
+    await bp.addInitScript(() => { localStorage.setItem('stub', JSON.stringify({ access_token: 'tok-bp@x.com', user: { email: 'bp@x.com' } })); });
+    await bp.goto(url + '/e/bpsc-tre-cs'); await bp.waitForSelector('#tgrid .tc'); await bp.waitForTimeout(600);
+    ok('bpsc: test card shows 150 questions, 150 minutes, 150 marks', /150 questions · 150 min · 150 marks/.test(await bp.locator('#tgrid .tc').first().innerText()));
+    await bp.click('[data-act="start"]');
+    ok('bpsc: instructions explain E, 1/3 and the language part', /1\/3/.test(await bp.locator('#insNeg').innerText()) && /option E/i.test(await bp.locator('#insOv').innerText()) && /Language \(30\)/.test(await bp.locator('#insPat').innerText()) && /30%/.test(await bp.locator('#insPat').innerText()));
+    await bp.screenshot({ path: OUT + '/e2e-bpsc-instructions.png' });
+    await bp.check('#insOk'); await bp.click('#insGo'); await bp.waitForSelector('#exam:not([hidden])');
+    ok('bpsc: question shows A to D and a fifth option E to skip', (await bp.locator('#qb .op').count()) === 5 && /I do not want to answer/.test(await bp.locator('#qb .eop').innerText()) && /1\/3/.test(await bp.locator('#qRule').innerText()));
+    await bp.click('#qb .eop'); await bp.click('#bs');                  // Q1: E
+    await bp.click('#qb .op >> nth=0'); await bp.click('#bs');          // Q2: right
+    await bp.click('#qb .op >> nth=1'); await bp.click('#bs');          // Q3: wrong
+    await bp.keyboard.press('e'); await bp.waitForTimeout(100);        // Q4: E by keyboard
+    ok('bpsc: pressing E on the keyboard selects option E', await bp.locator('#qb .eop.on').count() === 1);
+    await bp.screenshot({ path: OUT + '/e2e-bpsc-exam.png' });
+    await bp.click('#sub');
+    ok('bpsc: submit shows a warning about unmarked questions', await bp.locator('#subWarn').isVisible() && /146 questions not marked/.test(await bp.locator('#subWarn').innerText()) && /1\/3|0\.33/.test(await bp.locator('#subWarn').innerText()));
+    await bp.screenshot({ path: OUT + '/e2e-bpsc-submit.png' });
+    await bp.click('#subE'); ok('bpsc: "Mark all unmarked as E" clears the warning', await bp.locator('#subWarn').isHidden());
+    await bp.click('#subYes'); await bp.waitForSelector('#result:not([hidden])');
+    ok('bpsc: score is 1 right - 1 wrong x 1/3 = 0.67 out of 150', (await bp.locator('#rScore').innerText()) === '0.67' && (await bp.locator('#rMax').innerText()) === '150');
+    const card = await bp.locator('#bpCard').innerText();
+    ok('bpsc: part report shows parts, E counts, merit and language not qualified', /Language/.test(card) && /General Studies/.test(card) && /Computer Science/.test(card) && /Merit score/.test(card) && /Not qualified/.test(card) && /General/.test(card));
+    ok('bpsc: the +3/-1 target and loss cards are hidden for this exam', await bp.locator('#tgtCard').isHidden() && await bp.locator('#lossCard').isHidden());
+    ok('bpsc: review marks the E question as skipped', /Marked E \(skipped\)/.test(await bp.locator('#rv').innerText()));
+    await bp.screenshot({ path: OUT + '/e2e-bpsc-result.png' }); await bp.locator('#bpCard').scrollIntoViewIfNeeded(); await bp.locator('#bpCard').screenshot({ path: OUT + '/e2e-bpsc-report.png' });
+    ok('no JavaScript errors in the BPSC flow', bErr.length === 0, bErr.join(' | '));
+    // ---- BPSC page: no SSC wording, previous year papers in their own tab ----
+    await api('admin?action=import', { test: { id: 'pyq-bpsc-2023', title: 'BPSC PGT Computer Science 2023', exam: 'bpsc-tre-cs', rules: 'bpsc-tre', duration_min: 40, published: true }, questions: bq.slice(0, 40).map(q => Object.assign({}, q, { s: 'Data Structures' })) });
+    const pq = await (await br.newContext({ viewport: { width: 1360, height: 900 } })).newPage(); await pq.goto(url + '/e/bpsc-tre-cs'); await pq.waitForSelector('#tgrid .tc'); await pq.waitForTimeout(600);
+    const pt = await pq.evaluate(() => { const c = document.body.cloneNode(true); ['#series', 'script', 'style', '[hidden]'].forEach(q => c.querySelectorAll(q).forEach(e => e.remove())); return c.textContent; });
+    ok('bpsc page: no SSC marking or syllabus wording', !/\+3 \/ −1|300 marks|IMD|Engineering Mathematics|Compiler Design|100 questions/.test(pt), (pt.match(/\+3 \/ −1|300 marks|IMD|Engineering Mathematics|Compiler Design|100 questions/) || [''])[0]);
+    ok('bpsc page: shows 150 min, 150 marks and the 1/3 rule', /150 min/.test(pt) && /−1\/3/.test(pt));
+    ok('pyq: papers are not listed under full mocks', (await pq.locator('#tgrid .tc').count()) === 1 && !/2023/.test(await pq.locator('#tgrid').innerText()));
+    await pq.locator('#tabPyq').click();
+    ok('pyq: own tab lists the paper', await pq.locator('#pyqGrid .tc').count() === 1 && /2023/.test(await pq.locator('#pyqGrid').innerText()));
+    await pq.locator('#tests').screenshot({ path: OUT + '/e2e-bpsc-pyq-tab.png' });
+    await pq.locator('.lhero').screenshot({ path: OUT + '/e2e-bpsc-hero.png' });
+    // ---- BPSC hub: one card on the main page, then class and subject ----
+    await api('admin?action=exam_save', { id: 'bpsc-9-math', title: 'BPSC TRE 4.0 Mathematics (TGT, Class 9-10)', short: 'Mathematics', grp: 'bpsc-tre', level: '9-10', price: 199, mrp: 299, published: true });
+    const hb = await (await br.newContext({ viewport: { width: 1360, height: 900 } })).newPage(), hErr = []; hb.on('pageerror', e => hErr.push(e.message));
+    await hb.goto(url + '/'); await hb.waitForSelector('#track .xc'); await hb.waitForTimeout(500);
+    const cards = await hb.locator('#track .xc:not([aria-hidden])').allInnerTexts();
+    ok('hub: main page shows ONE BPSC card, not one per subject', cards.filter(t => /BPSC TRE/.test(t)).length === 1 && !cards.some(t => /^Mathematics/.test(t.trim())), cards.join(' | '));
+    ok('hub: the BPSC card says from the lowest price', /from ₹149/.test(cards.find(t => /BPSC/.test(t))));
+    await hb.locator('#track .xc', { hasText: 'BPSC TRE' }).first().click({ force: true }); await hb.waitForURL(/\/bpsc$/); await hb.waitForSelector('.sc');
+    const ht = await hb.locator('main').innerText();
+    ok('hub: Class 9-10 and Class 11-12 sections list their subjects', /Class 9–10/.test(ht) && /Class 11–12/.test(ht) && /Mathematics/.test(ht) && /Computer Science/.test(ht));
+    await hb.screenshot({ path: OUT + '/e2e-bpsc-hub.png' });
+    await hb.locator('.sc', { hasText: 'Mathematics' }).click(); await hb.waitForURL(/\/e\/bpsc-9-math$/); await hb.waitForTimeout(800);
+    ok('hub: subject page links back to all BPSC subjects', (await hb.locator('.lhero .crumb').getAttribute('href')) === '/bpsc' && /BPSC TRE 4.0/.test(await hb.locator('#xFw').innerText()));
+    ok('hub: no JavaScript errors', hErr.length === 0, hErr.join(' | '));
+    // logged-in student who bought Computer Science sees it marked on the hub
+    const hc = await br.newContext({ viewport: { width: 390, height: 800 } }); await hc.addInitScript(() => localStorage.setItem('stub', JSON.stringify({ access_token: 'tok-bp@x.com', user: { email: 'bp@x.com' } })));
+    const hp = await hc.newPage(); await hp.route('**/@supabase/supabase-js**', r => r.fulfill({ contentType: 'text/javascript', body: SUPA })); await hp.goto(url + '/bpsc'); await hp.waitForSelector('.sc'); await hp.waitForTimeout(800);
+    const hOwn = await hp.locator('.sc.own').allInnerTexts();
+    ok('hub: purchased subject is marked and the other is not', hOwn.length === 1 && /Computer Science/.test(hOwn[0]) && /Purchased/.test(hOwn[0]) && /Open your tests/.test(hOwn[0]), hOwn.join('|'));
+    ok('hub: nav shows the student and the page has no sideways scroll', /My tests/.test(await hp.locator('#me').innerText()) && !(await hp.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)));
+    await hp.screenshot({ path: OUT + '/e2e-bpsc-hub-own.png' });
+  }
   await br.close(); console.log(bad ? '\n' + bad + ' FAILED' : '\nALL BROWSER CHECKS PASSED'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(1); });

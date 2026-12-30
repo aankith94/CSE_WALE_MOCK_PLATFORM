@@ -23,10 +23,10 @@ function defaults(table, r) {
   if (table === 'questions') r.id = r.id || ++seq.questions;
   if (table === 'coupons') { r.created_at = now; r.active = r.active ?? true; r.percent = r.percent ?? null; r.flat_paise = r.flat_paise ?? null; r.max_uses = r.max_uses ?? null; }
   if (table === 'question_reports') { r.id = ++seq.reports; r.status = r.status || 'new'; r.comment = r.comment || ''; r.admin_note = r.admin_note || ''; r.created_at = r.updated_at = now; }
-  if (table === 'exams') { r.created_at = r.created_at || now; r.published = r.published ?? false; r.sort = r.sort ?? 0; r.short = r.short ?? ''; r.blurb = r.blurb ?? ''; r.soon = r.soon ?? false; r.image_url = r.image_url ?? ''; }
+  if (table === 'exams') { r.created_at = r.created_at || now; r.published = r.published ?? false; r.sort = r.sort ?? 0; r.short = r.short ?? ''; r.blurb = r.blurb ?? ''; r.soon = r.soon ?? false; r.image_url = r.image_url ?? ''; r.grp = r.grp ?? ''; r.level = r.level ?? ''; }
   if (table === 'purchases') { r.exam = r.exam || 'ssc-je'; r.id = r.id || ++seq.purchases; r.status = r.status || 'created'; r.created_at = now; r.paid_at = r.paid_at || null; r.razorpay_payment_id = r.razorpay_payment_id || null; }
-  if (table === 'attempts') { r.id = r.id || crypto.randomUUID(); r.started_at = r.started_at || now; r.submitted_at = r.submitted_at || null; r.late = r.late || false; r.state = r.state || null; r.score = r.score ?? null; r.time_spent = r.time_spent ?? null; }
-  if (table === 'tests') { r.exam = r.exam || 'ssc-je'; r.positive = r.positive ?? 3; r.negative = r.negative ?? 1; r.created_at = r.created_at || now; r.sort = r.sort ?? 0; r.opens_at = r.opens_at ?? null; r.closes_at = r.closes_at ?? null; r.subtitle = r.subtitle ?? ''; }
+  if (table === 'attempts') { r.skipped = r.skipped ?? 0; r.id = r.id || crypto.randomUUID(); r.started_at = r.started_at || now; r.submitted_at = r.submitted_at || null; r.late = r.late || false; r.state = r.state || null; r.score = r.score ?? null; r.time_spent = r.time_spent ?? null; }
+  if (table === 'tests') { r.pattern = r.pattern ?? null; r.exam = r.exam || 'ssc-je'; r.positive = r.positive ?? 3; r.negative = r.negative ?? 1; r.created_at = r.created_at || now; r.sort = r.sort ?? 0; r.opens_at = r.opens_at ?? null; r.closes_at = r.closes_at ?? null; r.subtitle = r.subtitle ?? ''; }
   return r;
 }
 const UNIQUE = { profiles: ['id'], tests: ['id'], purchases: ['razorpay_order_id'], exams: ['id'], coupons: ['code'], question_reports: ['user_id', 'test_id', 'n'], attempts: ['user_id', 'test_id'], questions: ['test_id', 'n'] };

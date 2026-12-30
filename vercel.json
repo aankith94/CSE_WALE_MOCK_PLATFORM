@@ -1,1 +1,2 @@
-{ "functions": { "api/*.js": { "maxDuration": 30 } }, "rewrites": [ { "source": "/e/:slug", "destination": "/exam.html" } ] }
+{ "functions": { "api/*.js": { "maxDuration": 30 } }, "rewrites": [ { "source": "/e/:slug", "destination": "/exam.html" },
+    { "source": "/bpsc", "destination": "/bpsc.html" } ] }

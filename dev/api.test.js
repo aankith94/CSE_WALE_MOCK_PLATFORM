@@ -244,8 +244,70 @@ function mkState(pickAns, shuffle) {
   ok('exams: grant free BHEL pass', (await call('admin?action=grant', owner, { email: 'code3@x.com', exam: 'bhel' })).body.exam === 'BHEL' && (await call('me', sCd3)).body.user.paid_exams.length === 2);
   ok('exams: payments show the exam', (await call('admin?action=payments', owner)).body.paid.some(x => x.exam === 'bhel'));
   ok('exams: history only lists the asked exam', (await call('test?action=history&exam=bhel', sCd3)).status === 200);
+  {
+  // ---- BPSC TRE pattern: option E, 1/3 off for wrong or unmarked, parts, language qualifying ----
+  await call('admin?action=exam_save', owner, { id: 'bpsc-tre-cs', title: 'BPSC TRE 4.0 Computer Science', short: 'BPSC TRE', price: 149, mrp: 249, published: true });
+  const bq = Array.from({ length: 150 }, (_, i) => ({ n: i + 1, s: i < 30 ? 'Language' : i < 70 ? 'General Studies' : 'Computer Science', q: 'Q' + (i + 1), o: ['a', 'b', 'c', 'd'], a: 0, d: 'Medium', sol: 's', key: '' }));
+  ok('bpsc: unknown marking rules are refused', (await call('admin?action=import', owner, { test: { id: 'bpsc-bad', title: 'x', exam: 'bpsc-tre-cs', rules: 'nope' }, questions: bq })).status === 400);
+  ok('bpsc: question numbers must run 1..N', (await call('admin?action=import', owner, { test: { id: 'bpsc-bad', title: 'x', exam: 'bpsc-tre-cs', rules: 'bpsc-tre' }, questions: bq.map(q => Object.assign({}, q, { n: q.n + 1 })) })).status === 400);
+  const bi = await call('admin?action=import', owner, { test: { id: 'bpsc-tre-cs-mock-1', title: 'BPSC TRE Mock 1', exam: 'bpsc-tre-cs', rules: 'bpsc-tre', published: true }, questions: bq });
+  ok('bpsc: admin imports a 150-question test with the BPSC rules', bi.status === 200 && bi.body.questions === 150, JSON.stringify(bi.body));
+  const bt = (await call('me')).body.tests.find(t => t.id === 'bpsc-tre-cs-mock-1');
+  ok('bpsc: test is 150 marks, 150 minutes, carries parts and the 1/3 rule', bt && bt.total_marks === 150 && bt.duration_min === 150 && bt.pattern.neg.join() === '1,3' && bt.pattern.parts.length === 3 && bt.pattern.parts[0].qualify_pct === 30, JSON.stringify(bt));
+  const sBp = M.addUser('bpsc1@x.com', { name: 'Bpsc One' }); await call('me', sBp);
+  ok('bpsc: unpaid student is blocked', (await call('test?action=start', sBp, { test_id: 'bpsc-tre-cs-mock-1' })).status === 402);
+  const oBp = await call('pay?action=order', sBp, { exam: 'bpsc-tre-cs' });
+  ok('bpsc: order uses the BPSC price', oBp.body.amount === 14900, JSON.stringify(oBp.body));
+  await call('pay?action=verify', sBp, { razorpay_order_id: oBp.body.order_id, razorpay_payment_id: 'pay_bp1', razorpay_signature: sign(oBp.body.order_id, 'pay_bp1') });
+  const stB = await call('test?action=start', sBp, { test_id: 'bpsc-tre-cs-mock-1' });
+  ok('bpsc: paid student starts the test', stB.status === 200 && stB.body.questions.length === 150);
+  // 110 right (30 language + 40 GS + 40 CS), 25 wrong, 10 marked E, 5 left blank  =>  110 - 30/3 = 100
+  const ord = [0, 1, 2, 3], bS = { v: 1, cur: 0, spent: 5, cfg: { order: 'mix', min: 150, name: 'x' }, q: bq.map(q => [q.n, ord]),
+    S: bq.map((q, i) => ({ ans: i < 110 ? 0 : i < 135 ? 1 : i < 145 ? 4 : null, mark: false, bm: false, vis: true, t: 1, tag: '' })) };
+  const svB = await call('test?action=save', sBp, { test_id: 'bpsc-tre-cs-mock-1', state: bS });
+  ok('bpsc: saving a state with option E is accepted', svB.status === 200, JSON.stringify(svB.body));
+  const rs = await call('test?action=submit', sBp, { test_id: 'bpsc-tre-cs-mock-1', state: bS });
+  ok('bpsc: 110 right, 25 wrong, 10 E, 5 blank scores exactly 100', rs.status === 200 && rs.body.score === 100 && rs.body.correct === 110 && rs.body.wrong === 25 && rs.body.skipped === 10 && rs.body.unattempted === 5 && rs.body.max === 150, JSON.stringify(rs.body).slice(0, 300));
+  const rp = rs.body.report;
+  ok('bpsc: part report adds up (language qualified, merit = GS + CS)', rp && rp.parts.length === 3 && rp.parts[0].qualified === true && rp.parts[0].marks === 30 && rp.merit.max === 120 && rp.merit.marks === 70 && rp.lang_ok, JSON.stringify(rp));
+  ok('bpsc: marks lost are split into wrong and unmarked', rp.lost.wrong === 8.3333 && rp.lost.blank === 1.6667, JSON.stringify(rp.lost));
+  ok('bpsc: cutoffs are compared with the merit marks (General needs 48)', rp.cutoffs[0].need === 48 && rp.cutoffs[0].met === true && rp.cutoffs.length === 4);
+  ok('bpsc: reloading the result gives the same report', JSON.stringify((await call('test?action=result&test=bpsc-tre-cs-mock-1', sBp)).body.report) === JSON.stringify(rp));
+  // failing the language part, and a fractional score
+  const sBp2 = M.addUser('bpsc2@x.com', { name: 'Bpsc Two' }); await call('me', sBp2); await call('admin?action=grant', owner, { email: 'bpsc2@x.com', exam: 'bpsc-tre-cs' });
+  await call('test?action=start', sBp2, { test_id: 'bpsc-tre-cs-mock-1' });
+  const bS2 = Object.assign({}, bS, { S: bq.map((q, i) => ({ ans: i < 5 ? 0 : i < 6 ? 1 : i >= 30 && i < 120 ? 0 : null, mark: false, bm: false, vis: true, t: 1, tag: '' })) });
+  const rs2 = (await call('test?action=submit', sBp2, { test_id: 'bpsc-tre-cs-mock-1', state: bS2 })).body;
+  ok('bpsc: fractional score is stored (95 right, 1 wrong, 54 blank = 95 - 55/3)', rs2.score === 76.6667 && rs2.report.parts[0].qualified === false && rs2.report.lang_ok === false, JSON.stringify(rs2.score) + ' ' + JSON.stringify(rs2.report.parts[0]));
+  ok('bpsc: the better score ranks first', rs.body.rank === 1 && (await call('test?action=result&test=bpsc-tre-cs-mock-1', sBp2)).body.rank === 2);
+  const hist = (await call('test?action=history&exam=bpsc-tre-cs', sBp)).body.tests;
+  ok('bpsc: history works with fractions and E counts as skipped', hist.length === 1 && hist[0].score === 100 && hist[0].unattempted === 15, JSON.stringify(hist[0]).slice(0, 200));
+  ok('bpsc: a normal SSC JE test still scores +3 / -1', (await call('admin?action=test_detail&test=mock-1', owner)).body.test.pattern === null);
+  // an 80-question subject-only test
+  await call('admin?action=import', owner, { test: { id: 'bpsc-tre-cs-mock-2', title: 'BPSC TRE Mock 2', exam: 'bpsc-tre-cs', rules: 'bpsc-tre', published: true }, questions: bq.slice(0, 80) });
+  ok('bpsc: an 80-question test gets one Computer Science part', (await call('me')).body.tests.find(t => t.id === 'bpsc-tre-cs-mock-2').pattern.parts.map(p => p.name + p.to).join() === 'Computer Science80');
+  }
   const cfg = (await call('config')).body;
   ok('config reports no missing settings in the test setup', Array.isArray(cfg.missing) && cfg.missing.length === 0 && cfg.price === 99);
+  // ---- BPSC TRE with many subjects (grouped, one pass per subject) ----
+  {
+    const bq = Array.from({ length: 150 }, (_, i) => ({ n: i + 1, s: i < 30 ? 'Language' : i < 70 ? 'General Studies' : 'Mathematics', q: 'Q' + (i + 1), o: ['a', 'b', 'c', 'd'], a: 0, d: 'Medium', sol: 's', key: '' }));
+    const sv = (o) => call('admin?action=exam_save', owner, Object.assign({ price: 149, mrp: 249, published: true }, o));
+    ok('subjects: a group needs a class level', (await sv({ id: 'bpsc-9-math', title: 'BPSC Maths 9-10', short: 'Mathematics', grp: 'bpsc-tre' })).status === 400);
+    ok('subjects: unknown group is refused', (await sv({ id: 'bpsc-9-math', title: 'x', short: 'x', grp: 'nope', level: '9-10' })).status === 400);
+    ok('subjects: create Class 9-10 Maths and Class 11-12 Physics', (await sv({ id: 'bpsc-9-math', title: 'BPSC TRE 4.0 Mathematics (TGT, Class 9-10)', short: 'Mathematics', grp: 'bpsc-tre', level: '9-10', price: 149 })).body.ok && (await sv({ id: 'bpsc-12-phy', title: 'BPSC TRE 4.0 Physics (PGT, Class 11-12)', short: 'Physics', grp: 'bpsc-tre', level: '11-12', price: 199, mrp: 299 })).body.ok);
+    await sv({ id: 'bpsc-tre-cs', title: 'BPSC TRE 4.0 Computer Science (PGT, Class 11-12)', short: 'Computer Science', grp: 'bpsc-tre', level: '11-12' });
+    const gm = (await call('me', s2)).body.exams;
+    ok('subjects: me exposes group and level', gm.find(e => e.id === 'bpsc-12-phy').grp === 'bpsc-tre' && gm.find(e => e.id === 'bpsc-12-phy').level === '11-12' && gm.find(e => e.id === 'ssc-je').grp === '');
+    const bx = await call('admin?action=import', owner, { test: { id: 'bpsc-9-math-mock-1', title: 'Maths Mock 1', exam: 'bpsc-9-math', rules: 'bpsc-tre', published: true }, questions: bq });
+    ok('subjects: a subject takes a 150-question BPSC mock', bx.status === 200 && bx.body.questions === 150, JSON.stringify(bx.body));
+    const sM = M.addUser('maths@x.com', { name: 'Maths Kid', mobile: '9876543210' }); await call('me', sM);
+    ok('subjects: unpaid student is blocked', (await call('test?action=start', sM, { test_id: 'bpsc-9-math-mock-1' })).status === 402);
+    ok('subjects: Maths order uses the Maths price', (await call('pay?action=order', sM, { exam: 'bpsc-9-math' })).body.amount === 14900);
+    ok('subjects: Physics order uses its own price', (await call('pay?action=order', sM, { exam: 'bpsc-12-phy' })).body.amount === 19900);
+    await call('admin?action=grant', owner, { email: 'maths@x.com', exam: 'bpsc-9-math' });
+    ok('subjects: the Maths pass opens Maths only', (await call('test?action=start', sM, { test_id: 'bpsc-9-math-mock-1' })).status === 200 && (await call('test?action=start', sM, { test_id: 'bpsc-tre-cs-mock-1' })).status === 402);
+  }
   console.log('\n' + pass + ' checks passed' + (process.exitCode ? ', SOME FAILED' : ''));
   process.exit(process.exitCode || 0);
 })().catch(e => { console.error('CRASH', e); process.exit(1); });

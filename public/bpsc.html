@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="BPSC TRE 4.0 mock test series by CSE WALE. Pick your class and subject. Full 150-question OMR-style mocks with the real marking.">
+<title>BPSC TRE 4.0 Test Series · CSE WALE</title>
+<link rel="icon" href="/logo.jpg">
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#14202e;--mut:#5b6b7d;--line:#d6dee8;--amber:#f5b400;--amberink:#7a5600;--black:#0d0f13;--ok:#1d8a46;--okbg:#e3f5e9}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--panel:#171f29;--ink:#e8eef5;--mut:#9fb0c2;--line:#2a3745;--amberink:#f5b400;--ok:#4fcf7d;--okbg:#14301f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif}
+a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.nav{background:var(--black);color:#fff;border-bottom:1px solid #222831}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:3.6rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:#fff}
+.brand img{width:2.5rem;height:2.5rem;border-radius:50%}
+.brand span{font:italic 900 1.3rem/1 "Segoe UI",Roboto,system-ui,sans-serif}.brand i{font-style:inherit;color:var(--amber)}
+.rt{display:flex;gap:1.2rem;align-items:center}.nav a.me{background:var(--amber);color:#111;font-weight:700;padding:.35rem .9rem;border-radius:.5rem}.nav a.me:hover{color:#111;background:#ffc82e}
+.sc.own{border-color:var(--ok)}.sc .tg{align-self:flex-start;font-size:.76rem;font-weight:700;color:#fff;background:var(--ok);padding:.1rem .55rem;border-radius:2rem}
+@media (max-width:560px){.nav a.back:not(.me){display:none}}.nav a.me{white-space:nowrap;max-width:12rem;overflow:hidden;text-overflow:ellipsis}
+.hint{margin:1.2rem 0 0;color:var(--mut);font-size:.92rem}.hint a{color:var(--amberink);font-weight:600}
+.nav a.back{color:#cfd8e2;text-decoration:none;font-size:.95rem}.nav a.back:hover{color:var(--amber)}
+.hero{background:var(--black);color:#fff;padding:2.2rem 0 2.6rem}
+.hero h1{margin:0 0 .5rem;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1}
+.hero p{margin:0;max-width:40rem;color:#cfd8e2}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.facts span{border:1px solid #3a4452;border-radius:2rem;padding:.25rem .8rem;font-size:.88rem;color:#e8eef5}
+h2{font-size:1.4rem;margin:2.2rem 0 .3rem}
+.lv p{margin:0 0 1rem;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.sc{display:flex;flex-direction:column;gap:.35rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem 1.2rem;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}
+.sc:hover,.sc:focus-visible{transform:translateY(-3px);border-color:var(--amber);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.sc b{font-size:1.2rem}.sc .m{font-size:.86rem;color:var(--mut)}
+.sc .p{display:flex;align-items:baseline;gap:.5rem;margin-top:auto;padding-top:.5rem}.sc .p s{color:var(--mut)}.sc .p strong{font-size:1.25rem}
+.sc .p em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--ok);background:var(--okbg);padding:.1rem .45rem;border-radius:.4rem}
+.sc .go{font-weight:700;font-size:.92rem;color:var(--amberink)}
+.sc.soon{opacity:.7;cursor:default}.sc.soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.note{margin:2.4rem 0 3rem;padding:1rem 1.2rem;border-left:4px solid var(--amber);background:var(--panel);border-radius:.4rem;font-size:.95rem}
+.empty{color:var(--mut);padding:1rem 0}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="/" aria-label="CSE WALE home"><img src="/logo.jpg" alt=""><span>CSE <i>WALE</i></span></a>
+ <span class="rt"><a class="back" href="/#series">All test series</a><a class="back me" id="me" href="/">Log in</a></span>
+</div></header>
+<section class="hero"><div class="wrap">
+ <h1>BPSC TRE 4.0 test series</h1>
+ <p>Pick your class, then your subject. Each subject has its own one-time pass, so you pay only for the paper you are writing.</p>
+ <div class="facts"><span>150 questions</span><span>150 minutes</span><span>OMR-style marking</span><span>Option E to skip</span><span>Part-wise report</span></div>
+</div></section>
+<main class="wrap">
+ <p class="hint" id="hint" hidden></p>
+ <div id="lv"></div>
+ <div class="note">Every mock follows the BPSC paper: Language 30 (qualifying), General Studies 40 and your subject 80, with a 1/3 mark cut for wrong and unmarked questions. Mark E when you want to skip safely, and see the same part-wise result you will get on the day.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LV=[['9-10','Class 9–10 (TGT)','Secondary school teacher posts'],['11-12','Class 11–12 (PGT)','Higher secondary teacher posts']];
+let PAID=new Set(),EXL=[];
+function sc(e){const own=PAID.has(e.id),off=Math.max(1,Math.round(100*(1-e.price/e.mrp))),n=[];
+ if(e.mocks)n.push(e.mocks+(e.mocks===1?' full mock':' full mocks'));if(e.pyqs)n.push(e.pyqs+(e.pyqs===1?' previous year paper':' previous year papers'));if(e.chapters)n.push(e.chapters+(e.chapters===1?' chapter test':' chapter tests'));
+ const inner=(own?'<span class="tg">Purchased ✓</span>':'')+'<b>'+esc(e.short)+'</b><span class="m">'+(e.soon?'Tests are being prepared':esc(n.join(' · ')||'Tests coming soon'))+'</span>'
+  +(e.soon?'<span class="go">Coming soon</span>':own?'<span class="go">Open your tests →</span>':'<div class="p"><s>₹'+e.mrp+'</s><strong>₹'+e.price+'</strong><em>'+off+'% off</em></div><span class="go">View tests →</span>');
+ return e.soon?'<div class="sc soon">'+inner+'</div>':'<a class="sc'+(own?' own':'')+'" href="/e/'+encodeURIComponent(e.id)+'">'+inner+'</a>'}
+function draw(){const ex=EXL.filter(e=>e.grp==='bpsc-tre');
+ document.getElementById('lv').innerHTML=ex.length?LV.map(([k,t,s])=>{const l=ex.filter(e=>e.level===k);
+  return l.length?'<section class="lv"><h2>'+t+'</h2><p>'+s+'</p><div class="grid">'+l.map(sc).join('')+'</div></section>':''}).join(''):'<p class="empty">The BPSC TRE subjects are being prepared. Please check back soon.</p>'}
+const ME=document.getElementById('me'),HINT=document.getElementById('hint');
+async function load(tok){try{const h={};if(tok)h.Authorization='Bearer '+tok;const d=await (await fetch('/api/me',{headers:h})).json();EXL=d.exams||[];
+  const u=tok&&d.user?d.user:null;PAID=new Set(u&&u.paid_exams||[]);
+  if(u){ME.textContent=(u.name||'My tests').split(' ')[0]+' · My tests';ME.href='/exam.html';
+   const n=EXL.filter(e=>e.grp==='bpsc-tre'&&PAID.has(e.id)).length;HINT.hidden=!n;HINT.textContent=n?'You have '+n+(n===1?' BPSC subject':' BPSC subjects')+'. They are marked Purchased.':''}
+  else{ME.textContent='Log in';ME.href='/';HINT.hidden=false;HINT.innerHTML='Already bought a subject? <a href="/">Log in</a> and it shows here as Purchased.'}
+  draw()}catch(e){document.getElementById('lv').innerHTML='<p class="empty">Could not load the subjects. Please refresh the page.</p>'}}
+(async function(){let tok='';
+ try{const cfg=await (await fetch('/api/config')).json();
+  if(window.supabase&&cfg.supabaseUrl&&cfg.supabaseAnonKey){const c=supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+   const {data}=await c.auth.getSession();tok=data.session?data.session.access_token:''}}catch(e){}
+ load(tok)})();
+</script>
+</body>
+</html>
