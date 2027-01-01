@@ -369,7 +369,7 @@ body{transition:background-color .3s ease,color .3s ease}
 #clc .clk{height:2.5rem;border:1px solid var(--line);border-radius:.45rem;background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer;padding:0}
 #clc .clk.n{background:#fff;color:#111;font-weight:600}#clc .clk.o{background:var(--sel)}#clc .clk.x{background:#c0392b;border-color:#c0392b;color:#fff}#clc .clk.eq{background:#f5b400;border-color:#f5b400;color:#111;font-weight:700}
 #clc .clk:active{transform:translateY(1px)}#clc .clk:focus-visible,#clc .clm:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-#exam .tm #clcOpen{margin-left:.3rem}
+#exam .tm #clcOpen{margin-left:.3rem}#exam .tm #clcOpen[hidden]{display:none}
 @media(max-width:700px){#exam .hd{flex-wrap:wrap;height:auto;row-gap:.35rem;padding-top:.4rem;padding-bottom:.4rem}#exam .tm{flex-wrap:wrap;width:100%;row-gap:.35rem}}
 #aiForm #aiMic,#aiForm #aiLang{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0;height:2.9rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}#aiForm #aiMic{width:2.9rem}#aiForm #aiMic:hover,#aiForm #aiLang:hover{border-color:#f5b400}#aiForm #aiLang{font-size:.76rem;font-weight:700;width:2.4rem}#aiForm #aiMic.mon{background:#c0392b;border-color:#c0392b;color:#fff;animation:micp 1.2s ease-in-out infinite}@keyframes micp{50%{opacity:.6}}@media (prefers-reduced-motion:reduce){#aiForm #aiMic.mon{animation:none}}
 #rpC{font:inherit;padding:.5rem;border-radius:.5rem}.rpr{display:grid;gap:.45rem}.rpr label{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer;line-height:1.4}.rpb{margin:.5rem 0 0 .5rem;border:1px solid var(--line,#8a97a8);background:transparent;color:var(--ink);border-radius:.5rem;padding:.4rem .9rem;font-weight:600}.rpb:hover{background:rgba(120,140,170,.16)}.rpb.on{opacity:.75}.fxn{margin:.5rem 0 0;padding:.5rem .75rem;border-left:3px solid #f5b400;background:rgba(245,180,0,.1);font-size:.92rem}
@@ -598,7 +598,7 @@ body.paidv #glanceWrap{display:none}
   <li>Using unfair means, sharing this test or its questions is not allowed and can lead to account removal.</li>
  </ol>
  <div class="prefs"><b>Your preferences</b><div class="prow"><label for="ord">Question order</label><select id="ord"><option value="mix">Mixed: all subjects shuffled</option><option value="sec">Subject-wise, with subject tabs</option></select></div>
-  <label><input type="checkbox" id="shq" checked> Shuffle questions</label> <label><input type="checkbox" id="sho"> Shuffle options</label> <label><input type="checkbox" id="showtm" checked> Show timer on screen</label></div>
+  <label><input type="checkbox" id="shq" checked><span id="shqL"> Shuffle questions</span></label> <label><input type="checkbox" id="sho"><span id="shoL"> Shuffle options</span></label> <label><input type="checkbox" id="showtm" checked> Show timer on screen</label></div>
  <label style="display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0;padding:.8rem;border:1.5px solid var(--line);border-radius:.5rem;cursor:pointer"><input type="checkbox" id="insOk" style="margin-top:.25rem"><span>I have read and understood all the instructions above and I agree to follow them. I am ready to begin.</span></label>
  <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" id="insX">Go back</button><button class="btn go lg" id="insGo" disabled>I am ready, start test</button></div>
 </div></div>
@@ -716,8 +716,14 @@ function readCfg(){const u=ME&&ME.user;return {name:(u&&u.name)||'Candidate',min
 function begin(pool,label,saved){
  cfg.label=label;
  Q=pool.map(q=>({...q,ord:[0,1,2,3]}));
- if(cfg.order==='sec'){const g={};Q.forEach(q=>(g[q.s]=g[q.s]||[]).push(q));Q=Object.values(g).flatMap(a=>cfg.shq?shuf(a):a)}else if(cfg.shq)shuf(Q);
- if(cfg.sho)Q.forEach(q=>shuf(q.ord));
+ let shufQ=Q;
+ if(pat()){ // BPSC TRE: Language and General Studies stay in paper order; only the last part (Computer Science) may be shuffled
+  const P=pat().parts,li=P.length-1,inP=(q,x)=>q.n>=x.from&&q.n<=x.to;
+  Q=P.flatMap((x,i)=>{const a=Q.filter(q=>inP(q,x)).sort((a,b)=>a.n-b.n);return i===li&&cfg.shq?shuf(a):a});
+  shufQ=Q.filter(q=>inP(q,P[li]));cfg.order='mix';
+ }else if(cfg.order==='sec'){const g={};Q.forEach(q=>(g[q.s]=g[q.s]||[]).push(q));Q=Object.values(g).flatMap(a=>cfg.shq?shuf(a):a)}else if(cfg.shq)shuf(Q);
+ if(cfg.sho)shufQ.forEach(q=>shuf(q.ord));
+ $('clcOpen').hidden=!!pat();if(pat())closeCalc();
  S=Q.map(()=>({ans:null,sel:null,vis:false,mark:false,t:0,bm:false,tag:'',rev:false}));
  limit=cfg.nolim?0:Math.max(5,Math.round(cfg.min*pool.length/D.length))*60; spent=0; paused=false; last=Date.now(); cur=-1; let go0=0;
  if(saved){Q=saved.q.map(([n,o])=>({...D.find(d=>d.n===n),ord:o}));S=saved.S;limit=saved.limit;spent=saved.spent;go0=saved.cur}
@@ -1171,7 +1177,7 @@ async function buy(){const u=user();if(!u)return openLogin(buy);if(u.paid)return
 
 /* starting a test */
 function startTest(id){const u=user();if(!u)return openLogin(()=>startTest(id));CUR=ME.tests.find(t=>t.id===id);if(!u.paid&&!(CUR&&CUR.free))return buy();if(CUR)showIns()}
-function showIns(){const u=user();$('insWho').textContent='Candidate: '+u.name+'.';$('insMin').textContent=CUR.duration_min+' min';$('insQ').textContent=CUR.questions;$('insMax').textContent=CUR.total_marks;$('insPos').textContent='+'+CUR.positive;$('insNeg').textContent='−'+(pat()?'1/3':CUR.negative);
+function showIns(){const u=user();const B=!!pat();$('ord').closest('.prow').hidden=B;$('shqL').textContent=B?' Shuffle Computer Science questions (Language and General Studies stay in paper order)':' Shuffle questions';$('shoL').textContent=B?' Shuffle options (Computer Science only)':' Shuffle options';$('insWho').textContent='Candidate: '+u.name+'.';$('insMin').textContent=CUR.duration_min+' min';$('insQ').textContent=CUR.questions;$('insMax').textContent=CUR.total_marks;$('insPos').textContent='+'+CUR.positive;$('insNeg').textContent='−'+(pat()?'1/3':CUR.negative);
  const xi=$('xIns');if(!xi.dataset.o)xi.dataset.o=xi.innerHTML;xi.innerHTML=xi.dataset.o;$('insUnL').textContent=pat()?'Left unmarked':'Unattempted';$('insUn').textContent=pat()?'−1/3 (mark E to skip)':'0';
  let ip=$('insPat');if(!ip){ip=document.createElement('li');ip.id='insPat';xi.parentNode.insertBefore(ip,xi.nextSibling)}
  if(pat()){const P=pat(),ps=P.parts.map(x=>x.name+' ('+(x.to-x.from+1)+')'+(x.qualify_pct?' is qualifying only, you need '+x.qualify_pct+'%':'')).join(', ');

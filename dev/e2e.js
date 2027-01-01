@@ -275,6 +275,9 @@ const RZP = `window.Razorpay=function(o){this.o=o};window.Razorpay.prototype.on=
     ok('bpsc: instructions explain E, 1/3 and the language part', /1\/3/.test(await bp.locator('#insNeg').innerText()) && /option E/i.test(await bp.locator('#insOv').innerText()) && /Language \(30\)/.test(await bp.locator('#insPat').innerText()) && /30%/.test(await bp.locator('#insPat').innerText()));
     await bp.screenshot({ path: OUT + '/e2e-bpsc-instructions.png' });
     await bp.check('#insOk'); await bp.click('#insGo'); await bp.waitForSelector('#exam:not([hidden])');
+    { const ns = await bp.evaluate(() => Q.map(q => q.n)), seq = ns.slice(0, 70).every((n, i) => n === i + 1), cs = ns.slice(70), shuffled = cs.some((n, i) => n !== i + 71), all = [...cs].sort((x, y) => x - y).every((n, i) => n === i + 71);
+      ok('bpsc: Language and General Studies stay in paper order, Computer Science is shuffled', seq && all && cs.length === 80 && shuffled, ns.slice(60, 80).join(','));
+      ok('bpsc: no calculator button in the exam', await bp.locator('#clcOpen').isHidden()); }
     ok('bpsc: question shows A to D and a fifth option E to skip', (await bp.locator('#qb .op').count()) === 5 && /I do not want to answer/.test(await bp.locator('#qb .eop').innerText()) && /1\/3/.test(await bp.locator('#qRule').innerText()));
     await bp.click('#qb .eop'); await bp.click('#bs');                  // Q1: E
     await bp.click('#qb .op >> nth=0'); await bp.click('#bs');          // Q2: right
